@@ -1,16 +1,17 @@
-## Hi there 👋
+# Hi, I'm Myles 👋
 
-<!--
-**Myles-Li/Myles-Li** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+I'm a **second-year Computer Science student** at **Temple University, Japan Campus (TUJ)**, based in Tokyo.
 
-Here are some ideas to get you started:
+I've been learning and working with **Python and Java**. I'm interested in **artificial intelligence**, **AI-assisted development**, and turning my ideas into practical tools.
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+## Current Project
+
+I'm currently developing **词间**, an offline Android vocabulary app inspired by my own Japanese-learning needs. It includes floating flashcards, vocabulary search, text-to-speech, and review features.
+
+## How I Build
+
+I use **Codex** to help develop my projects, defining requirements, trying out features, and iterating on feedback while gradually learning how the code works.
+
+## Looking Ahead
+
+I'm looking to keep improving my projects, gain hands-on development experience, and explore **AI-related internship and research opportunities**.
