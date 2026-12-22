@@ -275,6 +275,47 @@ def svg(w,h,title):
             f'<rect width="{w}" height="{h}" fill="#02040a"/>')
 
 
+def horizon(projects, zh=False):
+    """Small-screen cover. Details and the eight-week timeline live in the atlas."""
+    stars = sum(p['stars'] for p in projects)
+    count = len(projects)
+    caption = (f'{count} 个项目  ·  {stars} 颗星' if zh else
+               f'{count} {"project" if count == 1 else "projects"}  ·  {stars} {"star" if stars == 1 else "stars"}')
+    sky = base64.b64encode((Path(__file__).with_name('horizon.webp')).read_bytes()).decode('ascii')
+    # A single path keeps the lettering independent of the mobile client's fonts.
+    title = """<path aria-label="LIBRA" transform="translate(78 177)"
+ fill="none" stroke="#f5f8ff" stroke-width="3.6" stroke-linejoin="round" d="
+ M0 0V65H35 M67 0V65
+ M110 65V0H129C153 0 153 30 129 30H110
+ M129 30C158 30 157 65 130 65H110
+ M190 65V0H210C235 0 235 34 209 34H190 M205 34Q213 34 219 45L232 65
+ M264 65L289 0L314 65 M271 46H307"/>"""
+    out = [svg(1000,500,'Libra · '+caption),
+           f'<image width="1000" height="500" xlink:href="data:image/webp;base64,{sky}"/>',
+           title, label(77,305,caption,34 if len(caption)<25 else 30,'meta',space=.4)]
+    # Project the same six J2000 positions as the wide view, above the limb.
+    xy = [(round(705+(x-320)*1.19,1),round(184+(y-150)*1.19,1))
+          for x,y in map(coordinates, LIBRA)]
+    links = ''.join(f'M{xy[a][0]} {xy[a][1]}L{xy[b][0]} {xy[b][1]}' for a,b in LINKS)
+    out.append(f'<path d="{links}" fill="none" stroke="#c9e0ff" stroke-width="1.8" opacity=".62"/>')
+    pins = {p['pin']:p for p in projects if 'pin' in p}
+    for p in projects:
+        if 'pin' not in p:
+            x,y = 705+(p['x']-320)*.9, 184+(p['y']-150)*1.02
+            out.append(f'<g transform="translate({x:.1f} {y:.1f})"><circle r="9" fill="url(#glow)"/><circle r="1.6" fill="#dbeeff"/></g>')
+    for i,(x,y) in enumerate(xy):
+        pin = pins.get(i+1)
+        power = (1.37,1.55,.93,1.15,.82,1.04)[i] if pin else .4
+        glow = 'ember' if i in (0,3) else 'glow'
+        tag = f"""<title>{escape(pin['name'])}</title>""" if pin else ''
+        out.append(f"""<g transform="translate({x} {y}) scale({power})">{tag}
+<circle r="40" fill="url(#{glow})" opacity=".64"/>
+<circle r="17" fill="url(#{glow})"/>
+<use xlink:href="#flare" transform="rotate(-9) scale(1.1 .85)" opacity=".77"/>
+<circle r="3" fill="#fff"/></g>""")
+    return '\n'.join(out+['</svg>'])+'\n'
+
+
 def draw(projects, days, counts, zh=False, compact=False):
     width, height = (640, 708) if compact else (1000, 526)
     def t(en,cn):
@@ -376,6 +417,7 @@ def main():
         suffix = '-zh' if zh else ''
         save('libra'+suffix+'.svg',draw(projects,days,counts,zh))
         save('libra-mobile'+suffix+'.svg',draw(projects,days,counts,zh,True))
+        save('libra-horizon'+suffix+'.svg',horizon(projects,zh))
         save('README.zh.md' if zh else 'README.md',index(projects,days,counts,zh))
     save('calendar.json',json.dumps(dict(zip(map(str,days),counts)))+'\n')
     save('catalog.json',json.dumps(projects,ensure_ascii=False,indent=2)+'\n')

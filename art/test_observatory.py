@@ -27,6 +27,21 @@ class AtlasTests(unittest.TestCase):
         with patch.object(sky, 'fetch', return_value='Incomplete page'), self.assertRaises(ValueError):
             sky.pinned()
 
+    def test_phone_cover(self):
+        for names in ([], ['a'], list('abcdef')):
+            projects = [dict(name=n,stars=i) for i,n in enumerate('abcdef')]
+            sky.arrange(projects, [sky.OWNER+'/'+name for name in names])
+            for cn in (True,False):
+                cover = sky.horizon(projects,cn)
+                root = ElementTree.fromstring(cover)
+                self.assertEqual(root.get('viewBox'),'0 0 1000 500')
+                self.assertEqual(len(root.findall('.//{*}text')),1)
+                self.assertEqual(len(root.findall('.//{*}g/{*}title')),len(names))
+                self.assertIn('6 个项目' if cn else '6 projects',cover)
+                self.assertIn('15 颗星' if cn else '15 stars',cover)
+                self.assertIn('data:image/webp;base64,',cover)
+                self.assertNotIn('<script',cover)
+
     def test_layout(self):
         self.assertEqual(sky.stats([0,3,1,2,0,8,9]),3)
         days = [date(2026,1,1)+timedelta(days=n) for n in range(56)]
