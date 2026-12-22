@@ -11,10 +11,11 @@
   <a href="https://myles-li.github.io/Myles-Li/">White hole</a>&nbsp;·
   <a href="https://myles-li.github.io/Myles-Li/atlas.html">Atlas</a>&nbsp;·
   <a href="https://github.com/Myles-Li/Myles-Li/tree/orbits">Projects</a>&nbsp;·
+  <a href="https://github.com/Myles-Li/Myles-Li/blob/main/README.md#about" title="Read in larger type">A+</a>&nbsp;·
   <a href="./README.zh.md">中文</a>
 </p>
 
-I’m **Myles**, a second-year computer science student at Temple University, Japan Campus. I use Python and Java, and I’m looking for AI internships and research opportunities.
+<a name="about"></a>I’m **Myles**, a second-year computer science student at Temple University, Japan Campus. I use Python and Java, and I’m looking for AI internships and research opportunities.
 
 ## AI for Math ↔ Math for AI
 
