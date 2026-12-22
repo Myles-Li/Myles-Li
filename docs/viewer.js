@@ -15,8 +15,8 @@ function compile(kind, source) {
   gl.attachShader(program,shader)
   gl.deleteShader(shader)
 }
-function fit() {
-  const scale = Math.min(1.5,devicePixelRatio,Math.sqrt(budget/(innerWidth*innerHeight)))
+function fit(pixels=budget) {
+  const scale = Math.min(2,devicePixelRatio,Math.sqrt(pixels/(innerWidth*innerHeight)))
   field.width = Math.max(1,Math.floor(innerWidth*scale))
   field.height = Math.max(1,Math.floor(innerHeight*scale))
   gl.viewport(0,0,field.width,field.height)
@@ -29,7 +29,19 @@ function paint() {
   for (const key in params) gl.uniform1f(uniforms[key],params[key])
   gl.drawArrays(gl.TRIANGLES,0,3)
 }
+// One sharper frame after an explicit pause. Never loop at still resolution.
+let stillTimer = 0, highRes = false
+function sharpen(){
+  clearTimeout(stillTimer)
+  stillTimer=setTimeout(()=>{
+    if(!ready || running || drag || document.hidden || !document.hasFocus())return
+    fit(innerWidth < 840 ? 720000 : 1960000)
+    paint()
+    highRes=true
+  },260)
+}
 function kick(){
+  if(highRes && ready){fit();highRes=false}
   if(!scheduled && !document.hidden && ready && program) scheduled=requestAnimationFrame(tick)
 }
 function tick(now){
@@ -45,6 +57,7 @@ function tick(now){
   last=now
   paint()
   if(running) kick()
+  else if(document.hasFocus()) sharpen()
 }
 function play(on) {
   running=on
@@ -69,7 +82,7 @@ el('start').onclick=async()=>{
   el('start').disabled=true
   el('start').textContent='Preparing…'
   try{
-    const result=await fetch('./field.glsl')
+    const result=await fetch('./field.glsl?v=3')
     if(!result.ok) throw Error('Shader unavailable')
     const source=await result.text()
     gl=field.getContext('webgl2',{alpha:false,antialias:false,depth:false,stencil:false,powerPreference:'low-power',failIfMajorPerformanceCaveat:true})
@@ -120,7 +133,7 @@ field.onpointermove=e=>{
   angle=clamp(drag.angle+(e.clientY-drag.y)/innerHeight,.065,.72)
   kick()
 }
-field.onlostpointercapture=()=>drag=null
+field.onlostpointercapture=()=>{drag=null;if(!running)sharpen()}
 field.addEventListener('wheel',e=>{
   if(e.ctrlKey)return
   e.preventDefault()

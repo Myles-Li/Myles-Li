@@ -67,7 +67,7 @@ input{display:block;width:clamp(100px,11vw,190px);margin:0;accent-color:var(--ic
 </head>
 <body>
 <main>
-<img id="cover" src="cover.webp" alt="Nested arcs of white light on a dark sky, surrounded by a luminous blue and amber disk.">
+<img id="cover" src="cover.webp?v=3" alt="Nested arcs of white light on a dark sky, surrounded by a luminous blue and amber disk.">
 <canvas id="field" hidden aria-label="White hole. Drag to rotate the disk. Use arrow keys or the controls below." tabindex="0"></canvas>
 <div class="shade"></div>
 <header>
@@ -80,7 +80,7 @@ input{display:block;width:clamp(100px,11vw,190px);margin:0;accent-color:var(--ic
 <p id="message">An imagined view of light escaping a rotating white hole.</p>
 <button id="start">▶ &nbsp; Start live view</button>
 </section>
-<div hidden id="hint">Drag to tilt · Scroll to zoom · Space to pause</div>
+<div hidden id="hint">Drag to tilt · Scroll to zoom · Pause for detail</div>
 <aside id="project" aria-live="polite" hidden><button id="dismiss" aria-label="Close project">×</button>
 <span class="mono" id="kind"></span><a id="repo"></a><p id="about"></p></aside>
 <footer>
@@ -94,6 +94,6 @@ input{display:block;width:clamp(100px,11vw,190px);margin:0;accent-color:var(--ic
 <button id="shuffle">Explore a project &nbsp; ↗</button>
 </footer>
 </main>
-<script src="viewer.js"></script>
+<script src="viewer.js?v=3"></script>
 </body>
 </html>

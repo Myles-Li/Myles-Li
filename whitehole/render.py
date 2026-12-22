@@ -6,7 +6,7 @@ import moderngl as gl
 import sys,time,os
 
 ctx=gl.create_standalone_context()
-width,height=1200,420
+width,height=1680,588
 quality=2
 dim=width*quality,height*quality
 src=Path('docs/field.glsl').read_text(encoding='utf-8')
@@ -32,17 +32,15 @@ def overlay(draw,x,y,txt,font,size,spacing,col):
         x+=draw.textlength(ch,font=face)/quality+spacing
 def render(p):
     from math import cos
-    program['warpStrength']=.69-.15*cos(p)
+    program['warpStrength']=.66-.12*cos(p)
     program['phase']=p+.45
     vao.render(vertices=3)
     pic=Image.frombytes('RGB',dim,frame.read(), 'raw','RGB',0,-1)
     draw=ImageDraw.Draw(pic)
-    overlay(draw,75,242,'MYLES','segoeuil',87,15,'#f7faff')
+    overlay(draw,105,339,'MYLES','segoeuil',122,21,'#f7faff')
     return pic.resize((width,height),Image.Resampling.LANCZOS)
-out=Path('assets')
 if len(sys.argv)<2:
-    for k in [0]:
-        render(k*tau/3).save(out/f'cosmos{k}.png')
+    render(0).save('assets/preview.png')
 else:
     frames=int(sys.argv[1])
     start=time.time()
@@ -50,15 +48,15 @@ else:
     for i in range(frames):
         pic=render(tau*i/frames)
         if i==0:
-            pic.save('assets/cosmos-still.webp',quality=90)
+            pic.save('assets/white-hole-still.webp',quality=94,method=5)
             program['origin']=(.5,.5)
             program['warpStrength']=.62
             program['resolution']=(dim[0],dim[1])
             vao.render(vertices=3)
             bg=Image.frombytes('RGB',dim,frame.read(),'raw','RGB',0,-1)
-            bg.resize((width,height),Image.Resampling.LANCZOS).save('docs/cover.webp',quality=86)
+            bg.resize((width,height),Image.Resampling.LANCZOS).save('docs/cover.webp',quality=90)
             program['origin']=(.679,.5)
-        imgs.append(pic.resize((860,301),Image.Resampling.LANCZOS))
+        imgs.append(pic)
         if i%20==0:print(i,round(time.time()-start,2),flush=True)
-    imgs[0].save('assets/cosmos.webp',format='WEBP',save_all=True,append_images=imgs[1:],loop=2,duration=80,quality=73,method=3)
-    print('bytes',Path('assets/cosmos.webp').stat().st_size)
+    imgs[0].save('assets/white-hole.webp',format='WEBP',save_all=True,append_images=imgs[1:],loop=2,duration=round(6400/frames),quality=81,method=3)
+    print('bytes',Path('assets/white-hole.webp').stat().st_size)

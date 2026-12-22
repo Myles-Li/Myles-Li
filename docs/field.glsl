@@ -80,12 +80,12 @@ void main(){
     float blue=.5+.5*dir.x;
     vec3 ice=vec3(.24,.55,1.15), fire=vec3(1.,.31,.085);
     vec3 neb=mix(vec3(.24,.076,.055),vec3(.047,.10,.27),blue);
-    vec3 light=vec3(.0013,.0023,.006);
+    vec3 light=vec3(.00017,.0004,.0015);
     float halo=exp(-sq((r-.4)*3.));
     float lens=exp(-sq((r-.36)*4.9));
     float k=warpStrength;
     float bend=k*exp(-sq((r-.39)/.24));
-    vec2 sky=rot(.012*sin(phase)+.038*spin/(.045+r*r)+bend*(.36+.08*sin(phase)))*n*(r-.086/max(r,.23));
+    vec2 sky=rot(.012*sin(phase)*halo+.038*spin/(.045+r*r)+bend*(.36+.08*sin(phase)))*n*(r-.086/max(r,.23));
     float g=cloud(sky*3.+3.);
     light+=neb*(.013+.22*halo)*sq(g);
     light+=(stars(sky,32.,.74,lens)+stars(sky,79.,.87,lens)+stars(sky,164.,.93,lens))*
@@ -142,12 +142,12 @@ void main(){
     float dist=min(z,1.-z);
     float aliasing=clamp(fwidth(m)*.42,.012,.18);
     float knot=cloud(vec2(cos(b+phase),sin(b+phase))*4.5+dist*6.);
-    float edge=spot(dist/(.017+aliasing))+.135*spot(dist/.103);
+    float edge=spot(dist/(.019+aliasing))+.076*spot(dist/.093);
     float strands=spot((dist-.071)/(.008+aliasing))*.26+spot((dist-.145)/(.016+aliasing))*.065;
     vec3 tint=mix(vec3(.92,.64,.49),vec3(.59,.80,1.08),smoothstep(.12,.72,bright));
     float visibility=smoothstep(.23,.72,bright+.32*(knot-.5)+.13*cos(a*3.+m*1.57+sin(phase)));
     vec3 shells=fog*(.007+.26*sq(haze))+.38*tiny;
-    shells+=mix(tint,vec3(1.),.45)*(1.72*edge+strands)*(.084+2.25*bright)*(.225+.775*visibility)
+    shells+=mix(tint,vec3(1.),.45)*(1.72*edge+strands)*(.09+3.0*bright)*(.26+.74*visibility)
             *(.38+1.53*knot)*smoothstep(.11,.36,u);
     float mask=1.-smoothstep(.61,1.15,u);
     light*=1.-mask*.79;
@@ -172,7 +172,14 @@ void main(){
     float rimLight=sq(.5+.5*cos(a-2.86))*(.1+.48*sq(knot));
     shells+=vec3(.49,.68,1.)*rimLight*spot((u-.82)*3.9);
     shells+=tint*pow(haze,5.)*.98*bright*spot((u-.65)*2.8);
-    light=mix(light,max(shells-.003,vec3(0.)),mask);
-    vec3 rgb=pow(1.-exp(-light*1.79),vec3(.625));
-    color=vec4(rgb+(hash(gl_FragCoord.xy)-.5)*.011,1.);
+    light=mix(light,max(shells-.005,vec3(0.)),mask);
+    // The shoulder rolls highlights off smoothly. A luminance-based toe
+    // keeps the near-black gaps neutral without turning the gas to grey.
+    float luminance=dot(light,vec3(.2126,.7152,.0722));
+    float local=mix(.032,.116,mask);
+    float toe=smoothstep(.0,local,luminance);
+    float exposure=mix(.13,1.18,toe);
+    vec3 rgb=pow(1.-exp(-light*exposure*1.84),vec3(.63));
+    rgb=mix(rgb,rgb*rgb*(3.-2.*rgb),.27);
+    color=vec4(rgb+(hash(gl_FragCoord.xy)-.5)*.004,1.);
 }

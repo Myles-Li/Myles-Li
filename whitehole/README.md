@@ -14,9 +14,9 @@ The shader, renderer, interface and profile graphics were developed independentl
 
 ## Running it
 
-From the repository root, serve the viewer with `python -m http.server 8000 --bind 127.0.0.1 --directory docs` and open [localhost](http://127.0.0.1:8000/). Press **Start live view** to initialize WebGL 2. Drag to change the viewing angle. Use the wheel or the zoom slider to move closer. **Explore a project** draws from the [public project index](https://github.com/Myles-Li/Myles-Li/tree/orbits) without repeating a project until the list runs out.
+From the repository root, serve the viewer with `python -m http.server 8000 --bind 127.0.0.1 --directory docs` and open [localhost](http://127.0.0.1:8000/). Press **Start live view** to initialize WebGL 2. Drag to change the viewing angle. Use the wheel or the zoom slider to move closer. Pause to render a single higher-resolution frame. **Explore a project** draws from the [public project index](https://github.com/Myles-Li/Myles-Li/tree/orbits) without repeating a project until the list runs out.
 
-The profile banner is pre-rendered. On Windows, with Python, Pillow, ModernGL, OpenGL 3.3 and Segoe UI Light installed, run `python whitehole/render.py 80` from the repository root to regenerate both WebP images and the viewer cover. The font file is read locally. It is not distributed.
+The profile banner is pre-rendered at 1680 × 588. Its 68 frames play twice. Narrow windows and reduced-motion browsers get the still version. No WebGL runs on the GitHub profile. On Windows, with Python, Pillow, ModernGL, OpenGL 3.3 and Segoe UI Light installed, run `python whitehole/render.py 68` from the repository root to regenerate both WebP images and the viewer cover. The font file is read locally. It is not distributed.
 
 ## Public activity
 

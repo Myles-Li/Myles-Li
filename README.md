@@ -1,8 +1,8 @@
 <p align="center">
   <a href="https://myles-li.github.io/Myles-Li/">
     <picture>
-      <source media="(prefers-reduced-motion: reduce), (max-width: 700px)" srcset="./assets/cosmos-still.webp">
-      <img width="100%" src="./assets/cosmos.webp" alt="Myles · A white hole in layers of starlight. Open the interactive view.">
+      <source media="(prefers-reduced-motion: reduce), (max-width: 700px)" srcset="./assets/white-hole-still.webp">
+      <img width="100%" src="./assets/white-hole.webp" alt="Myles · A white hole in layers of starlight. Open the interactive view.">
     </picture>
   </a>
 </p>
