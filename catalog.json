@@ -1,0 +1,152 @@
+[
+  {
+    "name": "shared-softmax-kl",
+    "language": "Typst",
+    "pushed": "2026-12-22T11:19:23Z",
+    "description": "When can a mixture of softmaxes replace a wider output layer? Forward KL, Gaussian geometry, a Potts transition, Lean proofs and distillation experiments."
+  },
+  {
+    "name": "bounded-training-targets",
+    "language": "Typst",
+    "pushed": "2026-12-22T09:43:37Z",
+    "description": "Finite bounds on permutation prediction from input hints, with Lean checks and held-out program experiments."
+  },
+  {
+    "name": "parallel-sampling-shared-choices",
+    "language": "Typst",
+    "pushed": "2026-12-22T07:50:19Z",
+    "description": "Sharp forward KL bounds for adaptive parallel sampling with finite shared mixtures and local random bits."
+  },
+  {
+    "name": "mf01-five-products",
+    "language": "Lean",
+    "pushed": "2026-12-22T07:28:25Z",
+    "description": "Five-product Hermite contact for MF-01. Preprint, exact certificates and partial Lean 4 proofs. Formalization contributions welcome."
+  },
+  {
+    "name": "adam-subspace-limits",
+    "language": "Python",
+    "pushed": "2026-12-22T07:24:53Z",
+    "description": "Sharp subspace limits for protecting old outputs under Adam, with Lean proofs and transfer experiments."
+  },
+  {
+    "name": "selective-recompute",
+    "language": "Python",
+    "pushed": "2026-12-22T07:23:49Z",
+    "description": "Exact selective recomputation in recurrent models with changing addresses, Lean proofs, demand-driven vector evaluation and CPU benchmarks."
+  },
+  {
+    "name": "lora-merge-capacity",
+    "language": "Python",
+    "pushed": "2026-12-22T07:23:24Z",
+    "description": "Static LoRA merging under per-task error limits. Sharp rank bounds, decision guarantees for additive classifiers, CPU certificates and partial Lean 4 proofs."
+  },
+  {
+    "name": "moe-placement-regret",
+    "language": "Python",
+    "pushed": "2026-12-22T07:22:39Z",
+    "description": "Top-4 MoE expert placement from pair and triple counts. Minimax regret bounds for pairs, a 1/4 guarantee for triples, Lean proofs, a 16-expert planner and routing replay."
+  },
+  {
+    "name": "grpo-rollout-limits",
+    "language": "Lean",
+    "pushed": "2026-12-22T07:22:27Z",
+    "description": "How many rollouts can binary GRPO save while preserving the expected update? Sharp bounds under variance constraints, finite certificates and partial Lean proofs."
+  },
+  {
+    "name": "sharded-nucleus-sampling",
+    "language": "Python",
+    "pushed": "2026-12-22T07:22:22Z",
+    "description": "Exact top-p sampling over sharded vocabularies. Two exchanges suffice for a token with O(log V) bits per shard. Its exact probability after truncation can require Θ(√V log V) bits, even in expectation. Communication bounds, CPU protocols and partial Lean proofs."
+  },
+  {
+    "name": "softmax-tail-mass",
+    "language": "Lean",
+    "pushed": "2026-12-22T07:21:52Z",
+    "description": "Recover softmax tail mass across temperatures with four quantized power sums. Includes a sharp sample count, integer certificates and Lean proofs."
+  },
+  {
+    "name": "ridge-gains",
+    "language": "Python",
+    "pushed": "2026-12-22T07:21:24Z",
+    "description": "Ridge gains from partial ReLU activations. Lean 4 proofs of the linear gap and safe screening rule, with a manuscript and reproducible experiments."
+  },
+  {
+    "name": "plan-checks",
+    "language": "Python",
+    "pushed": "2026-12-20T17:44:22Z",
+    "description": "Query complexity of learning shortest parallel schedules from batched serial trials, with Lean proofs and reproducible simulations."
+  },
+  {
+    "name": "query-replay",
+    "language": "Typst",
+    "pushed": "2026-12-20T15:27:45Z",
+    "description": "Memory bounds for one Gaussian prediction with adaptive access to raw examples. Includes Lean 4 lemmas and reproducible CPU experiments."
+  },
+  {
+    "name": "robust-latest-read",
+    "language": "Lean",
+    "pushed": "2026-12-20T14:35:56Z",
+    "description": "Sharp capacity bounds for one- and two-round softmax retrieval under bounded logits and adversarial output noise, with Lean proofs and CPU experiments."
+  },
+  {
+    "name": "source-count-audits",
+    "language": "Typst",
+    "pushed": "2026-12-20T13:47:56Z",
+    "description": "Minimax pair-audit bounds for counting sources from noisy links, with Lean proofs of the adaptive testing reduction and reproducible text experiments."
+  },
+  {
+    "name": "shared-witness-or-codes",
+    "language": "Lean",
+    "pushed": "2026-12-20T11:10:12Z",
+    "description": "Pairing information in set intersection with exact marginals. Noisy OR summaries, Lean 4 proofs and closed-list retrieval experiments."
+  },
+  {
+    "name": "finite-label-selection",
+    "language": "Lean",
+    "pushed": "2026-12-20T09:03:16Z",
+    "description": "Unbiased candidate selection with finite labels and shared randomness. Theory, partial Lean proofs, and speculative decoding experiments."
+  },
+  {
+    "name": "robust-permutation-composition",
+    "language": "Python",
+    "pushed": "2026-12-18T09:29:09Z",
+    "description": "Balanced endpoint queries for learning permutation compositions under adversarial label noise, with sample bounds, partial Lean proofs and reproducible tests."
+  },
+  {
+    "name": "single-score-memory",
+    "language": "Typst",
+    "pushed": "2026-12-18T07:57:08Z",
+    "description": "Sharp capacity bounds for additive associative memory with noisy queries, Lean proofs and reproducible edit tests."
+  },
+  {
+    "name": "matmul-4x4-rank-41",
+    "language": "Lean",
+    "pushed": "2026-12-18T04:46:20Z",
+    "description": "A lower bound of 41 for the exact bilinear rank of 4x4 matrix multiplication over the complex and rational numbers, with Lean proofs and an English manuscript."
+  },
+  {
+    "name": "first-symbol-memory",
+    "language": "Lean",
+    "pushed": "2026-12-18T04:46:18Z",
+    "description": "Sharp memory width and robustness bounds for nonexpansive linear recurrences on the first-symbol task, with Lean 4 proofs and reproducible numerical checks."
+  },
+  {
+    "name": "jr313-lean",
+    "language": "Lean",
+    "pushed": "2026-12-18T04:46:15Z",
+    "description": "A Lean 4 proof of Jentzen and Riekert’s Conjecture 3.13 on strict decrease of shallow-network risk without attainment. OpenFrontiers OP-1239, Question 1."
+  },
+  {
+    "name": "masked-order-audit",
+    "language": "Lean",
+    "pushed": "2026-12-18T04:46:04Z",
+    "description": "How many fixed unmasking orders certify every adaptive policy? Sharp forward KL bounds for binary masked generation, with Python examples and partial Lean proofs."
+  },
+  {
+    "name": "Cijian",
+    "language": "Java",
+    "pushed": "2026-12-14T06:44:42Z",
+    "description": "Native Android app for learning Japanese with Chinese definitions. Study in the app or in a floating window. Built with Codex, primarily using GPT-6.1 Sol. 25+ hours of development (author estimate). Actively maintained."
+  }
+]
