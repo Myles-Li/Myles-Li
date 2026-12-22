@@ -14,6 +14,30 @@
   <a href="./README.zh.md">中文</a>
 </p>
 
+<!-- large print -->
+<picture>
+  <source media="(max-width: 383px)" srcset="./assets/intro/en-290.svg">
+  <source media="(max-width: 431px)" srcset="./assets/intro/en-334.svg">
+  <source media="(max-width: 494px)" srcset="./assets/intro/en-384.svg">
+  <source media="(max-width: 597px)" srcset="./assets/intro/en-454.svg">
+  <source media="(max-width: 696px)" srcset="./assets/intro/en-565.svg">
+  <source media="(max-width: 767px)" srcset="./assets/intro/en-665.svg">
+  <source media="(max-width: 786px)" srcset="./assets/intro/en-384.svg">
+  <source media="(max-width: 876px)" srcset="./assets/intro/en-454.svg">
+  <source media="(max-width: 967px)" srcset="./assets/intro/en-565.svg">
+  <source media="(max-width: 1125px)" srcset="./assets/intro/en-665.svg">
+  <source media="(max-width: 1209px)" srcset="./assets/intro/en-762.svg">
+  <img src="./assets/intro/en-846.svg" alt="Myles · About me and my research interests. Text version below.">
+</picture>
+<!-- /large print -->
+
+*I need someone to Lean on.*
+
+<details>
+<summary>Read as text</summary>
+
+<!-- introduction -->
+
 I’m **Myles**, a second-year computer science student at Temple University, Japan Campus. I use Python and Java, and I’m looking for AI internships and research opportunities.
 
 ## AI for Math ↔ Math for AI
@@ -26,7 +50,9 @@ My favorite problems take a few minutes to explain, real insight to solve, and a
 
 I pick questions with AI and keep asking, “How could I check that myself?” Codex and other AI assistants do much of the reading, math, coding, testing and writing. I’m learning as I go. The project notes say which parts have been checked in Lean.
 
-*I need someone to Lean on.*
+<!-- /introduction -->
+
+</details>
 
 <details>
 <summary>My first pick · 100/100</summary>
