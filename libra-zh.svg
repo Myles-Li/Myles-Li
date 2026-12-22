@@ -195,7 +195,7 @@ text{font-family:Manrope,'Segoe UI',-apple-system,'PingFang SC','Microsoft YaHei
 <text x="65" y="269" text-anchor="start" font-size="17" class="" letter-spacing="0">Typst  6</text>
 <circle cx="216" cy="263" r="3.5" fill="#ebafab"/>
 <text x="230" y="269" text-anchor="start" font-size="17" class="" letter-spacing="0">Java  1</text>
-<text x="45" y="352" text-anchor="start" font-size="24" class="" letter-spacing="0">近 8 周贡献 161 次</text>
+<text x="45" y="352" text-anchor="start" font-size="24" class="" letter-spacing="0">近 8 周贡献 162 次</text>
 <text x="955" y="351" text-anchor="end" font-size="20" class="meta" letter-spacing="0">最长连续 4 天</text>
 <g transform="translate(45.0 469)"><title>2026-10-28 · 0</title>
 <circle r="1.65" fill="#576781"/>
@@ -380,11 +380,12 @@ text{font-family:Manrope,'Segoe UI',-apple-system,'PingFang SC','Microsoft YaHei
 <rect x="-1.1" width="2.2" height="12.2" fill="url(#beam)"/>
 <circle r="11" fill="url(#glow)"/><circle r="2.5" fill="#d7f1ff"/>
 </g>
-<g transform="translate(955.0 385.1)"><title>2026-12-22 · 25</title>
-<rect x="-1.1" width="2.2" height="83.9" fill="url(#beam)"/>
-<circle r="11" fill="url(#glow)"/><circle r="2.5" fill="#d7f1ff"/>
+<g transform="translate(955.0 382.0)"><title>2026-12-22 · 26</title>
+<rect x="-1.1" width="2.2" height="87.0" fill="url(#beam)"/>
+<circle r="11" fill="url(#ember)"/><circle r="2.5" fill="#ffbf8d"/>
+<use xlink:href="#flare" transform="scale(.6)"/>
 </g>
-<g fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline id="track" points="45.0,469 61.5,469 78.1,469 94.6,469 111.2,459.9 127.7,469 144.3,447.4 160.8,469 177.4,453.7 193.9,469 210.5,447.4 227.0,469 243.5,469 260.1,469 276.6,469 293.2,469 309.7,469 326.3,469 342.8,469 359.4,469 375.9,469 392.5,469 409.0,469 425.5,469 442.1,469 458.6,469 475.2,456.8 491.7,459.9 508.3,382.0 524.8,385.1 541.4,469 557.9,469 574.5,469 591.0,469 607.5,469 624.1,469 640.6,456.8 657.2,469 673.7,459.9 690.3,469 706.8,469 723.4,469 739.9,469 756.5,469 773.0,469 789.5,469 806.1,456.8 822.6,444.3 839.2,469 855.7,453.7 872.3,422.5 888.8,385.1 905.4,469 921.9,419.4 938.5,456.8 955.0,385.1" pathLength="1000" stroke="#94bcef" stroke-opacity=".22"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline id="track" points="45.0,469 61.5,469 78.1,469 94.6,469 111.2,459.9 127.7,469 144.3,447.4 160.8,469 177.4,453.7 193.9,469 210.5,447.4 227.0,469 243.5,469 260.1,469 276.6,469 293.2,469 309.7,469 326.3,469 342.8,469 359.4,469 375.9,469 392.5,469 409.0,469 425.5,469 442.1,469 458.6,469 475.2,456.8 491.7,459.9 508.3,382.0 524.8,385.1 541.4,469 557.9,469 574.5,469 591.0,469 607.5,469 624.1,469 640.6,456.8 657.2,469 673.7,459.9 690.3,469 706.8,469 723.4,469 739.9,469 756.5,469 773.0,469 789.5,469 806.1,456.8 822.6,444.3 839.2,469 855.7,453.7 872.3,422.5 888.8,385.1 905.4,469 921.9,419.4 938.5,456.8 955.0,382.0" pathLength="1000" stroke="#94bcef" stroke-opacity=".22"/>
 </g>
 <text x="45" y="511" text-anchor="start" font-size="16" class="meta" letter-spacing="0">10 月 28 日</text>
 <text x="277" y="511" text-anchor="middle" font-size="16" class="meta" letter-spacing="0">11 月 11 日</text>
