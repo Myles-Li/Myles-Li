@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#060914">
+<title>White Hole · Myles</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--muted:#b0c0d5;--ice:#b8deff;--stroke:#ffffff35;--sun:#ffd2ae}
+body{margin:0;background:#050812;color:#f6f8ff;font:16px/1.5 system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+a:hover{text-decoration:underline}
+button,input{font:inherit}
+button,a,input{touch-action:manipulation}
+button{padding:11px 18px;cursor:pointer;border-radius:40px;border:1px solid var(--stroke);background:#0b1221bf;color:inherit;font-size:14px}
+button:hover{border-color:var(--ice)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--sun);outline-offset:5px}
+button:disabled{cursor:wait;opacity:.6}
+[hidden]{display:none!important}
+main{min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;isolation:isolate;position:relative}
+#field,#cover,.shade{position:fixed;inset:0;width:100%;height:100%;z-index:-3;touch-action:none}
+#field{cursor:grab;z-index:-2}
+#field:active{cursor:grabbing}
+#cover{object-fit:cover}
+.shade{pointer-events:none;z-index:-1;background:linear-gradient(#020610a6,transparent 23%,transparent 62%,#030710eb)}
+header,footer{padding:clamp(20px,3.5vw,64px);display:flex;justify-content:space-between;gap:20px;align-items:center}
+.brand{font-weight:400;font-size:18px;letter-spacing:.38em}
+.mono,label,output{font-family:ui-monospace,Consolas,monospace;font-size:12px;letter-spacing:.13em;text-transform:uppercase}
+header nav{display:flex;gap:24px;color:var(--muted);align-items:center}
+#status{color:var(--ice);display:flex;gap:10px;align-items:center}
+#status:before{content:'';width:6px;height:6px;background:currentColor;border-radius:50%;box-shadow:0 0 14px currentColor}
+#intro{padding:20px clamp(24px,7vw,120px);margin:10vh 0 0;align-self:flex-start;background:radial-gradient(ellipse at 28%,#040916e6,transparent 69%);pointer-events:none}
+#intro button{pointer-events:auto}
+h1{font-size:clamp(42px,6.3vw,100px);font-weight:250;line-height:1;letter-spacing:-.06em;margin:12px 0 24px}
+#intro p{color:#d8e4f2;font-size:15px;max-width:320px;text-wrap:balance}
+#start{background:#f1f6ff;color:#07111e;border:none;font-weight:600;padding:14px 25px;margin:6px 0 0}
+#start:hover{background:var(--sun)}
+footer{align-items:end;flex-wrap:wrap}
+#controls{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+label{display:grid;gap:8px;color:#dce9fb}
+input{display:block;width:clamp(100px,11vw,190px);margin:0;accent-color:var(--ice)}
+#pause{min-width:86px}
+#hint{position:absolute;top:15%;text-align:center;left:10%;right:10%;font-size:13px;letter-spacing:.02em;color:var(--muted);pointer-events:none}
+#shuffle{color:var(--sun);border-color:#ffd2ae88}
+#project{position:absolute;right:3vw;bottom:138px;background:#080f1df5;border:1px solid var(--stroke);border-radius:15px;padding:26px;width:min(420px,94vw);box-shadow:0 20px 80px #0009}
+#project a{display:block;color:var(--ice);font-size:22px;overflow-wrap:anywhere;line-height:1.24;margin-top:16px}
+#project p{color:#c1cddc;font-size:14px;overflow-wrap:anywhere}
+#dismiss{float:right;padding:0 7px;background:none;border:0;font-size:22px}
+#project .mono{color:var(--sun)}
+#credit{max-width:440px;color:var(--muted);font-size:13px}
+#credit a{text-decoration:underline}
+@media(max-width:840px){
+ header,footer{gap:12px}header nav{gap:14px}.mono{font-size:10px}
+ #intro{margin-top:31vh;text-shadow:0 2px 10px #000;background:linear-gradient(transparent,#030610ab);width:100%;padding-top:44px}
+ #intro p{margin:8px 0}
+ #cover{object-position:50% 32%;height:72%}
+ h1{margin:9px 0 16px}
+ #controls{display:grid;grid-template-columns:1fr 1fr;gap:14px 24px;width:100%}
+ #controls input{width:100%}#controls label{order:-1}
+ #hint{top:12%;font-size:12px}#project{bottom:210px}
+ #status{font-size:10px}.brand{font-size:15px}nav a:last-child{display:none}
+ footer{background:linear-gradient(transparent,#030610b0)}#credit{font-size:12px}
+}
+</style>
+</head>
+<body>
+<main>
+<img id="cover" src="cover.webp" alt="A white core surrounded by concentric arcs of blue and amber light.">
+<canvas id="field" hidden aria-label="White hole. Drag to rotate the disk. Use arrow keys or the controls below." tabindex="0"></canvas>
+<div class="shade"></div>
+<header>
+<a class="brand" href="https://github.com/Myles-Li">MYLES</a>
+<nav class="mono"><span id="status">Still</span><a href="https://github.com/Myles-Li/Myles-Li/tree/main/whitehole">About</a><a href="./field.glsl">GLSL ↗</a></nav>
+</header>
+<section id="intro">
+<div class="mono">A study in light</div>
+<h1>White Hole</h1>
+<p id="message">An imagined view of light escaping a rotating white hole.</p>
+<button id="start">▶ &nbsp; Start live view</button>
+</section>
+<div hidden id="hint">Drag to tilt · Scroll to zoom · Space to pause</div>
+<aside id="project" aria-live="polite" hidden><button id="dismiss" aria-label="Close project">×</button>
+<span class="mono" id="kind"></span><a id="repo"></a><p id="about"></p></aside>
+<footer>
+<div id="credit">An original visualization built with Codex. <a href="https://github.com/Myles-Li/Myles-Li/blob/main/whitehole/README.md">Process and references</a></div>
+<div id="controls" hidden>
+<button id="pause">Pause</button>
+<label>Light echoes<input type="range" id="echo" min="0" max="100" value="67"></label>
+<label>Zoom<input type="range" id="zoom" min="50" max="220" value="100"></label>
+<button id="reset">Reset view</button>
+</div>
+<button id="shuffle">Explore a project &nbsp; ↗</button>
+</footer>
+</main>
+<script src="viewer.js"></script>
+</body>
+</html>

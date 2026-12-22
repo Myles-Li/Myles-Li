@@ -1,0 +1,160 @@
+'use strict'
+const el = id => document.getElementById(id)
+const field = el('field')
+const echo = el('echo'), zoom = el('zoom')
+const clamp = (x,a,b) => Math.min(b,Math.max(a,x))
+let gl, program, scheduled = 0, running = false, last = 0
+let phase = .45, tilt = 0, angle = .177, drag = null
+let budget = matchMedia('(max-width: 840px)').matches ? 165000 : 360000
+let slow = 0
+const uniforms = {}
+function compile(kind, source) {
+  const shader = gl.createShader(kind)
+  gl.shaderSource(shader, '#version 300 es\nprecision highp float;\n'+source)
+  gl.compileShader(shader)
+  if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(shader))
+  gl.attachShader(program,shader)
+  gl.deleteShader(shader)
+}
+function fit() {
+  const scale = Math.min(1.5,devicePixelRatio,Math.sqrt(budget/(innerWidth*innerHeight)))
+  field.width = Math.max(1,Math.floor(innerWidth*scale))
+  field.height = Math.max(1,Math.floor(innerHeight*scale))
+  gl.viewport(0,0,field.width,field.height)
+}
+function paint() {
+  const aspect = field.width/field.height
+  gl.uniform2f(uniforms.resolution,field.width,field.height)
+  gl.uniform2f(uniforms.origin,.5,aspect<.9?.59:.5)
+  const params = {phase,tilt,angle,spin:1,zoom:zoom.value/100*Math.min(1.07,aspect*1.06),warpStrength:echo.value/100}
+  for (const key in params) gl.uniform1f(uniforms[key],params[key])
+  gl.drawArrays(gl.TRIANGLES,0,3)
+}
+function kick(){
+  if(!scheduled && !document.hidden && program) scheduled=requestAnimationFrame(tick)
+}
+function tick(now){
+  scheduled = 0
+  if(document.hidden || !program) return
+  const dt = now - last
+  if(running && last && dt < 48) { kick(); return }
+  if(running && last){
+    phase = (phase+Math.min(dt,100)*.00062)%(2*Math.PI)
+    slow = dt>88 ? slow+1 : 0
+    if(slow>6 && budget>88000) {budget=Math.floor(budget*.68);fit();slow=0}
+  }
+  last=now
+  paint()
+  if(running) kick()
+}
+function play(on) {
+  running=on
+  el('pause').textContent=on?'Pause':'Play'
+  el('status').textContent=on?'Live':'Paused'
+  last=0
+  kick()
+}
+function fallback(){
+  running=false
+  program=null
+  field.hidden=true
+  el('cover').hidden=false
+  el('controls').hidden=el('hint').hidden=true
+  el('start').hidden=true
+  el('intro').hidden=el('credit').hidden=false
+  el('message').textContent='Live rendering is unavailable here. The still view and project explorer still work.'
+  el('status').textContent='Still'
+}
+el('start').onclick=async()=>{
+  el('start').disabled=true
+  el('start').textContent='Preparing…'
+  try{
+    const result=await fetch('./field.glsl')
+    if(!result.ok) throw Error('Shader unavailable')
+    const source=await result.text()
+    gl=field.getContext('webgl2',{alpha:false,antialias:false,depth:false,stencil:false,powerPreference:'low-power',failIfMajorPerformanceCaveat:true})
+    if(!gl) throw Error('No hardware WebGL2')
+    program=gl.createProgram()
+    compile(gl.VERTEX_SHADER,'void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(p*2.-1.,0.,1.);}')
+    compile(gl.FRAGMENT_SHADER,source)
+    gl.linkProgram(program)
+    if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program))
+    gl.useProgram(program)
+    for(const key of ['phase','resolution','origin','tilt','angle','spin','zoom','warpStrength'])
+      uniforms[key]=gl.getUniformLocation(program,key)
+    fit()
+    field.hidden=false
+    paint()
+    el('intro').hidden=el('cover').hidden=el('credit').hidden=true
+    el('controls').hidden=el('hint').hidden=false
+    if(matchMedia('(pointer:coarse)').matches) el('hint').textContent='Drag to tilt · Use the sliders to change the view'
+    play(true)
+  }catch(err){ console.warn(err.message); fallback() }
+}
+field.addEventListener('webglcontextlost',fallback)
+addEventListener('resize',()=>{if(program){fit();kick()}})
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){cancelAnimationFrame(scheduled);scheduled=0}
+  else if(program){last=0;kick()}
+})
+addEventListener('blur',()=>{if(program && running) play(false)})
+el('pause').onclick=()=>play(!running)
+el('reset').onclick=()=>{angle=.177;tilt=0;phase=.45;zoom.value=100;echo.value=67;kick()}
+echo.oninput=zoom.oninput=kick
+field.onpointerdown=e=>{
+  if(drag) return
+  field.setPointerCapture(e.pointerId)
+  drag={x:e.clientX,y:e.clientY,tilt,angle,id:e.pointerId}
+  el('hint').hidden=true
+}
+field.onpointermove=e=>{
+  if(drag?.id!==e.pointerId) return
+  tilt=drag.tilt-4*(e.clientX-drag.x)/innerWidth
+  angle=clamp(drag.angle+(e.clientY-drag.y)/innerHeight,.065,.72)
+  kick()
+}
+field.onlostpointercapture=()=>drag=null
+field.addEventListener('wheel',e=>{
+  if(e.ctrlKey)return
+  e.preventDefault()
+  zoom.value=Number(zoom.value)-e.deltaY*.09
+  kick()
+},{passive:false})
+addEventListener('keydown',e=>{
+  if(e.key==='Escape'){el('project').hidden=true;return}
+  if(!program || e.target.closest('button,a,input'))return
+  if(e.key===' ') play(!running)
+  else if(e.key==='ArrowLeft')tilt-=.09
+  else if(e.key==='ArrowRight')tilt+=.09
+  else if(e.key==='ArrowDown')angle=clamp(angle+.04,.065,.72)
+  else if(e.key==='ArrowUp')angle=clamp(angle-.04,.065,.72)
+  else return
+  e.preventDefault()
+  kick()
+})
+let catalog=[], remaining=[]
+el('dismiss').onclick=()=>{el('project').hidden=true;el('shuffle').focus()}
+el('shuffle').onclick=async()=>{
+  const button=el('shuffle')
+  button.disabled=true
+  if(!catalog.length){
+    try{
+      const res=await fetch('https://raw.githubusercontent.com/Myles-Li/Myles-Li/orbits/catalog.json',{signal:AbortSignal.timeout(4800)})
+      if(!res.ok)throw Error()
+      catalog=(await res.json()).filter(r=>/^[\w.-]+$/.test(r.name)).filter(r=>r.name!=='.'&&r.name!=='..')
+      if(!catalog.length)throw Error()
+    }catch{
+      catalog=[{name:'Cijian',language:'Java',description:'Floating flashcards for Android.'},
+        {name:'first-symbol-memory',language:'Lean',description:'How long can a model remember its first input?'}]
+    }
+  }
+  if(!remaining.length)remaining=catalog.slice()
+  const p=remaining.splice(Math.floor(Math.random()*remaining.length),1)[0]
+  el('kind').textContent='Project · '+p.language
+  el('repo').textContent=p.name+' ↗'
+  el('repo').href='https://github.com/Myles-Li/'+p.name
+  el('about').textContent=p.description
+  el('project').hidden=false
+  button.textContent='Another project ↻'
+  button.disabled=false
+}
