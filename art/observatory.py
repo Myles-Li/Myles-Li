@@ -5,7 +5,6 @@ import random
 import math
 import os
 import re
-from collections import Counter
 from datetime import date, datetime, timedelta, timezone
 from html import escape
 from html.parser import HTMLParser
@@ -16,7 +15,6 @@ from urllib.request import Request, urlopen
 OWNER = 'Myles-Li'
 JST = timezone(timedelta(hours=9))
 OUT = Path('observatory')
-COLORS = ['#8fcfff', '#ffbc86', '#bcabff', '#ff97aa', '#82ddcb']
 
 
 def fetch(url, data=None):
@@ -172,6 +170,7 @@ def stats(counts):
 
 def definitions():
     return """<defs>
+<linearGradient id="fade" x2="0" y2="1"><stop stop-color="#02040a"/><stop offset="1" stop-color="#02040a" stop-opacity="0"/></linearGradient>
 <radialGradient id="glow"><stop stop-color="white"/><stop offset=".07" stop-color="white" stop-opacity=".97"/>
 <stop offset=".17" stop-color="#b4dbff" stop-opacity=".56"/><stop offset=".42" stop-color="#6797ff" stop-opacity=".18"/>
 <stop offset="1" stop-color="#3b85fc" stop-opacity="0"/></radialGradient>
@@ -183,8 +182,8 @@ def definitions():
 <style>
 text{font-family:'Segoe UI',-apple-system,Arial,'Microsoft YaHei','PingFang SC',sans-serif;fill:#f7faff}
 .meta{fill:#b4c8df}.ice{fill:#bfe3ff}.gold{fill:#ffcca0}
-.serif{font-family:Georgia,'Times New Roman','Songti SC',serif}
-.label{paint-order:stroke;stroke:#030613;stroke-opacity:.67;stroke-width:3px;stroke-linejoin:round}
+.large{font-weight:550}.serif{font-family:Georgia,'Times New Roman','Songti SC',serif}
+.label{paint-order:stroke;stroke:#030613;stroke-opacity:.72;stroke-width:4px;stroke-linejoin:round}
 </style>"""
 
 
@@ -197,26 +196,27 @@ def caption(name, zh=False):
     # Optional display titles. Placement and links always come from the current pins.
     titles = {
         'Cijian': ('Cijian', '词间'),
-        'matmul-4x4-rank-41': ('4×4 matrices', '4×4 矩阵乘法'),
-        'lora-merge-capacity': ('LoRA merging', 'LoRA 合并'),
-        'sharded-nucleus-sampling': ('Top-p sampling', '分片 Top-p 采样'),
-        'moe-placement-regret': ('MoE placement', 'MoE 专家分配'),
+        'matmul-4x4-rank-41': ('4×4 rank', '4×4 矩阵'),
+        'lora-merge-capacity': ('LoRA merge', 'LoRA 合并'),
+        'sharded-nucleus-sampling': ('Top-p sampling', '分片采样'),
+        'moe-placement-regret': ('MoE experts', 'MoE 分配'),
         'first-symbol-memory': ('First symbol', '首符号记忆'),
     }
     if name in titles:
         return titles[name][int(zh)]
     words = name.replace('-', ' ').replace('_', ' ').split()
     title = ' '.join(words)
-    while len(title)>16 and len(words)>1:
+    while len(title)>12 and len(words)>1:
         words.pop()
         title = ' '.join(words)
-    return title[:15]+'…' if len(title)>16 else title or name[:16]
+    return title[:10]+'…' if len(title)>12 else title or name[:12]
 
 
-def scene(projects, zh):
+def scene(projects, zh, compact):
     sky = Path(__file__).resolve().parents[1]/'docs/sky.webp'
     data = base64.b64encode(sky.read_bytes()).decode('ascii')
     out = [f'<image x="-360" width="1000" height="300" xlink:href="data:image/webp;base64,{data}"/>']
+    out.append('<rect x="-360" width="1000" height="56" fill="url(#fade)"/>')
     xy = list(map(coordinates, LIBRA))
     lines = ''.join(f'M{xy[a][0]} {xy[a][1]}L{xy[b][0]} {xy[b][1]}' for a,b in LINKS)
     out.append(f'<path d="{lines}" fill="none" stroke="#b7daff" stroke-width="1.3" opacity=".85"/>')
@@ -226,17 +226,34 @@ def scene(projects, zh):
     pins = {p['pin']:p for p in projects if 'pin' in p}
     for i,(x,y) in enumerate(xy):
         p = pins.get(i+1)
-        sym,_,_,side,dy = LIBRA[i]
+        side = LIBRA[i][3]
         glow = 'ember' if i in (0,3) else 'glow'
         scale = [1.18,1.36,.86,1.04,.78,.9][i] if p else .46
         out.append(f"""<g transform="translate({x} {y}) scale({scale})">
 <circle r="34" fill="url(#{glow})"/><use xlink:href="#flare"/>
 <circle r="3.2" fill="#fff"/></g>""")
-        anchor = 'end' if side<0 else 'start'
-        tx = x+side*23
-        # The full repository name is available in the interactive map and index.
-        short = caption(p['name'], zh) if p else ''
-        out.append(label(tx,y+dy,sym+'\u2003'+short,18,'label',anchor))
+        if p:
+            # The chart only needs one label per pin. The full record is in the atlas.
+            short = caption(p['name'], zh)
+            if compact and short=='Top-p sampling':
+                short = 'Top-p'
+            # Leave room for future wider names when a repository moves across the sky.
+            size = 34 if compact else 29
+            available = (x if side<0 else 640-x)-50
+            def advance(text):
+                return size*sum(1 if ord(c)>255 or c in 'WM' else
+                                .31 if c in ' jilrtf.' else .57 for c in text)
+            if advance(short)>available:
+                if ' ' in short and advance(short.split()[0])<available:
+                    short = short.split()[0]
+                else:
+                    while len(short)>1 and advance(short+'…')>available:
+                        short = short[:-1]
+                    short = short+'…'
+            anchor = 'end' if side<0 else 'start'
+            # Move the two western labels apart without changing their star coordinates.
+            dy = {2:-16,4:32}.get(i,11)
+            out.append(label(x+side*27,y+dy,short,size,'label large',anchor))
     return '\n'.join(out)
 
 
@@ -248,46 +265,43 @@ def svg(w,h,title):
 
 
 def draw(projects, days, counts, zh=False, compact=False):
-    width, height = (640, 708) if compact else (1000, 526)
+    width, height = (640, 854) if compact else (1000, 598)
     def t(en,cn):
         return cn if zh else en
     s = [svg(width,height,t('Libra · pinned projects and daily contributions','天秤座 · 置顶项目与每日贡献'))]
-    offset = 0 if compact else 360
-    s += [f'<g transform="translate({offset} 0)">', scene(projects,zh), '</g>']
+    dx,dy = (0,99) if compact else (360,25)
+    s += [f'<g transform="translate({dx} {dy})">', scene(projects,zh,compact), '</g>']
     stars = sum(p['stars'] for p in projects)
-    langs = Counter(p['language'] for p in projects).most_common()
-    if len(langs)>4:
-        langs = langs[:3]+[('Other',sum(n for _,n in langs[3:]))]
-    if compact:
-        s += [label(34,353,t('LIBRA','天秤座'),39,'serif',space=6),
-              label(34,396,t('Project atlas ↗','打开项目星图 ↗'),24,'ice'),
-              label(283,349,len(projects),42), label(283,385,t('Projects','公开项目'),22,'meta'),
-              label(457,349,stars,42,'gold'), label(457,385,t('Stars received','收到的星标'),22,'meta')]
-    else:
-        s += [label(44,70,t('LIBRA','天秤座'),47,'serif',space=7),
-              label(46,105,t('Project atlas ↗','打开项目星图 ↗'),20,'ice'),
-              label(44,169,len(projects),42),label(44,198,t('Public projects','公开项目'),18,'meta'),
-              label(219,169,stars,42,'gold'),label(219,198,t('Stars received','收到的星标'),18,'meta')]
-    for i,(lang,n) in enumerate(langs):
-        x = 41+i*150 if compact else 51+165*(i%2)
-        y = 441 if compact else 236+33*(i//2)
-        s.append(f'<circle cx="{x}" cy="{y-6}" r="4.2" fill="{COLORS[i]}"/>')
-        s.append(label(x+14,y,f"{lang[:8]}  {n}",21 if compact else 17))
-    start = 474 if compact else 305
-    edge = 35 if compact else 45
-    end = width-edge
-    s.append(f'<path d="M{edge} {start}H{end}" stroke="#253246"/>')
-    s.append(label(edge,start+47,t(f'{sum(counts)} contributions in 8 weeks',f'近 8 周贡献 {sum(counts)} 次'),24))
     run = stats(counts)
-    unit = 'day' if run == 1 else 'days'
-    s.append(label(end,start+46,t(f'Best streak · {run} {unit}',f'最长连续 {run} 天'),20,'meta','end'))
-    baseline = height-57
+    edge = 33 if compact else 43
+    end = width-edge
+    if compact:
+        s += [label(edge,72,t('LIBRA','天秤座'),63,'serif',space=4),
+              label(end,65,t('Project atlas ↗','项目星图 ↗'),35,'ice','end')]
+        for x,value,text in [(111,len(projects),t('Projects','公开项目')),
+                             (303,stars,t('Stars','收到的星标')),
+                             (508,t(f'{run}d',f'{run} 天'),t('Best streak','最长连续'))]:
+            s += [label(x,476,value,66,'gold' if x==303 else '','middle'),
+                  label(x,527,text,33,'meta','middle')]
+        start = 563
+    else:
+        s += [label(edge,106,t('LIBRA','天秤座'),77,'serif',space=6),
+              label(edge,158,t('Project atlas ↗','项目星图 ↗'),33,'ice'),
+              label(edge,255,len(projects),72), label(edge,306,t('Projects','公开项目'),30,'meta'),
+              label(228,255,stars,72,'gold'), label(228,306,t('Stars','收到星标'),30,'meta')]
+        start = 352
+    s.append(f'<path d="M{edge} {start}H{end}" stroke="#374761"/>')
+    s.append(label(edge,start+62,t(f'{sum(counts)} contributions in 8 weeks',f'近 8 周贡献 {sum(counts)} 次'),39 if compact else 35,'large'))
+    if not compact:
+        unit = 'day' if run==1 else 'days'
+        s.append(label(end,start+62,t(f'Best streak · {run} {unit}',f'最长连续 {run} 天'),28,'meta','end'))
+    baseline = height-78
     span = (end-edge)/(len(counts)-1)
     peak = max(1,max(counts))
     path = []
     for i,n in enumerate(counts):
         x = round(edge+span*i,1)
-        y = round(baseline-((81*n/peak)+6 if n else 0),1)
+        y = round(baseline-(((110 if compact else 75)*n/peak)+9 if n else 0),1)
         path.append(f'{x},{y}')
         s.append(f'<g transform="translate({x} {y})"><title>{days[i]} · {n}</title>')
         if n:
@@ -303,10 +317,10 @@ def draw(projects, days, counts, zh=False, compact=False):
     # Static here to keep the GitHub image cheap. The interactive atlas animates this trace.
     s.append(f'<g fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline id="track" points="{" ".join(path)}" pathLength="1000" stroke="#94bcef" stroke-opacity=".22"/>')
     s.append('</g>')
-    for i in ([0,28,55] if compact else [0,14,28,42,55]):
+    for i in [0,28,55]:
         stamp = days[i]
         name = t(stamp.strftime('%b %d'),f'{stamp.month} 月 {stamp.day} 日')
-        s.append(label(round(edge+span*i),height-15,name,20 if compact else 16,'meta',
+        s.append(label(round(edge+span*i),height-22,name,32 if compact else 27,'meta',
                        'start' if i==0 else 'end' if i==55 else 'middle'))
     return '\n'.join(s+['</svg>'])+'\n'
 
@@ -326,6 +340,11 @@ def index(projects, days, counts, zh):
                '星标和主要语言按公开项目统计，排除 fork 和主页仓库。贡献数据取自 GitHub 公开日历。项目按最近推送时间排列，时区为 UTC+9。'),'',
              t('| Project | Pin | Stars | Primary language | Last push |','| 项目 | 置顶星位 | 星标 | 主要语言 | 最近推送 |'),
              '| --- | --- | ---: | --- | --- |']
+    totals = {}
+    for p in projects:
+        lang = p['language']
+        totals[lang] = totals.get(lang, 0)+1
+    lines[-2:-2] = [t('Projects by primary language','按主要语言统计项目数')+'  ·  '+'  ·  '.join(f'{lang} {n}' for lang,n in sorted(totals.items(),key=lambda kv:-kv[1])),'']
     for p in projects:
         name = p['name']
         stamp = datetime.fromisoformat(p['pushed']).astimezone(JST)

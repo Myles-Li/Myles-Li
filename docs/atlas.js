@@ -105,7 +105,7 @@ async function load(){
   all=(await res.json()).filter(p=>/^[\w.-]+$/.test(p.name)&&!['.','..'].includes(p.name)&&Number.isFinite(p.x)&&Number.isFinite(p.y))
   if(!all.length)throw Error()
   el('language').add(new Option(t('All languages','全部语言'),''))
-  for(const lang of [...new Set(all.map(p=>p.language))].sort())el('language').add(new Option(lang,lang))
+  for(const lang of [...new Set(all.map(p=>p.language))].sort())el('language').add(new Option(lang+' · '+all.filter(p=>p.language===lang).length,lang))
   current=all.find(p=>p.name===location.hash.slice(1))
   plot()
   update()
