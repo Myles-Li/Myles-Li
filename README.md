@@ -39,13 +39,13 @@ For my first serious try at AI for Math, I went straight to [Left to Solve](http
 
 <a href="https://myles-li.github.io/Myles-Li/atlas.html">
   <picture>
-    <source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/Myles-Li/Myles-Li/orbits/libra-mobile.svg">
+    <source media="(max-width: 1023px)" srcset="https://raw.githubusercontent.com/Myles-Li/Myles-Li/orbits/libra-mobile.svg">
     <img width="100%" src="https://raw.githubusercontent.com/Myles-Li/Myles-Li/orbits/libra.svg" alt="Libra · Explore pinned projects, stars received, repositories by primary language and eight weeks of daily contributions.">
   </picture>
 </a>
 
 <p align="center">
-  I’m a Libra. The brightest stars are my pinned projects. <a href="https://myles-li.github.io/Myles-Li/atlas.html">Explore the sky ↗</a>
+  I’m a Libra. The bright stars are my pins. <a href="https://myles-li.github.io/Myles-Li/atlas.html">Explore&nbsp;↗</a>
 </p>
 <p align="center">
   <a href="https://myles-li.github.io/Myles-Li/#discover">Random project</a> &nbsp; · &nbsp;

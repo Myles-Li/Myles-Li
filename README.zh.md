@@ -39,13 +39,13 @@
 
 <a href="https://myles-li.github.io/Myles-Li/atlas.html?lang=zh">
   <picture>
-    <source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/Myles-Li/Myles-Li/orbits/libra-mobile-zh.svg">
+    <source media="(max-width: 1023px)" srcset="https://raw.githubusercontent.com/Myles-Li/Myles-Li/orbits/libra-mobile-zh.svg">
     <img width="100%" src="https://raw.githubusercontent.com/Myles-Li/Myles-Li/orbits/libra-zh.svg" alt="天秤座 · 打开星图，查看置顶项目、收到的星标、各语言的项目数和近八周的每日贡献。">
   </picture>
 </a>
 
 <p align="center">
-  我是天秤座，亮星是我的置顶项目。 <a href="https://myles-li.github.io/Myles-Li/atlas.html?lang=zh">探索 ↗</a>
+  我是天秤座，亮星是我的置顶项目。 <a href="https://myles-li.github.io/Myles-Li/atlas.html?lang=zh">探索&nbsp;↗</a>
 </p>
 <p align="center">
   <a href="https://myles-li.github.io/Myles-Li/#discover">随机项目</a> &nbsp; · &nbsp;
