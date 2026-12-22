@@ -2,7 +2,7 @@
 
 [English](README.md) · [探索天秤座](https://myles-li.github.io/Myles-Li/atlas.html?lang=zh)
 
-[![158 · 2026-10-28 – 2026-12-22](libra-zh.svg)](https://myles-li.github.io/Myles-Li/atlas.html?lang=zh)
+[![161 · 2026-10-28 – 2026-12-22](libra-zh.svg)](https://myles-li.github.io/Myles-Li/atlas.html?lang=zh)
 
 天秤座的亮星按 GitHub 置顶顺序分配。下方每个点是一天，越高代表当天贡献越多，最亮处是这八周里贡献最多的一天。
 
@@ -12,7 +12,7 @@
 
 | 项目 | 置顶星位 | 星标 | 主要语言 | 最近推送 |
 | --- | --- | ---: | --- | --- |
-| [shared-softmax-kl](https://github.com/Myles-Li/shared-softmax-kl) |  | 0 | Typst | 2026-12-22 20:19 |
+| [shared-softmax-kl](https://github.com/Myles-Li/shared-softmax-kl) |  | 0 | Typst | 2026-12-22 21:25 |
 | [bounded-training-targets](https://github.com/Myles-Li/bounded-training-targets) |  | 0 | Typst | 2026-12-22 18:43 |
 | [parallel-sampling-shared-choices](https://github.com/Myles-Li/parallel-sampling-shared-choices) |  | 0 | Typst | 2026-12-22 16:50 |
 | [mf01-five-products](https://github.com/Myles-Li/mf01-five-products) |  | 0 | Lean | 2026-12-22 16:28 |
