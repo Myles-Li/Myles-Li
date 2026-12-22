@@ -26,7 +26,7 @@ My favorite problems take a few minutes to explain, real insight to solve, and a
 
 I pick questions with AI and keep asking, “How could I check that myself?” Codex and other AI assistants do much of the reading, math, coding, testing and writing. I’m learning as I go. The project notes say which parts have been checked in Lean.
 
-[*I need someone to Lean on.*](https://github.com/Myles-Li?tab=repositories&q=topic%3Alean4&type=source&sort=updated)
+*I need someone to Lean on.*
 
 <details>
 <summary>My first pick · 100/100</summary>
@@ -41,13 +41,14 @@ For my first serious try at AI for Math, I went straight to [Left to Solve](http
 
 <a href="https://myles-li.github.io/Myles-Li/atlas.html">
   <picture>
+    <source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/Myles-Li/Myles-Li/orbits/libra-horizon.svg">
     <source media="(max-width: 1023px)" srcset="https://raw.githubusercontent.com/Myles-Li/Myles-Li/orbits/libra-mobile.svg?v=night">
     <img width="100%" src="https://raw.githubusercontent.com/Myles-Li/Myles-Li/orbits/libra.svg?v=night" alt="Libra · Explore pinned projects, stars received, and eight weeks of daily contributions.">
   </picture>
 </a>
 
 <p align="center">
-  I’m a Libra. The bright stars are my pins. <a href="https://myles-li.github.io/Myles-Li/atlas.html">Explore</a>
+  I’m a Libra. <a href="https://myles-li.github.io/Myles-Li/atlas.html">The bright stars are my pins.</a>
 </p>
 <p align="center">
   <a href="https://myles-li.github.io/Myles-Li/#discover">Random project</a> &nbsp; · &nbsp;
