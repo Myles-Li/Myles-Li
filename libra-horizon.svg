@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 500" width="1000" height="500" role="img">
-<title>Libra · 25 projects  ·  4 stars</title>
+<title>Libra · 26 projects  ·  4 stars</title>
 <metadata>Copyright 2014 The Source Serif 4 Project Authors (https://github.com/adobe-fonts/source-serif)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
@@ -125,8 +125,9 @@ text{font-family:SourceSerif,Georgia,'Songti SC',STSong,'Noto Serif CJK SC',SimS
  M129 30C158 30 157 65 130 65H110
  M190 65V0H210C235 0 235 34 209 34H190 M205 34Q213 34 219 45L232 65
  M264 65L289 0L314 65 M271 46H307"/>
-<text x="77" y="305" text-anchor="start" font-size="38" class="meta" letter-spacing="0.5">25 projects  ·  4 stars</text>
+<text x="77" y="305" text-anchor="start" font-size="38" class="meta" letter-spacing="0.5">26 projects  ·  4 stars</text>
 <path d="M810.9 145.3L722.6 50.2M722.6 50.2L659.9 127.5M659.9 127.5L766.3 277.3M766.3 277.3L810.9 145.3M659.9 127.5L598.1 155.2M598.1 155.2L654.9 318.0" fill="none" stroke="#c9e0ff" stroke-width="1.8" opacity=".62"/>
+<g transform="translate(543.9 261.5)"><circle r="9" fill="url(#glow)"/><circle r="1.6" fill="#dbeeff"/></g>
 <g transform="translate(904.8 197.3)"><circle r="9" fill="url(#glow)"/><circle r="1.6" fill="#dbeeff"/></g>
 <g transform="translate(755.4 207.5)"><circle r="9" fill="url(#glow)"/><circle r="1.6" fill="#dbeeff"/></g>
 <g transform="translate(511.5 89.1)"><circle r="9" fill="url(#glow)"/><circle r="1.6" fill="#dbeeff"/></g>

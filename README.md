@@ -2,16 +2,17 @@
 
 [中文](README.zh.md) · [Explore Libra](https://myles-li.github.io/Myles-Li/atlas.html)
 
-[![165 · 2026-10-28 – 2026-12-22](libra.svg)](https://myles-li.github.io/Myles-Li/atlas.html)
+[![172 · 2026-10-28 – 2026-12-22](libra.svg)](https://myles-li.github.io/Myles-Li/atlas.html)
 
 The brightest stars in Libra show my pinned projects in GitHub order. Each day in the last eight weeks has one dot. Higher points mean more contributions. The brightest spike marks the busiest day.
 
 Stars received and primary language counts cover my public projects, excluding forks and the profile repository. The calendar comes from my public GitHub profile. Sorted by latest push, in UTC+9.
 
-Projects by primary language  ·  Lean 10  ·  Python 8  ·  Typst 6  ·  Java 1
+Projects by primary language  ·  Lean 11  ·  Python 8  ·  Typst 6  ·  Java 1
 
 | Project | Pin | Stars | Primary language | Last push |
 | --- | --- | ---: | --- | --- |
+| [short-menu-attention](https://github.com/Myles-Li/short-menu-attention) |  | 0 | Lean | 2026-12-23 01:29 |
 | [shared-softmax-kl](https://github.com/Myles-Li/shared-softmax-kl) |  | 0 | Typst | 2026-12-22 21:25 |
 | [bounded-training-targets](https://github.com/Myles-Li/bounded-training-targets) |  | 0 | Typst | 2026-12-22 18:43 |
 | [parallel-sampling-shared-choices](https://github.com/Myles-Li/parallel-sampling-shared-choices) |  | 0 | Typst | 2026-12-22 16:50 |
