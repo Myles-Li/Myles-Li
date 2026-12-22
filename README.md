@@ -20,11 +20,11 @@ I’m **Myles**, a second-year computer science student at Temple University, Ja
 
 I started out wondering how far AI could get on a hard math problem. Lately I’ve been turning that question around.
 
-### What math could change how we build AI?
+### What math could change how we build AI?
 
 My favorite problems take a few minutes to explain, real insight to solve, and an ordinary laptop to check.
 
-I pick questions with AI and keep asking, “How could I check that myself?” Codex and other AI assistants do much of the reading, math, coding, testing and writing. I’m learning as I go. The project notes say which parts have been checked in Lean.
+I pick questions with AI and keep asking, “How could I check that myself?” Codex and other AI assistants do much of the reading, math, coding, testing and writing. I’m learning as I go. The project notes say which parts have been checked in Lean.
 
 *I need someone to Lean on.*
 
