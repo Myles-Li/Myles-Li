@@ -16,8 +16,17 @@ The shader, renderer, interface and profile graphics were developed independentl
 
 From the repository root, serve the viewer with `python -m http.server 8000 --bind 127.0.0.1 --directory docs` and open [localhost](http://127.0.0.1:8000/). Press **Start live view** to initialize WebGL 2. Drag to change the viewing angle. Use the wheel or the zoom slider to move closer. Pause to render a single higher-resolution frame. **Explore a project** draws from the [public project index](https://github.com/Myles-Li/Myles-Li/tree/orbits) without repeating a project until the list runs out.
 
-The profile banner is pre-rendered at 1680 × 588. Its 68 frames play twice. Narrow windows and reduced-motion browsers get the still version. No WebGL runs on the GitHub profile. On Windows, with Python, Pillow, ModernGL, OpenGL 3.3 and Segoe UI Light installed, run `python whitehole/render.py 68` from the repository root to regenerate both WebP images and the viewer cover. The font file is read locally. It is not distributed.
+The profile banner is pre-rendered at 1680 × 588. Its 68 frames loop every 6.392 seconds on desktop and mobile. The loop flag is the only byte that changed from the two-play version. Browsers that request reduced motion get a still instead. No WebGL runs on the GitHub profile. On Windows, with Python, Pillow, ModernGL, OpenGL 3.3 and Segoe UI Light installed, run `python whitehole/render.py 68` from the repository root to regenerate both WebP images and the viewer cover. The font file is read locally. It is not distributed.
 
-## Public activity
+## Libra
 
-[The generator](../art/observatory.py) reads the public GitHub calendar and public repositories. The [workflow](../.github/workflows/observatory.yml) refreshes the `orbits` branch daily and can be run manually from Actions. It keeps the previous snapshot on a failed fetch. The language counts are counts of repositories by primary language. Forks and this profile repository are excluded from the project list.
+[Open the project atlas](https://myles-li.github.io/Myles-Li/atlas.html) · [Browse the index](https://github.com/Myles-Li/Myles-Li/tree/orbits)
+
+I'm a Libra. I use six bright stars in the constellation for my pinned projects. Their positions use rounded [J2000 coordinates](https://en.wikipedia.org/wiki/List_of_stars_in_Libra) projected onto a plane with north up and east left. The [IAU teaching chart](https://www.astro4edu.org/resources/diagram/9P17by35Gr8/) gives the sky orientation. The connecting lines, star sizes, colors and background are artistic choices. The other project positions are seeded by repository name. The [procedural sky](../art/sky.cjs) can be regenerated with `node art/sky.cjs` and FFmpeg from the repository root. The profile uses a static SVG with an embedded sky. The comet travels over the daily contribution counts only inside the interactive atlas.
+
+[The generator](../art/observatory.py) reads public GitHub data. The [workflow](../.github/workflows/observatory.yml) refreshes the `orbits` branch daily and can be run manually from Actions. A failed fetch leaves the previous snapshot intact. No project list needs editing.
+
+* The list includes public, non-fork projects owned by this account, excluding the profile itself. Stars received are summed across these projects. Each project counts once under its primary language.
+* Pinned projects from this list follow the public pin order. The atlas uses the full names. On the profile some names have short display titles.
+* The contribution graph covers the last 56 calendar days visible on the public profile. One point represents a day. Height shows the count and the streak is the longest run of active days in that period.
+* Run `python art/test_observatory.py` for offline checks. Run `python art/observatory.py` to build a local snapshot in `observatory/`.

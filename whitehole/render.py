@@ -58,5 +58,5 @@ else:
             program['origin']=(.679,.5)
         imgs.append(pic)
         if i%20==0:print(i,round(time.time()-start,2),flush=True)
-    imgs[0].save('assets/white-hole.webp',format='WEBP',save_all=True,append_images=imgs[1:],loop=2,duration=round(6400/frames),quality=81,method=3)
-    print('bytes',Path('assets/white-hole.webp').stat().st_size)
+    imgs[0].save('assets/white-hole-loop.webp',format='WEBP',save_all=True,append_images=imgs[1:],loop=0,duration=round(6400/frames),quality=81,method=3)
+    print('bytes',Path('assets/white-hole-loop.webp').stat().st_size)

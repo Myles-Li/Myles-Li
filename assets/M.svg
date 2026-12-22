@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
-<title>Memory</title>
-<circle cx="12" cy="12" r="10.9" fill="#0b1325" stroke="#89bfff" stroke-width="1.4"/>
-<ellipse cx="12" cy="12" rx="9" ry="4.6" fill="none" stroke="#89bfff" stroke-width="1.15" transform="rotate(-60 12 12)"/>
-<circle cx="12" cy="12" r="2.6" fill="#89bfff"/>
-</svg>
