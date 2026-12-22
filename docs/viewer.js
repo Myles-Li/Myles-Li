@@ -5,14 +5,13 @@ const echo = el('echo'), zoom = el('zoom')
 const clamp = (x,a,b) => Math.min(b,Math.max(a,x))
 let gl, program, scheduled = 0, running = false, last = 0
 let phase = .45, tilt = 0, angle = .177, drag = null
-let budget = matchMedia('(max-width: 840px)').matches ? 165000 : 360000
-let slow = 0
+let budget = matchMedia('(max-width: 840px)').matches ? 132000 : 270000
+let slow = 0, ready = false
 const uniforms = {}
 function compile(kind, source) {
   const shader = gl.createShader(kind)
   gl.shaderSource(shader, '#version 300 es\nprecision highp float;\n'+source)
   gl.compileShader(shader)
-  if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(shader))
   gl.attachShader(program,shader)
   gl.deleteShader(shader)
 }
@@ -25,17 +24,17 @@ function fit() {
 function paint() {
   const aspect = field.width/field.height
   gl.uniform2f(uniforms.resolution,field.width,field.height)
-  gl.uniform2f(uniforms.origin,.5,aspect<.9?.59:.5)
+  gl.uniform2f(uniforms.origin,.5,aspect < .9 ? .59 : .5)
   const params = {phase,tilt,angle,spin:1,zoom:zoom.value/100*Math.min(1.07,aspect*1.06),warpStrength:echo.value/100}
   for (const key in params) gl.uniform1f(uniforms[key],params[key])
   gl.drawArrays(gl.TRIANGLES,0,3)
 }
 function kick(){
-  if(!scheduled && !document.hidden && program) scheduled=requestAnimationFrame(tick)
+  if(!scheduled && !document.hidden && ready && program) scheduled=requestAnimationFrame(tick)
 }
 function tick(now){
   scheduled = 0
-  if(document.hidden || !program) return
+  if(document.hidden || !program || !ready) return
   const dt = now - last
   if(running && last && dt < 48) { kick(); return }
   if(running && last){
@@ -56,6 +55,7 @@ function play(on) {
 }
 function fallback(){
   running=false
+  ready=false
   program=null
   field.hidden=true
   el('cover').hidden=false
@@ -74,21 +74,28 @@ el('start').onclick=async()=>{
     const source=await result.text()
     gl=field.getContext('webgl2',{alpha:false,antialias:false,depth:false,stencil:false,powerPreference:'low-power',failIfMajorPerformanceCaveat:true})
     if(!gl) throw Error('No hardware WebGL2')
+    const parallel = gl.getExtension('KHR_parallel_shader_compile')
     program=gl.createProgram()
     compile(gl.VERTEX_SHADER,'void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(p*2.-1.,0.,1.);}')
     compile(gl.FRAGMENT_SHADER,source)
     gl.linkProgram(program)
+    if(parallel){
+      while(program && !gl.getProgramParameter(program,parallel.COMPLETION_STATUS_KHR))
+        await new Promise(resolve=>setTimeout(resolve,45))
+    }
+    if(!program)return
     if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program))
     gl.useProgram(program)
     for(const key of ['phase','resolution','origin','tilt','angle','spin','zoom','warpStrength'])
       uniforms[key]=gl.getUniformLocation(program,key)
+    ready=true
     fit()
     field.hidden=false
     paint()
     el('intro').hidden=el('cover').hidden=el('credit').hidden=true
     el('controls').hidden=el('hint').hidden=false
     if(matchMedia('(pointer:coarse)').matches) el('hint').textContent='Drag to tilt · Use the sliders to change the view'
-    play(true)
+    play(!document.hidden && document.hasFocus())
   }catch(err){ console.warn(err.message); fallback() }
 }
 field.addEventListener('webglcontextlost',fallback)
@@ -122,7 +129,7 @@ field.addEventListener('wheel',e=>{
 },{passive:false})
 addEventListener('keydown',e=>{
   if(e.key==='Escape'){el('project').hidden=true;return}
-  if(!program || e.target.closest('button,a,input'))return
+  if(!ready || !program || e.target.closest('button,a,input'))return
   if(e.key===' ') play(!running)
   else if(e.key==='ArrowLeft')tilt-=.09
   else if(e.key==='ArrowRight')tilt+=.09

@@ -16,7 +16,7 @@
 
 我是 **Myles**，在天普大学日本校区读计算机科学，今年大二。平时用 Python 和 Java，正在寻找 AI 相关的实习和研究机会。
 
-## 从用 AI 解数学题，到用数学研究 AI
+## AI 解数学题，数学研究 AI
 
 起初，我想知道 AI 能解出多难的数学题。现在我更常反过来想，**哪些数学题解出来后，会改变我们做 AI 的方式？**
 
@@ -31,7 +31,7 @@
 我和 AI 一起选题，反复追问结果在实践中有什么用。Codex 等 AI 助手承担了大量文献检索、数学推导、编程、实验、Lean 形式化和写作工作。各仓库分别说明了核验范围。
 
 <details>
-<summary>第一次正式用 AI 做数学研究，我挑了道难度 100/100 的题</summary>
+<summary>第一次用 AI 研究数学，难度 100/100</summary>
 
 我直接从 [Left to Solve](https://lefttosolve.com/p/aist-rank-4x4-matrix-multiplication-char0) 挑了一道难度 **100/100** 的题。两个 4×4 矩阵相乘，在有理数上能用 47 次乘法做到吗？
 
@@ -45,7 +45,12 @@
 
 以前学日语时，我想在不切换应用的情况下顺手复习一个词。于是我和 Codex 做了[词间](https://github.com/Myles-Li/Cijian)。它能让词卡悬浮在其他 Android 应用上，离线就能用。[看 47 秒演示](https://myles-li.github.io/Cijian/)
 
-[![最近 56 天的贡献、公开项目的主要语言和最近推送。点击查看完整列表](https://raw.githubusercontent.com/Myles-Li/Myles-Li/orbits/activity.svg)](https://github.com/Myles-Li/Myles-Li/tree/orbits)
+<a href="https://github.com/Myles-Li/Myles-Li/tree/orbits">
+  <picture>
+    <source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/Myles-Li/Myles-Li/orbits/compact.svg">
+    <img width="100%" src="https://raw.githubusercontent.com/Myles-Li/Myles-Li/orbits/activity.svg" alt="最近 56 天的贡献、公开仓库主要语言和最近推送。打开项目索引。">
+  </picture>
+</a>
 
 <p align="center">
   <a href="https://myles-li.github.io/Myles-Li/#discover">随机探索一个项目</a> &nbsp; · &nbsp;

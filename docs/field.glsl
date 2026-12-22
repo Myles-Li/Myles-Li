@@ -30,7 +30,12 @@ float dust(vec2 p){
 }
 float cloud(vec2 p){
     float s=0.,a=.53;
-    for(int i=0;i<6;i++){
+    #ifdef GL_ES
+    const int layers=4;
+    #else
+    const int layers=6;
+    #endif
+    for(int i=0;i<layers;i++){
         s+=a*dust(p);
         p=mat2(1.79,-1.02,1.02,1.79)*p+6.3;
         a*=.51;
@@ -100,6 +105,7 @@ void main(){
     for(int i=0;i<5;i++){
         float j=float(i);
         float radius=.302*pow(.652,j);
+        if(abs(r-radius)>.13+radius*.54) continue;
         vec2 delta=rot(.83*j+phase)*vec2(.006*j,.002*j);
         vec2 q=(p+delta+vec2(-.029+.008*j,.015)) / radius;
         float b=atan(q.y,q.x);
@@ -119,10 +125,12 @@ void main(){
     // Let the angular coordinate advance with image order, but keep the
     // silhouette circular. Never fill the centre with a point source.
     float R=.215+.008*sin(phase);
-    float u=length((p-vec2(.005,.001))*vec2(1.,1.02))/R;
+    vec2 rim=rot(.28+.08*sin(phase))*(p-vec2(.005,.001));
+    float u=length(rim*vec2(.987,1.025))/R;
     float t=clamp(u,0.,.9999);
     float order=(1.25+.45*k)*t-(1.1+.36*k)*log(max(.001,1.-t));
-    float m=order-.068*cos(a+sin(phase)*.32+1.37*order)*t;
+    float m=order-.213*cos(a+sin(phase)*.32+1.17*order)*t
+                 +.12*sin(2.*a+.73*order+.18*cos(phase))*t;
     float z=fract(m);
     float b=a+.69*m*spin+.14*sin(m+phase);
     float bright=.5+.5*cos(a-2.64+.34*m+.08*sin(phase));
@@ -134,13 +142,15 @@ void main(){
     float dist=min(z,1.-z);
     float aliasing=clamp(fwidth(m)*.42,.012,.18);
     float knot=cloud(vec2(cos(b+phase),sin(b+phase))*4.5+dist*6.);
-    float edge=(spot(dist/(.019+aliasing))+.24*spot(dist/.105));
-    float strands=spot((dist-.071)/(.008+aliasing))*.36+spot((dist-.145)/(.016+aliasing))*.09;
+    float edge=spot(dist/(.017+aliasing))+.135*spot(dist/.103);
+    float strands=spot((dist-.071)/(.008+aliasing))*.26+spot((dist-.145)/(.016+aliasing))*.065;
     vec3 tint=mix(vec3(.92,.64,.49),vec3(.59,.80,1.08),smoothstep(.12,.72,bright));
-    vec3 shells=fog*(.32+2.0*sq(haze))+.44*tiny;
-    shells+=tint*(edge+strands)*(.13+1.84*bright)*(.48+1.45*knot)*smoothstep(.11,.36,u);
-    float mask=1.-smoothstep(.85,1.05,u);
-    light=mix(light,shells,mix(.80,1.,k)*mask);
+    float visibility=smoothstep(.23,.72,bright+.32*(knot-.5)+.13*cos(a*3.+m*1.57+sin(phase)));
+    vec3 shells=fog*(.007+.26*sq(haze))+.38*tiny;
+    shells+=mix(tint,vec3(1.),.45)*(1.72*edge+strands)*(.084+2.25*bright)*(.225+.775*visibility)
+            *(.38+1.53*knot)*smoothstep(.11,.36,u);
+    float mask=1.-smoothstep(.61,1.15,u);
+    light*=1.-mask*.79;
     light+=fog*.57*spot(u*.95);
     light+=vec3(.24,.45,.92)*(.057+.46*bright)*spot((u-1.0)*4.);
     // Near side of the disk.
@@ -159,6 +169,10 @@ void main(){
     // Filmic roll-off, preserving the luminous core.
     light*=.3+.7*smoothstep(0.,.55,uv.x);
     light+=vec3(.84,.35,.16)*.004/(.012+sq(p.x-.218)+sq(p.y+.109));
+    float rimLight=sq(.5+.5*cos(a-2.86))*(.1+.48*sq(knot));
+    shells+=vec3(.49,.68,1.)*rimLight*spot((u-.82)*3.9);
+    shells+=tint*pow(haze,5.)*.98*bright*spot((u-.65)*2.8);
+    light=mix(light,max(shells-.003,vec3(0.)),mask);
     vec3 rgb=pow(1.-exp(-light*1.79),vec3(.625));
     color=vec4(rgb+(hash(gl_FragCoord.xy)-.5)*.011,1.);
 }

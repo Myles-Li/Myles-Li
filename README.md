@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <a href="https://myles-li.github.io/Myles-Li/"><strong>White Hole ↗</strong></a> &nbsp; · &nbsp;
+  <a href="https://myles-li.github.io/Myles-Li/"><strong>White Hole</strong></a> &nbsp; · &nbsp;
   <a href="https://github.com/Myles-Li/Myles-Li/tree/orbits">Projects</a> &nbsp; · &nbsp;
   <a href="https://github.com/Myles-Li?tab=repositories&amp;q=topic%3Alean4&amp;type=source&amp;sort=updated">Lean 4</a> &nbsp; · &nbsp;
   <a href="./README.zh.md">中文</a>
@@ -31,9 +31,9 @@ My favorite problems take a few minutes to explain, real insight to solve, and a
 I work with AI agents to choose questions and keep asking what the answers would change in practice. Codex and other AI assistants do much of the literature review, math, coding, testing and writing. Each project documents the scope of its Lean proofs.
 
 <details>
-<summary>My first attempt at AI for math started at 100/100</summary>
+<summary>My first pick on Left to Solve · 100/100</summary>
 
-I went straight to [Left to Solve](https://lefttosolve.com/p/aist-rank-4x4-matrix-multiplication-char0) and picked a problem rated **100/100**. Can you multiply two 4×4 matrices over the rationals with 47 multiplications?
+For my first serious attempt at AI for math, I went straight to [Left to Solve](https://lefttosolve.com/p/aist-rank-4x4-matrix-multiplication-char0) and picked a problem rated **100/100**. Can you multiply two 4×4 matrices over the rationals with 47 multiplications?
 
 The project reached a [lower bound of 41 for exact bilinear rank](https://github.com/Myles-Li/matmul-4x4-rank-41). The question about 47 is still open.
 
@@ -45,7 +45,12 @@ The project reached a [lower bound of 41 for exact bilinear rank](https://github
 
 When I was learning Japanese, I wanted to review a word without leaving the app I was in. That’s how [Cijian](https://github.com/Myles-Li/Cijian) started. I built it with Codex to float offline flashcards over other Android apps. [Watch the 47-second demo](https://myles-li.github.io/Cijian/)
 
-[![Contributions over 56 days, primary languages and recent pushes. Open the full project index.](https://raw.githubusercontent.com/Myles-Li/Myles-Li/orbits/activity.svg)](https://github.com/Myles-Li/Myles-Li/tree/orbits)
+<a href="https://github.com/Myles-Li/Myles-Li/tree/orbits">
+  <picture>
+    <source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/Myles-Li/Myles-Li/orbits/compact.svg">
+    <img width="100%" src="https://raw.githubusercontent.com/Myles-Li/Myles-Li/orbits/activity.svg" alt="56 days of contributions, public projects by language and latest pushes. Open the index.">
+  </picture>
+</a>
 
 <p align="center">
   <a href="https://myles-li.github.io/Myles-Li/#discover">Surprise me with a project</a> &nbsp; · &nbsp;
