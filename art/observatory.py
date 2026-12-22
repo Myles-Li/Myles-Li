@@ -1,6 +1,7 @@
 """Build a public-only, self-contained activity chart and project index."""
 import json
 import math
+import os
 import re
 from collections import Counter
 from datetime import date, datetime, timedelta, timezone
@@ -16,7 +17,10 @@ COLORS = ['#8fcfff', '#ffbc86', '#bcabff', '#ff97aa', '#82ddcb']
 
 
 def fetch(url):
-    with urlopen(Request(url, headers={'User-Agent': 'Myles-Li-profile'}), timeout=25) as reply:
+    headers = {'User-Agent': 'Myles-Li-profile'}
+    if url.startswith('https://api.github.com/') and os.getenv('GH_TOKEN'):
+        headers['Authorization'] = 'Bearer ' + os.environ['GH_TOKEN']
+    with urlopen(Request(url, headers=headers), timeout=25) as reply:
         return reply.read().decode()
 
 

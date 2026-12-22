@@ -21,6 +21,8 @@ jobs:
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
       - name: Draw from the public GitHub calendar and public repositories
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: python3 art/observatory.py
       - name: Publish only the generated files on the orbits branch
         shell: bash
