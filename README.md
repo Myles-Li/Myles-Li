@@ -16,11 +16,12 @@
 
 <!-- large print -->
 <picture>
-  <source media="(max-width: 383px)" srcset="./assets/intro/en-phone-290.svg">
-  <source media="(max-width: 431px)" srcset="./assets/intro/en-phone-334.svg">
-  <source media="(max-width: 494px)" srcset="./assets/intro/en-phone-384.svg">
-  <source media="(max-width: 597px)" srcset="./assets/intro/en-phone-454.svg">
-  <source media="(max-width: 700px)" srcset="./assets/intro/en-phone-565.svg">
+  <source media="(max-width: 350px)" width="100%" srcset="./assets/intro/en-phone-350.svg">
+  <source media="(max-width: 383px)" width="100%" srcset="./assets/intro/en-phone-383.svg">
+  <source media="(max-width: 431px)" width="100%" srcset="./assets/intro/en-phone-431.svg">
+  <source media="(max-width: 494px)" width="100%" srcset="./assets/intro/en-phone-494.svg">
+  <source media="(max-width: 597px)" width="100%" srcset="./assets/intro/en-phone-597.svg">
+  <source media="(max-width: 700px)" width="100%" srcset="./assets/intro/en-phone-700.svg">
   <source media="(max-width: 767px)" srcset="./assets/intro/en-665.svg">
   <source media="(max-width: 786px)" srcset="./assets/intro/en-384.svg">
   <source media="(max-width: 876px)" srcset="./assets/intro/en-454.svg">

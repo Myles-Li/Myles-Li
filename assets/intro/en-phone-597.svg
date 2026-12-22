@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="290" height="539" viewBox="0 0 290 539" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="406" role="img">
 <title>Myles · AI for Math ↔ Math for AI</title>
 <metadata>Copyright 2014 The Source Serif 4 Project Authors (https://github.com/adobe-fonts/source-serif)
 
@@ -102,23 +102,325 @@ text{font-family:SourceSerif,Georgia,'Songti SC','Noto Serif CJK SC',SimSun,seri
 @media(prefers-color-scheme:dark){
 text{fill:#e3e8ef}.head{fill:#f3f6fa;stroke:#f3f6fa}.question{fill:#bcd9f6}
 }
+@media(min-width:429px){#w0{display:none}#w1{display:inline}}
+@media(min-width:437px){#w1{display:none}#w2{display:inline}}
+@media(min-width:453px){#w2{display:none}#w3{display:inline}}
+@media(min-width:461px){#w3{display:none}#w4{display:inline}}
+@media(min-width:469px){#w4{display:none}#w5{display:inline}}
+@media(min-width:477px){#w5{display:none}#w6{display:inline}}
+@media(min-width:485px){#w6{display:none}#w7{display:inline}}
+@media(min-width:493px){#w7{display:none}#w8{display:inline}}
+@media(min-width:509px){#w8{display:none}#w9{display:inline}}
+@media(min-width:517px){#w9{display:none}#w10{display:inline}}
+@media(min-width:533px){#w10{display:none}#w11{display:inline}}
+@media(min-width:541px){#w11{display:none}#w12{display:inline}}
+@media(min-width:557px){#w12{display:none}#w13{display:inline}}
+@media(min-width:565px){#w13{display:none}#w14{display:inline}}
+@media(min-width:573px){#w14{display:none}#w15{display:inline}}
+@media(min-width:581px){#w15{display:none}#w16{display:inline}}
+@media(min-width:589px){#w16{display:none}#w17{display:inline}}
+@media(min-width:597px){#w17{display:none}#w18{display:inline}}
 </style>
-<text x="1" y="18" font-size="16">我是 Myles，在天普大学日本校区</text>
-<text x="1" y="42" font-size="16">读计算机科学，今年大二。</text>
-<text x="1" y="66" font-size="16">平时用 Python 和 Java，</text>
-<text x="1" y="90" font-size="16">正在找 AI 相关的实习和研究机会。</text>
-<text x="1" y="144" font-size="22" class="head">AI for Math ↔ Math for AI</text>
-<text x="1" y="184" font-size="16">起初我想知道，AI 能解多难的数学题。</text>
-<text x="1" y="208" font-size="16">现在我更常反过来想。</text>
-<text x="1" y="248" font-size="19" class="question">哪道数学题能改变我们</text>
-<text x="1" y="277" font-size="19" class="question">做 AI 的方式？</text>
-<text x="1" y="316" font-size="16">我最喜欢的题，几分钟就能讲明白，</text>
-<text x="1" y="340" font-size="16">解出来要靠真正的数学洞察，</text>
-<text x="1" y="364" font-size="16">验证答案却只需要一台普通电脑。</text>
-<text x="1" y="401" font-size="16">我和 AI 一起挑题，常问「这个结果，</text>
-<text x="1" y="425" font-size="16">我自己怎么验？」查文献、</text>
-<text x="1" y="449" font-size="16">推导、写代码、做实验和写作，</text>
-<text x="1" y="473" font-size="16">很多都由 Codex 等 AI 助手完成，</text>
-<text x="1" y="497" font-size="16">我也跟着学。哪些部分用 Lean 验过，</text>
-<text x="1" y="521" font-size="16">写在各项目的说明里。</text>
+<g id="w0">
+<text x="1" y="18" font-size="16">I’m Myles, a second-year computer science student at</text>
+<text x="1" y="38" font-size="16">Temple University, Japan Campus. I use Python and</text>
+<text x="1" y="57" font-size="16">Java, and I’m looking for AI internships and research</text>
+<text x="1" y="77" font-size="16">opportunities.</text>
+<text x="1" y="123" font-size="24" class="head">AI for Math ↔ Math for AI</text>
+<text x="1" y="158" font-size="16">I started out wondering how far AI could get on a</text>
+<text x="1" y="177" font-size="16">hard math problem. Lately I’ve been turning that</text>
+<text x="1" y="197" font-size="16">question around.</text>
+<text x="1" y="230" font-size="19" class="question">What math could change how we build AI?</text>
+<text x="1" y="261" font-size="16">My favorite problems take a few minutes to explain,</text>
+<text x="1" y="281" font-size="16">real insight to solve, and an ordinary laptop to check.</text>
+<text x="1" y="311" font-size="16">I pick questions with AI and keep asking, “How could</text>
+<text x="1" y="331" font-size="16">I check that myself?” Codex and other AI assistants</text>
+<text x="1" y="351" font-size="16">do much of the reading, math, coding, testing and</text>
+<text x="1" y="370" font-size="16">writing. I’m learning as I go. The project notes say</text>
+<text x="1" y="390" font-size="16">which parts have been checked in Lean.</text>
+</g>
+<g id="w1" display="none">
+<text x="1" y="18" font-size="16">I’m Myles, a second-year computer science student at</text>
+<text x="1" y="38" font-size="16">Temple University, Japan Campus. I use Python and</text>
+<text x="1" y="57" font-size="16">Java, and I’m looking for AI internships and research</text>
+<text x="1" y="77" font-size="16">opportunities.</text>
+<text x="1" y="123" font-size="24" class="head">AI for Math ↔ Math for AI</text>
+<text x="1" y="158" font-size="16">I started out wondering how far AI could get on a</text>
+<text x="1" y="177" font-size="16">hard math problem. Lately I’ve been turning that</text>
+<text x="1" y="197" font-size="16">question around.</text>
+<text x="1" y="230" font-size="19" class="question">What math could change how we build AI?</text>
+<text x="1" y="261" font-size="16">My favorite problems take a few minutes to explain,</text>
+<text x="1" y="281" font-size="16">real insight to solve, and an ordinary laptop to check.</text>
+<text x="1" y="311" font-size="16">I pick questions with AI and keep asking, “How could</text>
+<text x="1" y="331" font-size="16">I check that myself?” Codex and other AI assistants do</text>
+<text x="1" y="351" font-size="16">much of the reading, math, coding, testing and writing.</text>
+<text x="1" y="370" font-size="16">I’m learning as I go. The project notes say which parts</text>
+<text x="1" y="390" font-size="16">have been checked in Lean.</text>
+</g>
+<g id="w2" display="none">
+<text x="1" y="18" font-size="16">I’m Myles, a second-year computer science student at</text>
+<text x="1" y="38" font-size="16">Temple University, Japan Campus. I use Python and</text>
+<text x="1" y="57" font-size="16">Java, and I’m looking for AI internships and research</text>
+<text x="1" y="77" font-size="16">opportunities.</text>
+<text x="1" y="123" font-size="24" class="head">AI for Math ↔ Math for AI</text>
+<text x="1" y="158" font-size="16">I started out wondering how far AI could get on a</text>
+<text x="1" y="177" font-size="16">hard math problem. Lately I’ve been turning that</text>
+<text x="1" y="197" font-size="16">question around.</text>
+<text x="1" y="230" font-size="19" class="question">What math could change how we build AI?</text>
+<text x="1" y="261" font-size="16">My favorite problems take a few minutes to explain, real</text>
+<text x="1" y="281" font-size="16">insight to solve, and an ordinary laptop to check.</text>
+<text x="1" y="311" font-size="16">I pick questions with AI and keep asking, “How could</text>
+<text x="1" y="331" font-size="16">I check that myself?” Codex and other AI assistants do</text>
+<text x="1" y="351" font-size="16">much of the reading, math, coding, testing and writing.</text>
+<text x="1" y="370" font-size="16">I’m learning as I go. The project notes say which parts</text>
+<text x="1" y="390" font-size="16">have been checked in Lean.</text>
+</g>
+<g id="w3" display="none">
+<text x="1" y="18" font-size="16">I’m Myles, a second-year computer science student at</text>
+<text x="1" y="38" font-size="16">Temple University, Japan Campus. I use Python and</text>
+<text x="1" y="57" font-size="16">Java, and I’m looking for AI internships and research</text>
+<text x="1" y="77" font-size="16">opportunities.</text>
+<text x="1" y="123" font-size="24" class="head">AI for Math ↔ Math for AI</text>
+<text x="1" y="158" font-size="16">I started out wondering how far AI could get on a</text>
+<text x="1" y="177" font-size="16">hard math problem. Lately I’ve been turning that</text>
+<text x="1" y="197" font-size="16">question around.</text>
+<text x="1" y="230" font-size="19" class="question">What math could change how we build AI?</text>
+<text x="1" y="261" font-size="16">My favorite problems take a few minutes to explain, real</text>
+<text x="1" y="281" font-size="16">insight to solve, and an ordinary laptop to check.</text>
+<text x="1" y="311" font-size="16">I pick questions with AI and keep asking, “How could I</text>
+<text x="1" y="331" font-size="16">check that myself?” Codex and other AI assistants do much</text>
+<text x="1" y="351" font-size="16">of the reading, math, coding, testing and writing. I’m</text>
+<text x="1" y="370" font-size="16">learning as I go. The project notes say which parts have</text>
+<text x="1" y="390" font-size="16">been checked in Lean.</text>
+</g>
+<g id="w4" display="none">
+<text x="1" y="18" font-size="16">I’m Myles, a second-year computer science student at</text>
+<text x="1" y="39" font-size="16">Temple University, Japan Campus. I use Python and</text>
+<text x="1" y="59" font-size="16">Java, and I’m looking for AI internships and research</text>
+<text x="1" y="80" font-size="16">opportunities.</text>
+<text x="1" y="129" font-size="24" class="head">AI for Math ↔ Math for AI</text>
+<text x="1" y="165" font-size="16">I started out wondering how far AI could get on a hard math</text>
+<text x="1" y="186" font-size="16">problem. Lately I’ve been turning that question around.</text>
+<text x="1" y="221" font-size="19" class="question">What math could change how we build AI?</text>
+<text x="1" y="254" font-size="16">My favorite problems take a few minutes to explain, real</text>
+<text x="1" y="275" font-size="16">insight to solve, and an ordinary laptop to check.</text>
+<text x="1" y="307" font-size="16">I pick questions with AI and keep asking, “How could I</text>
+<text x="1" y="328" font-size="16">check that myself?” Codex and other AI assistants do much</text>
+<text x="1" y="348" font-size="16">of the reading, math, coding, testing and writing. I’m</text>
+<text x="1" y="369" font-size="16">learning as I go. The project notes say which parts have</text>
+<text x="1" y="390" font-size="16">been checked in Lean.</text>
+</g>
+<g id="w5" display="none">
+<text x="1" y="18" font-size="16">I’m Myles, a second-year computer science student at</text>
+<text x="1" y="39" font-size="16">Temple University, Japan Campus. I use Python and</text>
+<text x="1" y="59" font-size="16">Java, and I’m looking for AI internships and research</text>
+<text x="1" y="80" font-size="16">opportunities.</text>
+<text x="1" y="129" font-size="24" class="head">AI for Math ↔ Math for AI</text>
+<text x="1" y="165" font-size="16">I started out wondering how far AI could get on a hard math</text>
+<text x="1" y="186" font-size="16">problem. Lately I’ve been turning that question around.</text>
+<text x="1" y="221" font-size="19" class="question">What math could change how we build AI?</text>
+<text x="1" y="254" font-size="16">My favorite problems take a few minutes to explain, real</text>
+<text x="1" y="275" font-size="16">insight to solve, and an ordinary laptop to check.</text>
+<text x="1" y="307" font-size="16">I pick questions with AI and keep asking, “How could I</text>
+<text x="1" y="328" font-size="16">check that myself?” Codex and other AI assistants do much</text>
+<text x="1" y="348" font-size="16">of the reading, math, coding, testing and writing. I’m</text>
+<text x="1" y="369" font-size="16">learning as I go. The project notes say which parts have been</text>
+<text x="1" y="390" font-size="16">checked in Lean.</text>
+</g>
+<g id="w6" display="none">
+<text x="1" y="18" font-size="16">I’m Myles, a second-year computer science student at Temple</text>
+<text x="1" y="40" font-size="16">University, Japan Campus. I use Python and Java, and I’m</text>
+<text x="1" y="62" font-size="16">looking for AI internships and research opportunities.</text>
+<text x="1" y="114" font-size="24" class="head">AI for Math ↔ Math for AI</text>
+<text x="1" y="152" font-size="16">I started out wondering how far AI could get on a hard math</text>
+<text x="1" y="174" font-size="16">problem. Lately I’ve been turning that question around.</text>
+<text x="1" y="211" font-size="19" class="question">What math could change how we build AI?</text>
+<text x="1" y="246" font-size="16">My favorite problems take a few minutes to explain, real</text>
+<text x="1" y="268" font-size="16">insight to solve, and an ordinary laptop to check.</text>
+<text x="1" y="302" font-size="16">I pick questions with AI and keep asking, “How could I</text>
+<text x="1" y="324" font-size="16">check that myself?” Codex and other AI assistants do much</text>
+<text x="1" y="346" font-size="16">of the reading, math, coding, testing and writing. I’m</text>
+<text x="1" y="367" font-size="16">learning as I go. The project notes say which parts have been</text>
+<text x="1" y="389" font-size="16">checked in Lean.</text>
+</g>
+<g id="w7" display="none">
+<text x="1" y="18" font-size="16">I’m Myles, a second-year computer science student at Temple</text>
+<text x="1" y="41" font-size="16">University, Japan Campus. I use Python and Java, and I’m</text>
+<text x="1" y="64" font-size="16">looking for AI internships and research opportunities.</text>
+<text x="1" y="120" font-size="24" class="head">AI for Math ↔ Math for AI</text>
+<text x="1" y="160" font-size="16">I started out wondering how far AI could get on a hard math</text>
+<text x="1" y="183" font-size="16">problem. Lately I’ve been turning that question around.</text>
+<text x="1" y="223" font-size="19" class="question">What math could change how we build AI?</text>
+<text x="1" y="260" font-size="16">My favorite problems take a few minutes to explain, real</text>
+<text x="1" y="283" font-size="16">insight to solve, and an ordinary laptop to check.</text>
+<text x="1" y="319" font-size="16">I pick questions with AI and keep asking, “How could I check</text>
+<text x="1" y="343" font-size="16">that myself?” Codex and other AI assistants do much of the</text>
+<text x="1" y="366" font-size="16">reading, math, coding, testing and writing. I’m learning as I go.</text>
+<text x="1" y="389" font-size="16">The project notes say which parts have been checked in Lean.</text>
+</g>
+<g id="w8" display="none">
+<text x="1" y="18" font-size="16">I’m Myles, a second-year computer science student at Temple</text>
+<text x="1" y="41" font-size="16">University, Japan Campus. I use Python and Java, and I’m</text>
+<text x="1" y="64" font-size="16">looking for AI internships and research opportunities.</text>
+<text x="1" y="120" font-size="24" class="head">AI for Math ↔ Math for AI</text>
+<text x="1" y="160" font-size="16">I started out wondering how far AI could get on a hard math</text>
+<text x="1" y="183" font-size="16">problem. Lately I’ve been turning that question around.</text>
+<text x="1" y="223" font-size="19" class="question">What math could change how we build AI?</text>
+<text x="1" y="260" font-size="16">My favorite problems take a few minutes to explain, real insight</text>
+<text x="1" y="283" font-size="16">to solve, and an ordinary laptop to check.</text>
+<text x="1" y="319" font-size="16">I pick questions with AI and keep asking, “How could I check</text>
+<text x="1" y="343" font-size="16">that myself?” Codex and other AI assistants do much of the</text>
+<text x="1" y="366" font-size="16">reading, math, coding, testing and writing. I’m learning as I go.</text>
+<text x="1" y="389" font-size="16">The project notes say which parts have been checked in Lean.</text>
+</g>
+<g id="w9" display="none">
+<text x="1" y="18" font-size="16">I’m Myles, a second-year computer science student at Temple</text>
+<text x="1" y="41" font-size="16">University, Japan Campus. I use Python and Java, and I’m looking</text>
+<text x="1" y="64" font-size="16">for AI internships and research opportunities.</text>
+<text x="1" y="120" font-size="24" class="head">AI for Math ↔ Math for AI</text>
+<text x="1" y="160" font-size="16">I started out wondering how far AI could get on a hard math</text>
+<text x="1" y="183" font-size="16">problem. Lately I’ve been turning that question around.</text>
+<text x="1" y="223" font-size="19" class="question">What math could change how we build AI?</text>
+<text x="1" y="260" font-size="16">My favorite problems take a few minutes to explain, real insight</text>
+<text x="1" y="283" font-size="16">to solve, and an ordinary laptop to check.</text>
+<text x="1" y="319" font-size="16">I pick questions with AI and keep asking, “How could I check that</text>
+<text x="1" y="343" font-size="16">myself?” Codex and other AI assistants do much of the reading,</text>
+<text x="1" y="366" font-size="16">math, coding, testing and writing. I’m learning as I go. The project</text>
+<text x="1" y="389" font-size="16">notes say which parts have been checked in Lean.</text>
+</g>
+<g id="w10" display="none">
+<text x="1" y="18" font-size="16">I’m Myles, a second-year computer science student at Temple</text>
+<text x="1" y="41" font-size="16">University, Japan Campus. I use Python and Java, and I’m looking</text>
+<text x="1" y="64" font-size="16">for AI internships and research opportunities.</text>
+<text x="1" y="120" font-size="24" class="head">AI for Math ↔ Math for AI</text>
+<text x="1" y="160" font-size="16">I started out wondering how far AI could get on a hard math</text>
+<text x="1" y="183" font-size="16">problem. Lately I’ve been turning that question around.</text>
+<text x="1" y="223" font-size="19" class="question">What math could change how we build AI?</text>
+<text x="1" y="260" font-size="16">My favorite problems take a few minutes to explain, real insight to</text>
+<text x="1" y="283" font-size="16">solve, and an ordinary laptop to check.</text>
+<text x="1" y="319" font-size="16">I pick questions with AI and keep asking, “How could I check that</text>
+<text x="1" y="343" font-size="16">myself?” Codex and other AI assistants do much of the reading,</text>
+<text x="1" y="366" font-size="16">math, coding, testing and writing. I’m learning as I go. The project</text>
+<text x="1" y="389" font-size="16">notes say which parts have been checked in Lean.</text>
+</g>
+<g id="w11" display="none">
+<text x="1" y="18" font-size="16">I’m Myles, a second-year computer science student at Temple</text>
+<text x="1" y="41" font-size="16">University, Japan Campus. I use Python and Java, and I’m looking for</text>
+<text x="1" y="64" font-size="16">AI internships and research opportunities.</text>
+<text x="1" y="120" font-size="24" class="head">AI for Math ↔ Math for AI</text>
+<text x="1" y="160" font-size="16">I started out wondering how far AI could get on a hard math</text>
+<text x="1" y="183" font-size="16">problem. Lately I’ve been turning that question around.</text>
+<text x="1" y="223" font-size="19" class="question">What math could change how we build AI?</text>
+<text x="1" y="260" font-size="16">My favorite problems take a few minutes to explain, real insight to</text>
+<text x="1" y="283" font-size="16">solve, and an ordinary laptop to check.</text>
+<text x="1" y="319" font-size="16">I pick questions with AI and keep asking, “How could I check that</text>
+<text x="1" y="343" font-size="16">myself?” Codex and other AI assistants do much of the reading, math,</text>
+<text x="1" y="366" font-size="16">coding, testing and writing. I’m learning as I go. The project notes say</text>
+<text x="1" y="389" font-size="16">which parts have been checked in Lean.</text>
+</g>
+<g id="w12" display="none">
+<text x="1" y="18" font-size="16">I’m Myles, a second-year computer science student at Temple</text>
+<text x="1" y="41" font-size="16">University, Japan Campus. I use Python and Java, and I’m looking for</text>
+<text x="1" y="64" font-size="16">AI internships and research opportunities.</text>
+<text x="1" y="120" font-size="24" class="head">AI for Math ↔ Math for AI</text>
+<text x="1" y="160" font-size="16">I started out wondering how far AI could get on a hard math problem.</text>
+<text x="1" y="183" font-size="16">Lately I’ve been turning that question around.</text>
+<text x="1" y="223" font-size="19" class="question">What math could change how we build AI?</text>
+<text x="1" y="260" font-size="16">My favorite problems take a few minutes to explain, real insight to</text>
+<text x="1" y="283" font-size="16">solve, and an ordinary laptop to check.</text>
+<text x="1" y="319" font-size="16">I pick questions with AI and keep asking, “How could I check that</text>
+<text x="1" y="343" font-size="16">myself?” Codex and other AI assistants do much of the reading, math,</text>
+<text x="1" y="366" font-size="16">coding, testing and writing. I’m learning as I go. The project notes say</text>
+<text x="1" y="389" font-size="16">which parts have been checked in Lean.</text>
+</g>
+<g id="w13" display="none">
+<text x="1" y="18" font-size="16">I’m Myles, a second-year computer science student at Temple</text>
+<text x="1" y="41" font-size="16">University, Japan Campus. I use Python and Java, and I’m looking for AI</text>
+<text x="1" y="64" font-size="16">internships and research opportunities.</text>
+<text x="1" y="120" font-size="24" class="head">AI for Math ↔ Math for AI</text>
+<text x="1" y="160" font-size="16">I started out wondering how far AI could get on a hard math problem.</text>
+<text x="1" y="183" font-size="16">Lately I’ve been turning that question around.</text>
+<text x="1" y="223" font-size="19" class="question">What math could change how we build AI?</text>
+<text x="1" y="260" font-size="16">My favorite problems take a few minutes to explain, real insight to</text>
+<text x="1" y="283" font-size="16">solve, and an ordinary laptop to check.</text>
+<text x="1" y="319" font-size="16">I pick questions with AI and keep asking, “How could I check that</text>
+<text x="1" y="343" font-size="16">myself?” Codex and other AI assistants do much of the reading, math,</text>
+<text x="1" y="366" font-size="16">coding, testing and writing. I’m learning as I go. The project notes say</text>
+<text x="1" y="389" font-size="16">which parts have been checked in Lean.</text>
+</g>
+<g id="w14" display="none">
+<text x="1" y="18" font-size="16">I’m Myles, a second-year computer science student at Temple University,</text>
+<text x="1" y="41" font-size="16">Japan Campus. I use Python and Java, and I’m looking for AI internships</text>
+<text x="1" y="64" font-size="16">and research opportunities.</text>
+<text x="1" y="120" font-size="24" class="head">AI for Math ↔ Math for AI</text>
+<text x="1" y="160" font-size="16">I started out wondering how far AI could get on a hard math problem.</text>
+<text x="1" y="183" font-size="16">Lately I’ve been turning that question around.</text>
+<text x="1" y="223" font-size="19" class="question">What math could change how we build AI?</text>
+<text x="1" y="260" font-size="16">My favorite problems take a few minutes to explain, real insight to solve,</text>
+<text x="1" y="283" font-size="16">and an ordinary laptop to check.</text>
+<text x="1" y="319" font-size="16">I pick questions with AI and keep asking, “How could I check that</text>
+<text x="1" y="343" font-size="16">myself?” Codex and other AI assistants do much of the reading, math,</text>
+<text x="1" y="366" font-size="16">coding, testing and writing. I’m learning as I go. The project notes say</text>
+<text x="1" y="389" font-size="16">which parts have been checked in Lean.</text>
+</g>
+<g id="w15" display="none">
+<text x="1" y="18" font-size="16">I’m Myles, a second-year computer science student at Temple University,</text>
+<text x="1" y="41" font-size="16">Japan Campus. I use Python and Java, and I’m looking for AI internships</text>
+<text x="1" y="64" font-size="16">and research opportunities.</text>
+<text x="1" y="120" font-size="24" class="head">AI for Math ↔ Math for AI</text>
+<text x="1" y="160" font-size="16">I started out wondering how far AI could get on a hard math problem.</text>
+<text x="1" y="183" font-size="16">Lately I’ve been turning that question around.</text>
+<text x="1" y="223" font-size="19" class="question">What math could change how we build AI?</text>
+<text x="1" y="260" font-size="16">My favorite problems take a few minutes to explain, real insight to solve,</text>
+<text x="1" y="283" font-size="16">and an ordinary laptop to check.</text>
+<text x="1" y="319" font-size="16">I pick questions with AI and keep asking, “How could I check that myself?”</text>
+<text x="1" y="343" font-size="16">Codex and other AI assistants do much of the reading, math, coding,</text>
+<text x="1" y="366" font-size="16">testing and writing. I’m learning as I go. The project notes say which parts</text>
+<text x="1" y="389" font-size="16">have been checked in Lean.</text>
+</g>
+<g id="w16" display="none">
+<text x="1" y="18" font-size="16">I’m Myles, a second-year computer science student at Temple University,</text>
+<text x="1" y="41" font-size="16">Japan Campus. I use Python and Java, and I’m looking for AI internships</text>
+<text x="1" y="64" font-size="16">and research opportunities.</text>
+<text x="1" y="120" font-size="24" class="head">AI for Math ↔ Math for AI</text>
+<text x="1" y="160" font-size="16">I started out wondering how far AI could get on a hard math problem.</text>
+<text x="1" y="183" font-size="16">Lately I’ve been turning that question around.</text>
+<text x="1" y="223" font-size="19" class="question">What math could change how we build AI?</text>
+<text x="1" y="260" font-size="16">My favorite problems take a few minutes to explain, real insight to solve,</text>
+<text x="1" y="283" font-size="16">and an ordinary laptop to check.</text>
+<text x="1" y="319" font-size="16">I pick questions with AI and keep asking, “How could I check that myself?”</text>
+<text x="1" y="343" font-size="16">Codex and other AI assistants do much of the reading, math, coding, testing</text>
+<text x="1" y="366" font-size="16">and writing. I’m learning as I go. The project notes say which parts have</text>
+<text x="1" y="389" font-size="16">been checked in Lean.</text>
+</g>
+<g id="w17" display="none">
+<text x="1" y="18" font-size="16">I’m Myles, a second-year computer science student at Temple University,</text>
+<text x="1" y="41" font-size="16">Japan Campus. I use Python and Java, and I’m looking for AI internships and</text>
+<text x="1" y="64" font-size="16">research opportunities.</text>
+<text x="1" y="120" font-size="24" class="head">AI for Math ↔ Math for AI</text>
+<text x="1" y="160" font-size="16">I started out wondering how far AI could get on a hard math problem. Lately</text>
+<text x="1" y="183" font-size="16">I’ve been turning that question around.</text>
+<text x="1" y="223" font-size="19" class="question">What math could change how we build AI?</text>
+<text x="1" y="260" font-size="16">My favorite problems take a few minutes to explain, real insight to solve,</text>
+<text x="1" y="283" font-size="16">and an ordinary laptop to check.</text>
+<text x="1" y="319" font-size="16">I pick questions with AI and keep asking, “How could I check that myself?”</text>
+<text x="1" y="343" font-size="16">Codex and other AI assistants do much of the reading, math, coding, testing</text>
+<text x="1" y="366" font-size="16">and writing. I’m learning as I go. The project notes say which parts have</text>
+<text x="1" y="389" font-size="16">been checked in Lean.</text>
+</g>
+<g id="w18" display="none">
+<text x="1" y="18" font-size="16">I’m Myles, a second-year computer science student at Temple University,</text>
+<text x="1" y="41" font-size="16">Japan Campus. I use Python and Java, and I’m looking for AI internships and</text>
+<text x="1" y="64" font-size="16">research opportunities.</text>
+<text x="1" y="120" font-size="24" class="head">AI for Math ↔ Math for AI</text>
+<text x="1" y="160" font-size="16">I started out wondering how far AI could get on a hard math problem. Lately</text>
+<text x="1" y="183" font-size="16">I’ve been turning that question around.</text>
+<text x="1" y="223" font-size="19" class="question">What math could change how we build AI?</text>
+<text x="1" y="260" font-size="16">My favorite problems take a few minutes to explain, real insight to solve, and</text>
+<text x="1" y="283" font-size="16">an ordinary laptop to check.</text>
+<text x="1" y="319" font-size="16">I pick questions with AI and keep asking, “How could I check that myself?”</text>
+<text x="1" y="343" font-size="16">Codex and other AI assistants do much of the reading, math, coding, testing</text>
+<text x="1" y="366" font-size="16">and writing. I’m learning as I go. The project notes say which parts have</text>
+<text x="1" y="389" font-size="16">been checked in Lean.</text>
+</g>
 </svg>
