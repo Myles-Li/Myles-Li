@@ -2,11 +2,13 @@
 
 [中文](README.zh.md) · [Explore Libra](https://myles-li.github.io/Myles-Li/atlas.html)
 
-[![155 · 2026-10-28 – 2026-12-22](libra.svg)](https://myles-li.github.io/Myles-Li/atlas.html)
+[![158 · 2026-10-28 – 2026-12-22](libra.svg)](https://myles-li.github.io/Myles-Li/atlas.html)
 
 The brightest stars in Libra show my pinned projects in GitHub order. Each day in the last eight weeks has one dot. Higher points mean more contributions. The brightest spike marks the busiest day.
 
 Stars received and primary language counts cover my public projects, excluding forks and the profile repository. The calendar comes from my public GitHub profile. Sorted by latest push, in UTC+9.
+
+Projects by primary language  ·  Lean 10  ·  Python 8  ·  Typst 6  ·  Java 1
 
 | Project | Pin | Stars | Primary language | Last push |
 | --- | --- | ---: | --- | --- |
