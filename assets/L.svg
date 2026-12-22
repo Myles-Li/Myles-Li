@@ -1,5 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 15 15">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
 <title>Learning</title>
-<path fill="#ffac71" d="M3 0h9v1h2v2h1v9h-1v2h-2v1H3v-1H1v-2H0V3h1V1h2z"/>
-<path fill="#151633" d="M5 4h1v1h-1zM5 5h1v1h-1zM5 6h1v1h-1zM5 7h1v1h-1zM5 8h1v1h-1zM5 9h1v1h-1zM5 10h5v1h-5z"/>
+<circle cx="12" cy="12" r="10.9" fill="#0b1325" stroke="#9ad6ee" stroke-width="1.4"/>
+<ellipse cx="12" cy="12" rx="9" ry="4.6" fill="none" stroke="#9ad6ee" stroke-width="1.15" transform="rotate(-30 12 12)"/>
+<circle cx="12" cy="12" r="2.6" fill="#9ad6ee"/>
 </svg>

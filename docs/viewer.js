@@ -158,3 +158,4 @@ el('shuffle').onclick=async()=>{
   button.textContent='Another project ↻'
   button.disabled=false
 }
+if(location.hash==='#discover')el('shuffle').click()

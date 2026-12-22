@@ -1,18 +1,20 @@
 <p align="center">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/tokyo-night.svg">
-  <img width="100%" src="./assets/tokyo-dusk.svg" alt="Myles · 东京。电车驶过河面，远处是富士山和东京塔。">
-</picture>
+  <a href="https://myles-li.github.io/Myles-Li/">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce), (max-width: 700px)" srcset="./assets/cosmos-still.webp">
+      <img width="100%" src="./assets/cosmos.webp" alt="Myles · 白洞。打开实时交互版">
+    </picture>
+  </a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/Myles-Li?tab=repositories&amp;type=source&amp;sort=updated">最近更新</a> &nbsp; · &nbsp;
+  <a href="https://myles-li.github.io/Myles-Li/"><strong>探索白洞</strong></a> &nbsp; · &nbsp;
+  <a href="https://github.com/Myles-Li/Myles-Li/tree/orbits">全部项目</a> &nbsp; · &nbsp;
   <a href="https://github.com/Myles-Li?tab=repositories&amp;q=topic%3Alean4&amp;type=source&amp;sort=updated">Lean 4</a> &nbsp; · &nbsp;
-  <a href="https://github.com/Myles-Li/Cijian">词间</a> &nbsp; · &nbsp;
   <a href="./README.md">English</a>
 </p>
 
-我是 **Myles**，在天普大学日本校区读计算机科学，今年大二。我住在东京，平时用 Python 和 Java，正在寻找 AI 相关的实习和研究机会。
+我是 **Myles**，在天普大学日本校区读计算机科学，今年大二。平时用 Python 和 Java，正在寻找 AI 相关的实习和研究机会。
 
 ## 从用 AI 解数学题，到用数学研究 AI
 
@@ -28,17 +30,24 @@
 
 我和 AI 一起选题，反复追问结果在实践中有什么用。Codex 等 AI 助手承担了大量文献检索、数学推导、编程、实验、Lean 形式化和写作工作。各仓库分别说明了核验范围。
 
-### 词间
-
-以前学日语时，我想在不切换应用的情况下顺手复习一个词。于是我和 Codex 做了[词间](https://github.com/Myles-Li/Cijian)。它能让词卡悬浮在其他 Android 应用上，离线就能用。[看 47 秒演示](https://myles-li.github.io/Cijian/)
-
 <details>
-<summary>电车上为什么有 41 扇亮着的窗？</summary>
+<summary>第一次正式用 AI 做数学研究，我挑了道难度 100/100 的题</summary>
 
-第一次正式尝试 AI for Math，我直接从 [Left to Solve](https://lefttosolve.com/p/aist-rank-4x4-matrix-multiplication-char0) 挑了一道难度 **100/100** 的题。两个 4×4 矩阵相乘，在有理数上能用 47 次乘法做到吗？
+我直接从 [Left to Solve](https://lefttosolve.com/p/aist-rank-4x4-matrix-multiplication-char0) 挑了一道难度 **100/100** 的题。两个 4×4 矩阵相乘，在有理数上能用 47 次乘法做到吗？
 
-这次尝试得到的[双线性秩下界是 41](https://github.com/Myles-Li/matmul-4x4-rank-41)。47 次到底行不行，原题仍然开放。列车每节车厢亮着 8 扇窗，5 节车厢，再加上驾驶室的那一扇。
+这次尝试得到的[双线性秩下界是 41](https://github.com/Myles-Li/matmul-4x4-rank-41)。47 次到底行不行，原题仍然开放。
 
 [*I need someone to Lean on.*](https://github.com/Myles-Li/matmul-4x4-rank-41/blob/main/lean/Lower41.lean)
 
 </details>
+
+## 词间
+
+以前学日语时，我想在不切换应用的情况下顺手复习一个词。于是我和 Codex 做了[词间](https://github.com/Myles-Li/Cijian)。它能让词卡悬浮在其他 Android 应用上，离线就能用。[看 47 秒演示](https://myles-li.github.io/Cijian/)
+
+[![最近 56 天的贡献、公开项目的主要语言和最近推送。点击查看完整列表](https://raw.githubusercontent.com/Myles-Li/Myles-Li/orbits/activity.svg)](https://github.com/Myles-Li/Myles-Li/tree/orbits)
+
+<p align="center">
+  <a href="https://myles-li.github.io/Myles-Li/#discover">随机探索一个项目</a> &nbsp; · &nbsp;
+  <a href="./whitehole/README.md">白洞的制作与参考</a>
+</p>
