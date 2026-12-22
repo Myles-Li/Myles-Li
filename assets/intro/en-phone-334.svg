@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="290" height="644" viewBox="0 0 290 644" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" width="334" height="588" viewBox="0 0 334 588" role="img">
 <title>Myles · AI for Math ↔ Math for AI</title>
 <metadata>Copyright 2014 The Source Serif 4 Project Authors (https://github.com/adobe-fonts/source-serif)
 
@@ -103,24 +103,25 @@ text{font-family:SourceSerif,Georgia,'Songti SC','Noto Serif CJK SC',SimSun,seri
 text{fill:#e3e8ef}.head{fill:#f3f6fa;stroke:#f3f6fa}.question{fill:#bcd9f6}
 }
 </style>
-<text x="1" y="20" font-size="18">我是 Myles，在天普大学日本校区</text>
-<text x="1" y="47" font-size="18">读计算机科学，今年大二。</text>
-<text x="1" y="74" font-size="18">平时用 Python 和 Java，正在找</text>
-<text x="1" y="101" font-size="18">AI 相关的实习和研究机会。</text>
-<text x="1" y="156" font-size="22" class="head">AI for Math ↔ Math for AI</text>
-<text x="1" y="198" font-size="18">起初我想知道，AI 能解多难的</text>
-<text x="1" y="225" font-size="18">数学题。现在我更常反过来想。</text>
-<text x="1" y="268" font-size="21" class="question">哪道数学题能改变我们</text>
-<text x="1" y="300" font-size="21" class="question">做 AI 的方式？</text>
-<text x="1" y="342" font-size="18">我最喜欢的题，</text>
-<text x="1" y="369" font-size="18">几分钟就能讲明白，</text>
-<text x="1" y="396" font-size="18">解出来要靠真正的数学洞察，</text>
-<text x="1" y="423" font-size="18">验证答案却只需要一台普通电脑。</text>
-<text x="1" y="463" font-size="18">我和 AI 一起挑题，常问</text>
-<text x="1" y="490" font-size="18">「这个结果，我自己怎么验？」</text>
-<text x="1" y="517" font-size="18">查文献、推导、写代码、</text>
-<text x="1" y="544" font-size="18">做实验和写作，很多都由 Codex</text>
-<text x="1" y="571" font-size="18">等 AI 助手完成，我也跟着学。</text>
-<text x="1" y="598" font-size="18">哪些部分用 Lean 验过，</text>
-<text x="1" y="625" font-size="18">写在各项目的说明里。</text>
+<text x="1" y="18" font-size="16">I’m Myles, a second-year computer</text>
+<text x="1" y="41" font-size="16">science student at Temple University,</text>
+<text x="1" y="64" font-size="16">Japan Campus. I use Python and Java,</text>
+<text x="1" y="87" font-size="16">and I’m looking for AI internships</text>
+<text x="1" y="110" font-size="16">and research opportunities.</text>
+<text x="1" y="163" font-size="22" class="head">AI for Math ↔ Math for AI</text>
+<text x="1" y="202" font-size="16">I started out wondering how far AI could</text>
+<text x="1" y="225" font-size="16">get on a hard math problem. Lately I’ve</text>
+<text x="1" y="248" font-size="16">been turning that question around.</text>
+<text x="1" y="287" font-size="19" class="question">What math could change</text>
+<text x="1" y="314" font-size="19" class="question">how we build AI?</text>
+<text x="1" y="351" font-size="16">My favorite problems take a few</text>
+<text x="1" y="374" font-size="16">minutes to explain, real insight to solve,</text>
+<text x="1" y="397" font-size="16">and an ordinary laptop to check.</text>
+<text x="1" y="433" font-size="16">I pick questions with AI and keep asking,</text>
+<text x="1" y="456" font-size="16">“How could I check that myself?”</text>
+<text x="1" y="479" font-size="16">Codex and other AI assistants do</text>
+<text x="1" y="502" font-size="16">much of the reading, math, coding,</text>
+<text x="1" y="525" font-size="16">testing and writing. I’m learning as I go.</text>
+<text x="1" y="548" font-size="16">The project notes say which parts</text>
+<text x="1" y="571" font-size="16">have been checked in Lean.</text>
 </svg>

@@ -13,8 +13,8 @@ from PIL import ImageFont
 ROOT = Path(__file__).resolve().parents[1]
 FONT = ROOT / 'docs' / 'SourceSerif4.woff2'
 # Once GitHub switches to two columns at 768px the profile loses the sidebar width.
-LAYOUTS = [(383,290),(431,334),(494,384),(597,454),(696,565),(767,665),
-           (786,384),(876,454),(967,565),(1125,665),(1209,762),(None,846)]
+PHONE = [(383,290),(431,334),(494,384),(597,454),(700,565)]
+WIDE = [(767,665),(786,384),(876,454),(967,565),(1125,665),(1209,762),(None,846)]
 
 
 def wrap(text, size, width):
@@ -50,14 +50,15 @@ def wrap(text, size, width):
     return best[0][1]
 
 
-def layout(copy, width, zh):
-    size = 19 if not zh and width >= 600 else 18
+def layout(copy, width, zh, phone):
+    size = 16 if phone else (19 if not zh and width >= 600 else 18)
+    heading = 22 if width < 454 else (24 if phone else 27)
     body = []
     y = 0
     for block in copy.strip().split('\n\n'):
         main, question = block.startswith('## '),block.startswith('### ')
         words = block.lstrip('# ').replace('**','')
-        pt = (27 if width>=454 else 22) if main else size+3 if question else size
+        pt = heading if main else size+3 if question else size
         y += (24 if main else 13) if y else 0
         lines = wrap(words,pt,width)
         for line in lines:
@@ -95,8 +96,11 @@ def build(zh):
     alt = 'Myles · 自我介绍和研究兴趣，纯文字版见下方' if zh else 'Myles · About me and my research interests. Text version below.'
     lines = ['<picture>']
     rendered = set()
-    for limit, width in LAYOUTS:
-        src = f'./assets/intro/{name}-{width}.svg'
+    # Some desktop sidebars leave as little room as a phone. Keep their sizes independent.
+    for limit, width in PHONE + WIDE:
+        phone = (limit, width) in PHONE
+        prefix = name+'-phone' if phone else name
+        src = f'./assets/intro/{prefix}-{width}.svg'
         if limit:
             lines.append(f'  <source media="(max-width: {limit}px)" srcset="{src}">')
         else:
@@ -106,7 +110,7 @@ def build(zh):
         rendered.add(src)
         target = ROOT / src
         target.parent.mkdir(exist_ok=True)
-        target.write_text(layout(copy,width,zh),encoding='utf8')
+        target.write_text(layout(copy,width,zh,phone),encoding='utf8')
     lines.append('</picture>')
     article = '\n'.join(lines)
     page.write_text(source.split(start)[0]+start+'\n'+article+'\n'+end+source.split(end)[1],encoding='utf8')
