@@ -14,31 +14,6 @@
   <a href="https://github.com/Myles-Li">English</a>
 </p>
 
-<!-- large print -->
-<picture>
-  <source media="(max-width: 350px)" width="100%" srcset="./assets/intro/zh-phone-350.svg">
-  <source media="(max-width: 383px)" width="100%" srcset="./assets/intro/zh-phone-383.svg">
-  <source media="(max-width: 431px)" width="100%" srcset="./assets/intro/zh-phone-431.svg">
-  <source media="(max-width: 494px)" width="100%" srcset="./assets/intro/zh-phone-494.svg">
-  <source media="(max-width: 597px)" width="100%" srcset="./assets/intro/zh-phone-597.svg">
-  <source media="(max-width: 700px)" width="100%" srcset="./assets/intro/zh-phone-700.svg">
-  <source media="(max-width: 767px)" srcset="./assets/intro/zh-665.svg">
-  <source media="(max-width: 786px)" srcset="./assets/intro/zh-384.svg">
-  <source media="(max-width: 876px)" srcset="./assets/intro/zh-454.svg">
-  <source media="(max-width: 967px)" srcset="./assets/intro/zh-565.svg">
-  <source media="(max-width: 1125px)" srcset="./assets/intro/zh-665.svg">
-  <source media="(max-width: 1209px)" srcset="./assets/intro/zh-762.svg">
-  <img src="./assets/intro/zh-846.svg" alt="Myles · 自我介绍和研究兴趣，纯文字版见下方">
-</picture>
-<!-- /large print -->
-
-*I need someone to Lean on.*
-
-<details>
-<summary>纯文字版</summary>
-
-<!-- introduction -->
-
 我是 **Myles**，在天普大学日本校区读计算机科学，今年大二。平时用 Python 和 Java，正在找 AI 相关的实习和研究机会。
 
 ## AI for Math ↔ Math for AI
@@ -51,9 +26,7 @@
 
 我和 AI 一起挑题，常问「这个结果，我自己怎么验？」查文献、推导、写代码、做实验和写作，很多都由 Codex 等 AI 助手完成，我也跟着学。哪些部分用 Lean 验过，写在各项目的说明里。
 
-<!-- /introduction -->
-
-</details>
+*I need someone to Lean on.*
 
 <details>
 <summary>第一次选题，难度 100/100</summary>
