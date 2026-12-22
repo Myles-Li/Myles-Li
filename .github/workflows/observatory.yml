@@ -1,0 +1,45 @@
+name: Refresh public project orbits
+on:
+  schedule:
+    - cron: '23 15 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'art/observatory.py'
+      - '.github/workflows/observatory.yml'
+
+permissions:
+  contents: write
+
+concurrency: profile-orbits
+jobs:
+  snapshot:
+    if: github.repository == 'Myles-Li/Myles-Li'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+      - name: Draw from the public GitHub calendar and public repositories
+        run: python3 art/observatory.py
+      - name: Publish only the generated files on the orbits branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          export GIT_INDEX_FILE="$RUNNER_TEMP/orbits.index"
+          git read-tree --empty
+          for f in README.md activity.svg catalog.json; do
+            blob=$(git hash-object -w "observatory/$f")
+            git update-index --add --cacheinfo "100644,$blob,$f"
+          done
+          tree=$(git write-tree)
+          parent=()
+          if git ls-remote --exit-code origin refs/heads/orbits >/dev/null; then
+            git fetch --depth=1 origin refs/heads/orbits
+            if [ "$(git rev-parse 'FETCH_HEAD^{tree}')" = "$tree" ]; then exit 0; fi
+            parent=(-p "$(git rev-parse FETCH_HEAD)")
+          fi
+          commit=$(git commit-tree "$tree" "${parent[@]}" -m 'Update public activity and project index')
+          git push origin "$commit:refs/heads/orbits"
