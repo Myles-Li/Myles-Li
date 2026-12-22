@@ -70,7 +70,7 @@ def snapshot():
     return projects, days, counts
 
 
-def draw(projects, days, counts):
+def draw(projects, days, counts, compact=False):
     s = ['''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 366" width="960" height="366" role="img">
 <title>GitHub activity over 56 days and recent projects</title>
 <defs>
@@ -87,6 +87,10 @@ text{font-family:ui-monospace,Consolas,monospace;fill:#eaf4ff}
 <rect width="960" height="366" rx="16" fill="url(#sky)"/>
 <path d="M365 34V332 M397 150H921" stroke="#273448"/>
 ''']
+    if compact:
+        s[0]=s[0].replace('960 366','588 740').replace('width="960" height="366"','width="588" height="740"')
+        s[0]=s[0].replace('M365 34V332 M397 150H921','M32 378H556 M32 530H556')
+        s.append('<g transform="translate(109 6)">')
     def label(x,y,value,size=16,extra=''):
         s.append(f'<text x="{x}" y="{y}" font-size="{size}" {extra}>{escape(str(value))}</text>')
     sub = 'class="sub"'
@@ -108,6 +112,8 @@ text{font-family:ui-monospace,Consolas,monospace;fill:#eaf4ff}
     label(185,189,'contributions',16,middle)
     label(185,217,'56 DAYS',14,middle+' '+sub)
     label(185,345,days[0].strftime('%d %b')+'  —  '+days[-1].strftime('%d %b %Y'),15,middle+' '+sub)
+    if compact:
+        s.append('</g><g transform="translate(-365 380)">')
     label(397,49,f'{len(projects)} PUBLIC PROJECTS',17,sub)
     langs=Counter(p['language'] for p in projects).most_common()
     if len(langs)>4:
@@ -128,6 +134,8 @@ text{font-family:ui-monospace,Consolas,monospace;fill:#eaf4ff}
         name=p['name']
         label(397,y,name if len(name)<34 else name[:31]+'…',18)
         label(921,y,stamp.strftime('%m/%d %H:%M'),16,'text-anchor="end" style="fill:#ffca9f"')
+    if compact:
+        s.append('</g>')
     return '\n'.join(s+['</svg>'])+'\n'
 
 
@@ -136,6 +144,7 @@ def main():
     image=draw(projects,days,counts)
     OUT.mkdir(exist_ok=True)
     (OUT/'activity.svg').write_text(image,encoding='utf8')
+    (OUT/'compact.svg').write_text(draw(projects,days,counts,compact=True),encoding='utf8')
     (OUT/'catalog.json').write_text(json.dumps(projects,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
     index=['# Myles · Public projects','',f'![{sum(counts)} contributions in the 56 days to {days[-1]}](activity.svg)','',
         'Each spoke shows one day, clockwise from the top. Longer spokes mean more contributions. Orange marks the busiest days. Language counts use the primary language of each public repository, excluding forks and the profile itself.','','| Project | Primary language | Latest push in Tokyo |','| --- | --- | --- |']

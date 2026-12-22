@@ -32,7 +32,7 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           export GIT_INDEX_FILE="$RUNNER_TEMP/orbits.index"
           git read-tree --empty
-          for f in README.md activity.svg catalog.json; do
+          for f in README.md activity.svg compact.svg catalog.json; do
             blob=$(git hash-object -w "observatory/$f")
             git update-index --add --cacheinfo "100644,$blob,$f"
           done
