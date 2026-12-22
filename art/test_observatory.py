@@ -1,0 +1,44 @@
+"""Offline checks for pin changes, day counts and layout variants."""
+from datetime import date, timedelta
+import unittest
+from unittest.mock import patch
+from xml.etree import ElementTree
+import observatory as sky
+
+
+class AtlasTests(unittest.TestCase):
+    def test_choices(self):
+        for names in ([], ['b'], ['b', 'a'], ['c','a','b'], ['b','c','a','d','e','f']):
+            projects = [dict(name=n) for n in 'abcdefgh']
+            sky.arrange(projects, [sky.OWNER+'/'+n for n in names])
+            pins = sorted((p['pin'],p['name']) for p in projects if 'pin' in p)
+            self.assertEqual([name for _,name in pins], names)
+            self.assertEqual(len({(p['x'],p['y']) for p in projects}),len(projects))
+            for i,name in enumerate(names):
+                p = next(p for p in projects if p['name']==name)
+                self.assertEqual(p['star'],sky.LIBRA[i][0])
+
+    @patch.dict(sky.os.environ, {'GH_TOKEN':''})
+    def test_fallback(self):
+        with patch.object(sky, 'fetch', return_value='<h2>Popular repositories</h2>'):
+            self.assertEqual(sky.pinned(),[])
+        with patch.object(sky, 'fetch', return_value='<h2>Pinned</h2><li class="pinned-item-list-item"><a href="/Myles-Li/a">a</a></li>'):
+            self.assertEqual(sky.pinned(),['Myles-Li/a'])
+        with patch.object(sky, 'fetch', return_value='Incomplete page'), self.assertRaises(ValueError):
+            sky.pinned()
+
+    def test_layout(self):
+        self.assertEqual(sky.stats([0,3,1,2,0,8,9]),3)
+        days = [date(2026,1,1)+timedelta(days=n) for n in range(56)]
+        for cn in (True,False):
+            for small in (True,False):
+                projects = [dict(name='a', language='C++', stars=9)]
+                sky.arrange(projects,[])
+                chart = sky.draw(projects,days,[0]*56,cn,small)
+                ElementTree.fromstring(chart)
+                self.assertIn('>9</text>',chart)
+                self.assertNotIn('<script',chart)
+
+
+if __name__ == '__main__':
+    unittest.main()

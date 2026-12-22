@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#02040a">
+<title>Libra · Myles</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ice:#c6e3ff;--gold:#ffd0aa;--muted:#a7bad1;--line:#9fc8ff30}
+body{margin:0;background:#02040a;color:#f3f7ff;font:16px/1.58 system-ui,sans-serif}
+main{max-width:1500px;margin:auto;padding:0 clamp(18px,4vw,72px) 50px}
+a,button{color:inherit;text-decoration:none;touch-action:manipulation}
+a:hover,button:hover{color:var(--gold)}
+input,select,button{font:inherit;color:inherit;cursor:pointer;background:none;border:none;padding:0}
+option{background:#080e18}
+:focus-visible{outline:2px solid var(--gold);outline-offset:5px}
+header,nav,#tools,.stats,.actions,footer{display:flex;align-items:center;gap:clamp(15px,2.4vw,39px);flex-wrap:wrap}
+header,footer{justify-content:space-between;padding:26px 0;color:var(--ice);font-size:14px}
+.brand{letter-spacing:.34em;font-size:18px;font-weight:300;color:white}
+#hero{display:grid;grid-template-columns:32% 68%;align-items:center;position:relative;min-height:440px;padding:30px 0 38px}
+#hero:before{content:'';pointer-events:none;position:absolute;inset:0 -3vw;z-index:-1;background:url(sky.webp) center/100% 100% no-repeat;mask-image:linear-gradient(transparent,#000 14%,#000 94%,transparent)}
+#info{position:relative;z-index:1}
+h1{font:normal clamp(46px,5vw,80px)/1.06 Georgia,'Songti SC',serif;letter-spacing:.14em;margin:0 0 8px}
+#count{font-size:14px;color:var(--muted)}
+#selection{margin-top:42px;min-height:230px}
+#kind{color:var(--gold);font-size:14px;letter-spacing:.025em}
+#name{font-size:clamp(22px,1.95vw,32px);line-height:1.21;display:block;margin-top:10px;overflow-wrap:anywhere;font-weight:520}
+#desc{font-size:15px;color:#c6d3e4;max-width:48ch;overflow-wrap:anywhere;margin:14px 0 20px}
+.actions{gap:24px;font-size:14px;color:var(--ice)}
+#repo{background:#dfedff;color:#031123;border-radius:30px;padding:9px 18px;font-weight:500}
+#repo:hover{background:var(--gold)}
+#map{position:relative;width:100%;aspect-ratio:64/30}
+svg{position:absolute;inset:0;pointer-events:none;width:100%;height:100%}
+.star{width:32px;height:32px;position:absolute;transform:translate(-50%,-50%);border-radius:50%}
+.star:before,.star:after{content:'';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%}
+.star:before{width:5px;height:5px;background:white;box-shadow:0 0 3px 1px white,0 0 10px 3px #95cdff99}
+.star:after{width:26px;height:26px;border:1px solid transparent}
+.star:is(:hover,:focus-visible,[aria-pressed=true]){z-index:3}
+.star:is(:hover,:focus-visible,[aria-pressed=true]):after{width:41px;height:41px;border-color:#ffcb98;box-shadow:0 0 20px #ffcb983b}
+.star.pin:before{width:9px;height:9px;box-shadow:0 0 4px 2px white,0 0 16px 5px var(--glow),0 0 42px 15px var(--glow)}
+.pin i,.pin i:after{position:absolute;display:block;content:'';width:70px;height:2px;left:50%;top:50%;transform:translate(-50%,-50%);background:linear-gradient(90deg,transparent,white,transparent)}
+.pin i:after{transform:translate(-50%,-50%) rotate(90deg);width:52px}
+.pin span{position:absolute;left:calc(100% + 8px);top:50%;transform:translateY(-50%);pointer-events:none;white-space:nowrap;font:17px Georgia,serif;text-shadow:0 2px 3px black}
+.pin .west{left:auto;right:calc(100% + 8px)}
+.star.dim{opacity:.22}
+#guide{font-size:14px;color:var(--muted);text-align:center;margin:10px 0 0}
+#tools{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0;color:var(--ice);font-size:15px}
+#q{cursor:text;min-width:140px;flex:1}
+#q::placeholder{color:var(--muted)}
+#pins[aria-pressed=true]{color:var(--gold)}
+#list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:46px}
+.row{display:flex;align-items:center;gap:12px;justify-content:space-between;padding:15px 0;border-bottom:1px solid var(--line);font-size:15px}
+.row button{overflow-wrap:anywhere;text-align:left;flex:1}
+.row button span{display:inline-block;text-align:center;color:var(--gold);min-width:27px;margin-right:9px;font-family:Georgia,serif}
+.row small{color:var(--muted);white-space:nowrap}
+.row a{color:var(--ice);padding:0 6px}
+.row.active button{color:var(--gold)}
+footer{color:var(--muted)}
+[hidden]{display:none!important}
+@media(max-width:880px){
+ #hero{display:flex;flex-direction:column;align-items:stretch;min-height:0;padding:20px 0}
+ #hero:before{inset:62px -15px auto;aspect-ratio:1.88;background-size:147% 100%;background-position:right}
+ #info{display:contents}
+ #selection{order:2;margin:22px 0 8px;min-height:0}
+ #map{margin-top:12px}
+ #desc{max-width:none}
+ #list{grid-template-columns:1fr}
+}
+@media(max-width:550px){
+ header{padding:20px 0;gap:10px;font-size:13px}
+ .brand{font-size:15px}
+ nav{gap:14px}
+ .star{width:24px;height:24px}
+ .pin span{font-size:14px;left:calc(100% + 2px)}
+ .pin .west{left:auto;right:calc(100% + 2px)}
+ .pin i{width:40px}.pin i:after{width:32px}
+ .star:is(:hover,:focus-visible,[aria-pressed=true]):after{width:28px;height:28px}
+ #guide,#count{font-size:13px}
+ #tools{gap:12px 20px;font-size:14px}
+ #q{flex-basis:100%}
+ .row{gap:6px;font-size:14px}
+ .row button span{min-width:17px;margin-right:6px}
+ .row time{display:none}
+}
+#calendar{padding:18px 0 28px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+#calendar div:first-child{display:flex;justify-content:space-between;gap:5px;flex-wrap:wrap}
+#day{color:var(--gold)}
+#chart{position:relative;height:94px;margin:2px 0;cursor:crosshair}
+#chart svg{position:static}
+#chart:focus-visible{outline:1px solid var(--ice)}
+#chart .trail{opacity:0}
+@media(prefers-reduced-motion:no-preference){
+ #chart.visible:not(:hover):not(:focus) .trail{opacity:1;animation:orbit 13s steps(310) infinite}
+ @keyframes orbit{from{stroke-dashoffset:102}to{stroke-dashoffset:-1100}}
+}
+</style>
+</head>
+<body>
+<main>
+<header><a class="brand" href="https://github.com/Myles-Li">MYLES</a>
+<nav><a href="./" data-cn="白洞">White hole</a><a href="https://github.com/Myles-Li/Myles-Li/tree/orbits" id="index" data-cn="项目表">Index</a><a href="?lang=zh" id="lang">中文</a></nav></header>
+<section id="hero">
+<div id="info">
+<div><h1 data-cn="天秤座">LIBRA</h1><div id="count" data-cn="正在读取公开项目…">Loading public projects…</div></div>
+<div id="selection" hidden>
+<div aria-live="polite"><div id="kind"></div><a id="name"></a><p id="desc"></p></div>
+<div class="actions"><a id="repo" data-cn="打开仓库 ↗">Open repository ↗</a><button id="random" data-cn="随机选一颗星">Pick a random star</button></div>
+</div>
+</div>
+<div><div id="map" role="group" aria-label="Libra"><svg viewBox="0 0 640 300" aria-hidden="true"><path id="lines" fill="none" stroke="#c6e3ff" stroke-opacity=".72"/></svg></div>
+<p id="guide" data-cn="每颗星都是一个项目。亮星是我的置顶，点一下就能看。">Each star is a project. The brightest are my pins. Select one to explore.</p></div>
+</section>
+<section id="calendar" hidden>
+<div><span id="total"></span><output id="day"></output></div>
+<div id="chart" tabindex="0" role="slider" aria-valuemin="1" aria-label="Daily contributions">
+<svg preserveAspectRatio="none" viewBox="0 0 1000 94" aria-hidden="true">
+<defs><linearGradient id="beam" x2="0" y2="1"><stop stop-color="#8ecaff"/><stop offset="1" stop-color="#4294fc" stop-opacity=".04"/></linearGradient></defs>
+<g id="bars"></g><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#b4dbff">
+<polyline id="trace" opacity=".3"/>
+<polyline class="trail" stroke-width="1.7" stroke-dasharray="85 1200" pathLength="1000"/>
+<polyline class="trail" stroke-width="4" stroke="#fff" stroke-dasharray="5 1200" pathLength="1000" style="animation-delay:-.865s"/>
+</g><circle id="cursor" r="5" fill="#ffcca6"/>
+</svg></div>
+</section>
+<section id="tools" hidden><input id="q" type="search" placeholder="Find a project" aria-label="Find a project">
+<button id="pins" aria-pressed="false" data-cn="只看置顶">Pinned only</button>
+<select id="language" aria-label="Language"></select>
+<select id="sort" aria-label="Sort"><option value="time" data-cn="最近更新">Latest push</option><option value="stars" data-cn="星标最多">Most stars</option></select>
+</section>
+<div id="list"></div>
+<footer><a href="https://github.com/Myles-Li/Myles-Li/tree/main/whitehole" data-cn="星位和数据来源">Star positions &amp; data</a>
+<a href="https://github.com/Myles-Li">GitHub ↗</a></footer>
+<noscript><a href="https://github.com/Myles-Li/Myles-Li/tree/orbits">View projects on GitHub</a></noscript>
+</main>
+<script src="atlas.js"></script>
+</body>
+</html>

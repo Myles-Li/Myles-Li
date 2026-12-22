@@ -1,0 +1,68 @@
+// Build the original star field once with Node and ffmpeg. Nothing here runs in a visitor's browser.
+const {execFileSync} = require('node:child_process')
+const {floor, exp, sin, hypot, pow, max, min} = Math
+const scale = 2, w = 1000*scale, h = 300*scale
+const pixels = new Float32Array(w*h*3)
+let seed = 0x4d796c65
+function random(){
+  seed = (Math.imul(seed,1664525)+1013904223)>>>0
+  return seed/4294967296
+}
+const lut = Float32Array.from({length:65536},()=>random()-.5)
+function grid(i,j){return lut[(i&255)+((j&255)<<8)]}
+function noise(x,y){
+  const i=floor(x),j=floor(y)
+  let u=x-i,v=y-j
+  u*=u*(3-2*u); v*=v*(3-2*v)
+  return (1-v)*(grid(i,j)*(1-u)+grid(i+1,j)*u)+v*(grid(i,j+1)*(1-u)+grid(i+1,j+1)*u)
+}
+function wisps(x,y,octaves){
+  let a=1,f=0
+  for(let k=0;k<octaves;k++){
+    f+=a*noise(x,y)
+    const t=x
+    x=1.72*x+1.04*y+61; y=1.72*y-1.04*t+94
+    a*=.64
+  }
+  return f
+}
+const smooth=x=>{x=min(max(0,x),1);return x*x*(3-2*x)}
+function dust(x,y){
+  const u=x/104,v=y/84,bend=wisps(u,v,5)
+  const d=y-160+.48*(x-630)+bend*68+13*sin(x/68)
+  const f=wisps(.85*u+2*bend,2*v+4+bend,8)
+  const grain=wisps(4*u+.1*bend,6*v+.6*f,5)
+  const cloud=exp(-d*d/8800)*(.55+smooth(.5+f))
+  const knots=exp(-d*d/2000)*pow(max(0,.87+f+.6*grain),2.3)
+  const vein=exp(-.033*max(0,Math.abs(d+38*f-16*grain)-5))
+  const fade=smooth((x-180)/240)*smooth((300-y)/96)
+  return fade*max(0,(cloud*.56+knots*.78)*(1-.93*vein))*(.84+.23*grain)
+}
+for(let j=0,p=0;j<h;j++)for(let i=0;i<w;i++){
+  const x=i/scale,y=j/scale
+  const violet=exp(-pow((x-665)/250,2)-pow((y-147)/170,2))
+  const amber=smooth((x-580)/220+.17*noise(x/38,y/38))
+  const gas=dust(x,y)*(28+random()*22+random()**12*52)
+  const base=smooth((300-y)/100)*smooth(x/440)
+  pixels[p++]=2+violet*base*15+gas*(.44+amber*.93)
+  pixels[p++]=4+violet*base*17+gas*(.79+amber*.03)
+  pixels[p++]=10+violet*base*32+gas*(1.32-amber*.68)
+}
+// Small points in the disk and a sparse foreground with a diffraction pattern.
+for(let n=0;n<19500;n++){
+  const x=random()*w,y=random()*h,g=dust(x/scale,y/scale)
+  const level=pow(random(),7)
+  const power=(.12+level)*(.26+g)*130*smooth((h-y)/110)*(.1+.9*smooth(x/355/scale))
+  const r=level>.97?6:2
+  const warm=random()>.66
+  for(let j=max(0,floor(y)-r);j<min(h,y+r+1);j++)for(let i=max(0,floor(x)-r);i<min(w,x+r+1);i++){
+    const p=3*(j*w+i),a=(i-x)**2,b=(j-y)**2
+    const flux=power*(exp(-(a+b)/(.41+level*1.15))+.13*level*exp(-(a+b)/8))
+    pixels[p]+=flux*(warm?1.18:.73)
+    pixels[p+1]+=flux*.98
+    pixels[p+2]+=flux*(warm?.84:1.4)
+  }
+}
+const rgb=Buffer.from(pixels.map(v=>min(255,v+.5)))
+execFileSync('ffmpeg',['-hide_banner','-loglevel','error','-f','rawvideo','-pix_fmt','rgb24','-s',w+'x'+h,
+  '-i','pipe:0','-frames:v','1','-c:v','libwebp','-quality','87','-y','docs/sky.webp'],{input:rgb})

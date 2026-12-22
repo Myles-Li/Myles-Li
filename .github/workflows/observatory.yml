@@ -7,6 +7,7 @@ on:
     branches: [main]
     paths:
       - 'art/observatory.py'
+      - 'docs/sky.webp'
       - '.github/workflows/observatory.yml'
 
 permissions:
@@ -20,6 +21,8 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+      - name: Test pin mapping and chart layouts
+        run: python3 art/test_observatory.py
       - name: Draw from the public GitHub calendar and public repositories
         env:
           GH_TOKEN: ${{ github.token }}
@@ -32,10 +35,13 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           export GIT_INDEX_FILE="$RUNNER_TEMP/orbits.index"
           git read-tree --empty
-          for f in README.md activity.svg compact.svg catalog.json; do
+          for f in README.md README.zh.md libra.svg libra-mobile.svg libra-zh.svg libra-mobile-zh.svg catalog.json calendar.json; do
             blob=$(git hash-object -w "observatory/$f")
             git update-index --add --cacheinfo "100644,$blob,$f"
           done
+          # Keep the original public chart links valid for existing embeds.
+          git update-index --add --cacheinfo "100644,$(git hash-object observatory/libra.svg),activity.svg"
+          git update-index --add --cacheinfo "100644,$(git hash-object observatory/libra-mobile.svg),compact.svg"
           tree=$(git write-tree)
           parent=()
           if git ls-remote --exit-code origin refs/heads/orbits >/dev/null; then
