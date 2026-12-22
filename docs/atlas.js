@@ -39,7 +39,8 @@ function plot(){
     node.style.top=p.y/300*100+'%'
     if(p.pin){
       node.classList.add('pin')
-      node.style.setProperty('--glow',[1,4].includes(p.pin)?'#ffa66091':'#78afff96')
+      node.dataset.star=p.star
+      node.style.setProperty('--glow',[1,4].includes(p.pin)?'#ffbc8291':'#87c6ff96')
       const label=create('span')
       label.textContent=p.star
       if([3,5,6].includes(p.pin))label.className='west'
@@ -130,19 +131,27 @@ async function calendar(){
   el('total').textContent=t(total+' contributions in 8 weeks','近 8 周贡献 '+total+' 次')
   chart.setAttribute('aria-label',t('Daily contributions','每日贡献'))
   chart.setAttribute('aria-valuemax',days.length)
-  const points=days.map(([,n],i)=>[7+986*i/(days.length-1),84-(n?8+62*n/max:0)])
+  let points,day=days.length-1
   function mark(tag,props){
     const item=document.createElementNS('http://www.w3.org/2000/svg',tag)
     for(const [k,v] of Object.entries(props))item.setAttribute(k,v)
     el('bars').append(item)
   }
-  for(const [i,[x,y]] of points.entries()){
-    const n=days[i][1]
-    if(n)mark('rect',{x:x-2.5,y,width:5,height:84-y,fill:'url(#beam)'})
-    mark('circle',{cx:x,cy:y,r:n?3:2,fill:n===max?'#ffbc86':n?'#dff4ff':'#6481a1'})
+  function layout(){
+    const width=chart.clientWidth
+    if(!width)return
+    chart.querySelector('svg').setAttribute('viewBox','0 0 '+width+' 94')
+    const spacing=(width-14)/(days.length-1)
+    points=days.map(([,n],i)=>[7+spacing*i,84-(n?8+62*n/max:0)])
+    el('bars').replaceChildren()
+    for(const [i,[x,y]] of points.entries()){
+      const n=days[i][1]
+      if(n)mark('rect',{x:x-1,y,width:2,height:84-y,fill:'url(#beam)'})
+      mark('circle',{cx:x,cy:y,r:Math.min(spacing*.32,n?2.6:1.5),fill:n===max?'#ffbc86':n?'#dff4ff':'#6481a1'})
+    }
+    for(const line of chart.querySelectorAll('polyline'))line.setAttribute('points',points.join(' '))
+    select(day)
   }
-  for(const line of chart.querySelectorAll('polyline'))line.setAttribute('points',points.join(' '))
-  let day
   function select(i){
     day=Math.max(0,Math.min(days.length-1,i))
     const [date,n]=days[day]
@@ -154,14 +163,15 @@ async function calendar(){
   }
   chart.onpointerdown=chart.onpointermove=e=>{
     const box=chart.getBoundingClientRect()
-    select(Math.round(((e.clientX-box.left)/box.width*1000-7)/986*(days.length-1)))
+    select(Math.round((e.clientX-box.left-7)/(box.width-14)*(days.length-1)))
   }
   chart.onkeydown=e=>{
     const next={ArrowLeft:day-1,ArrowRight:day+1,ArrowDown:day-1,ArrowUp:day+1,Home:0,End:days.length-1}
     if(Object.hasOwn(next,e.key)){select(next[e.key]);e.preventDefault()}
   }
-  select(days.length-1)
   el('calendar').hidden=false
+  layout()
+  new ResizeObserver(layout).observe(chart)
   new IntersectionObserver(([entry])=>chart.classList.toggle('visible',entry.isIntersecting)).observe(chart)
 }
 calendar().catch(()=>{el('calendar').hidden=true})

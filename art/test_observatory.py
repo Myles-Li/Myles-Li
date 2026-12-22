@@ -35,7 +35,11 @@ class AtlasTests(unittest.TestCase):
                 projects = [dict(name='a', language='C++', stars=9)]
                 sky.arrange(projects,[])
                 chart = sky.draw(projects,days,[0]*56,cn,small)
-                ElementTree.fromstring(chart)
+                root = ElementTree.fromstring(chart)
+                self.assertEqual(root.get('viewBox'), '0 0 640 708' if small else '0 0 1000 526')
+                self.assertIn('data:font/woff2;base64,',chart)
+                self.assertIn('SIL OPEN FONT LICENSE',chart)
+                self.assertNotIn('https://fonts.gstatic.com',chart)
                 self.assertIn('>9</text>',chart)
                 self.assertNotIn('<script',chart)
 

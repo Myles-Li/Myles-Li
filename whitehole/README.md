@@ -24,6 +24,8 @@ The profile banner is pre-rendered at 1680 × 588. Its 68 frames loop every 6.39
 
 I'm a Libra. I use six bright stars in the constellation for my pinned projects. Their positions use rounded [J2000 coordinates](https://en.wikipedia.org/wiki/List_of_stars_in_Libra) projected onto a plane with north up and east left. The [IAU teaching chart](https://www.astro4edu.org/resources/diagram/9P17by35Gr8/) gives the sky orientation. The connecting lines, star sizes, colors and background are artistic choices. The other project positions are seeded by repository name. The [procedural sky](../art/sky.cjs) can be regenerated with `node art/sky.cjs` and FFmpeg from the repository root. The profile uses a static SVG with an embedded sky. The comet travels over the daily contribution counts only inside the interactive atlas.
 
+The Libra title uses the same light lettering as the white hole where Segoe UI Light is available. The chart and interactive atlas include the Latin subset of [Manrope](https://fonts.google.com/specimen/Manrope) under the [SIL Open Font License](../docs/OFL-Manrope.txt). Chinese characters use the reader’s system fonts. The charts make no external font requests.
+
 [The generator](../art/observatory.py) reads public GitHub data. The [workflow](../.github/workflows/observatory.yml) refreshes the `orbits` branch daily and can be run manually from Actions. A failed fetch leaves the previous snapshot intact. No project list needs editing.
 
 * The list includes public, non-fork projects owned by this account, excluding the profile itself. Stars received are summed across these projects. Each project counts once under its primary language.

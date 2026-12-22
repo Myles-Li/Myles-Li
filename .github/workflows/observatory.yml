@@ -8,6 +8,8 @@ on:
     paths:
       - 'art/observatory.py'
       - 'docs/sky.webp'
+      - 'docs/Manrope-latin.woff2'
+      - 'docs/OFL-Manrope.txt'
       - '.github/workflows/observatory.yml'
 
 permissions:
