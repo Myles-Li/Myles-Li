@@ -41,9 +41,9 @@
 
 <a href="https://myles-li.github.io/Myles-Li/atlas.html?lang=zh">
   <picture>
-    <source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/Myles-Li/Myles-Li/orbits/libra-horizon-zh.svg">
-    <source media="(max-width: 1023px)" srcset="https://raw.githubusercontent.com/Myles-Li/Myles-Li/orbits/libra-mobile-zh.svg?v=night">
-    <img width="100%" src="https://raw.githubusercontent.com/Myles-Li/Myles-Li/orbits/libra-zh.svg?v=night" alt="天秤座 · 打开星图，查看置顶项目、收到的星标和近八周的每日贡献。">
+    <source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/Myles-Li/Myles-Li/orbits/libra-horizon-zh.svg?v=folio">
+    <source media="(max-width: 1023px)" srcset="https://raw.githubusercontent.com/Myles-Li/Myles-Li/orbits/libra-mobile-zh.svg?v=folio">
+    <img width="100%" src="https://raw.githubusercontent.com/Myles-Li/Myles-Li/orbits/libra-zh.svg?v=folio" alt="天秤座 · 打开星图，查看置顶项目、收到的星标和近八周的每日贡献。">
   </picture>
 </a>
 

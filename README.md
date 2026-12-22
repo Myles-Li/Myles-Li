@@ -41,9 +41,9 @@ For my first serious try at AI for Math, I went straight to [Left to Solve](http
 
 <a href="https://myles-li.github.io/Myles-Li/atlas.html">
   <picture>
-    <source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/Myles-Li/Myles-Li/orbits/libra-horizon.svg">
-    <source media="(max-width: 1023px)" srcset="https://raw.githubusercontent.com/Myles-Li/Myles-Li/orbits/libra-mobile.svg?v=night">
-    <img width="100%" src="https://raw.githubusercontent.com/Myles-Li/Myles-Li/orbits/libra.svg?v=night" alt="Libra · Explore pinned projects, stars received, and eight weeks of daily contributions.">
+    <source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/Myles-Li/Myles-Li/orbits/libra-horizon.svg?v=folio">
+    <source media="(max-width: 1023px)" srcset="https://raw.githubusercontent.com/Myles-Li/Myles-Li/orbits/libra-mobile.svg?v=folio">
+    <img width="100%" src="https://raw.githubusercontent.com/Myles-Li/Myles-Li/orbits/libra.svg?v=folio" alt="Libra · Explore pinned projects, stars received, and eight weeks of daily contributions.">
   </picture>
 </a>
 

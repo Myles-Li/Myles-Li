@@ -17,7 +17,6 @@ OWNER = 'Myles-Li'
 JST = timezone(timedelta(hours=9))
 OUT = Path('observatory')
 DOCS = Path(__file__).resolve().parents[1]/'docs'
-COLORS = ['#a1d5ff', '#ffca9a', '#ccc4f6', '#ebafab']
 
 
 def fetch(url, data=None):
@@ -171,9 +170,20 @@ def stats(counts):
     return best
 
 
-def definitions():
-    font = base64.b64encode((DOCS/'Manrope-latin.woff2').read_bytes()).decode('ascii')
-    license_text = escape((DOCS/'OFL-Manrope.txt').read_text(encoding='utf8'))
+def definitions(cover):
+    def face(name, file, style='normal', weight='400'):
+        data = base64.b64encode((DOCS/file).read_bytes()).decode('ascii')
+        return (f'@font-face{{font-family:{name};font-style:{style};font-weight:{weight};'
+                f'src:url(data:font/woff2;base64,{data}) format("woff2")}}')
+
+    # Keep the phone illustration to one typeface. The wide map retains its wordmark.
+    css = face('SourceSerif','SourceSerif4.woff2')
+    licenses = ['OFL-SourceSerif4.txt']
+    if not cover:
+        css += face('SourceSerif','SourceSerif4-Italic.woff2','italic')
+        css += face('Manrope','Manrope-latin.woff2',weight='300 600')
+        licenses.append('OFL-Manrope.txt')
+    license_text = escape('\n'.join((DOCS/name).read_text(encoding='utf8') for name in licenses))
     return f'<metadata>{license_text}</metadata>\n' + """<defs>
 <radialGradient id="glow"><stop stop-color="white"/><stop offset=".07" stop-color="white" stop-opacity=".97"/>
 <stop offset=".17" stop-color="#b4dbff" stop-opacity=".56"/><stop offset=".42" stop-color="#6797ff" stop-opacity=".18"/>
@@ -187,13 +197,14 @@ def definitions():
 <path id="flare" d="M0 -23 Q1 -2 3 -1 L32 0 L3 1 Q1 2 0 23 Q-1 2 -3 1 L-32 0 L-3 -1 Q-1 -2 0 -23Z" fill="#f2fbff"/>
 </defs>
 <style>
-@font-face{font-family:Manrope;src:url(data:font/woff2;base64,""" + font + """) format('woff2');font-weight:300 600}
-text{font-family:Manrope,'Segoe UI',-apple-system,'PingFang SC','Microsoft YaHei UI','Noto Sans CJK SC',sans-serif;fill:#eef4fa;font-weight:420}
-.meta{fill:#acbacb}.ice{fill:#c1def7}.gold{fill:#ffcea7}
+""" + css + """
+text{font-family:SourceSerif,Georgia,'Songti SC',STSong,'Noto Serif CJK SC',SimSun,serif;fill:#edf1f7;font-weight:400}
+.meta{fill:#bdc9d9}.ice{fill:#bcd5f0}.gold{fill:#ffcfaa}
 .title{font-family:'Segoe UI Light','Helvetica Neue',Manrope,'PingFang SC','Microsoft YaHei Light',sans-serif;font-weight:300;fill:#f7faff}
-.number{font-weight:330;font-variant-numeric:tabular-nums}
-.label{paint-order:stroke;stroke:#02040a;stroke-opacity:.46;stroke-width:2.5px;stroke-linejoin:round}
-.symbol{font-family:'Segoe UI',sans-serif;font-style:italic;font-weight:400}
+.number{font-variant-numeric:lining-nums}
+.label,.symbol,.note{font-style:italic;font-synthesis:none}
+.label{paint-order:stroke;stroke:#050814;stroke-opacity:.56;stroke-width:2px;stroke-linejoin:round}
+.symbol{font-family:'Times New Roman',serif}
 </style>"""
 
 
@@ -222,6 +233,25 @@ def caption(name, zh=False):
     return title[:15]+'…' if len(title)>16 else title or name[:16]
 
 
+def fit(text, size, room):
+    """Leave room for future pins and for the counts in the language key."""
+    def advance(c):
+        if ord(c) > 255 or c in 'WM':
+            return 1
+        if c in ' ijlrtf.':
+            return .35
+        if c in 'mw' or c.isupper():
+            return .8
+        return .57
+    width = sum(map(advance,text))
+    if width*size <= room:
+        return text
+    while text and (width+1)*size > room:
+        width -= advance(text[-1])
+        text = text[:-1]
+    return text.rstrip()+'…'
+
+
 def scene(projects, zh, compact):
     sky = DOCS/'sky.webp'
     data = base64.b64encode(sky.read_bytes()).decode('ascii')
@@ -247,31 +277,27 @@ def scene(projects, zh, compact):
         anchor = 'end' if side<0 else 'start'
         dy = {2:-12,4:23}.get(i,dy)
         ink = 'gold' if glow=='ember' else 'ice'
-        out.append(label(x+side*20,y+dy,sym,17,'symbol '+ink,anchor))
+        out.append(label(x+side*20,y+dy,sym,19,'symbol '+ink,anchor))
         if p:
             short = caption(p['name'], zh)
-            size = 21 if compact else 18
+            size = 23 if compact else 21
             room = (x if side<0 else 640-x)-62
+            if not compact and side<0:
+                room = min(room, x-15)
             if compact and room<185:
                 short = {'MoE placement':'MoE experts','Top-p sampling':'Top-p'}.get(short,short)
             # Leave the full slug in the index. Keep future names inside the frame
             # even if their pin moves to the shorter side of the map.
-            def advance(text):
-                return size*sum(1 if ord(c)>255 or c in 'WM' else
-                                .32 if c in ' jilrtf.' else .60 for c in text)
-            if advance(short)>room:
-                while len(short)>1 and advance(short+'…')>room:
-                    short = short[:-1]
-                short = short.rstrip()+'…'
-            pad = 49 if sym=='α²' else 43
-            out.append(label(x+side*pad,y+dy,short,size,'label',anchor,.2))
+            short = fit(short,size,room)
+            pad = 49 if sym=='α²' else 40
+            out.append(label(x+side*pad,y+dy,short,size,'label',anchor,.08))
     return '\n'.join(out)
 
 
-def svg(w,h,title):
+def svg(w,h,title,cover=False):
     return (f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" '
             f'viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img">\n'
-            f'<title>{escape(title)}</title>\n{definitions()}\n'
+            f'<title>{escape(title)}</title>\n{definitions(cover)}\n'
             f'<rect width="{w}" height="{h}" fill="#02040a"/>')
 
 
@@ -290,9 +316,9 @@ def horizon(projects, zh=False):
  M129 30C158 30 157 65 130 65H110
  M190 65V0H210C235 0 235 34 209 34H190 M205 34Q213 34 219 45L232 65
  M264 65L289 0L314 65 M271 46H307"/>"""
-    out = [svg(1000,500,'Libra · '+caption),
+    out = [svg(1000,500,'Libra · '+caption,cover=True),
            f'<image width="1000" height="500" xlink:href="data:image/webp;base64,{sky}"/>',
-           title, label(77,305,caption,34 if len(caption)<25 else 30,'meta',space=.4)]
+           title, label(77,305,caption,38 if len(caption)<25 else 32,'meta',space=.5)]
     # Project the same six J2000 positions as the wide view, above the limb.
     xy = [(round(705+(x-320)*1.19,1),round(184+(y-150)*1.19,1))
           for x,y in map(coordinates, LIBRA)]
@@ -327,30 +353,37 @@ def draw(projects, days, counts, zh=False, compact=False):
     langs = Counter(p['language'] for p in projects).most_common()
     if len(langs)>4:
         langs = langs[:3]+[('Other',sum(n for _,n in langs[3:]))]
+    # The legend shares the sky's two ink colours. Keep the map clear of the key.
+    project_label = t('Project' if len(projects)==1 else 'Projects','公开项目')
+    star_label = t('Star' if stars==1 else 'Stars','收到的星标')
     if compact:
-        s += [label(34,365,t('LIBRA','天秤座'),41,'title',space=7),
-              label(34,401,t('Project atlas ↗','打开项目星图 ↗'),24,'ice'),
-              label(283,363,len(projects),42,'number'), label(283,401,t('Projects','公开项目'),22,'meta'),
-              label(457,363,stars,42,'gold number'), label(457,401,t('Stars received','收到的星标'),21,'meta')]
+        s += [label(34,380,t('LIBRA','天秤座'),41,'title',space=7),
+              label(286,364,len(projects),39,'number'), label(286,395,project_label,21,'meta'),
+              label(463,364,stars,39,'gold number'), label(463,395,star_label,21,'meta')]
     else:
         s += [label(44,70,t('LIBRA','天秤座'),49,'title',space=8),
-              label(46,105,t('Project atlas ↗','打开项目星图 ↗'),20,'ice'),
-              label(44,169,len(projects),42,'number'),label(44,198,t('Public projects','公开项目'),18,'meta'),
-              label(219,169,stars,42,'gold number'),label(219,198,t('Stars received','收到的星标'),18,'meta')]
+              label(45,144,len(projects),41,'number'),label(46,173,project_label,20,'meta'),
+              label(190,144,stars,41,'gold number'),label(191,173,star_label,20,'meta'),
+              '<path d="M46 196H298" stroke="#97abc4" stroke-opacity=".36"/>']
     for i,(lang,n) in enumerate(langs):
-        x = 41+i*150 if compact else 51+165*(i%2)
-        y = 441 if compact else 236+33*(i//2)
-        s.append(f'<circle cx="{x}" cy="{y-6}" r="3.5" fill="{COLORS[i]}"/>')
-        s.append(label(x+14,y,f"{lang[:8]}  {n}",21 if compact else 17))
+        x = 35+i*149 if compact else 46+145*(i%2)
+        y = 446 if compact else 230+33*(i//2)
+        # Reserve space for the right-aligned tally, even for a long language name.
+        room = (114 if compact else 106) - max(2,len(str(n)))*11 - 5
+        size = 21 if compact else 19
+        s.append(label(x,y,fit(lang,size,room),size,'note'))
+        s.append(label(x+(114 if compact else 106),y,n,20 if compact else 18,'meta','end'))
     start = 474 if compact else 305
     edge = 35 if compact else 45
     end = width-edge
     if compact:
         s.append(f'<path d="M{edge} {start}H{end}" stroke="#1b2736"/>')
-    s.append(label(edge,start+47,t(f'{sum(counts)} contributions in 8 weeks',f'近 8 周贡献 {sum(counts)} 次'),24))
+    total = sum(counts)
+    noun = 'contribution' if total == 1 else 'contributions'
+    s.append(label(edge,start+47,t(f'{total} {noun} in 8 weeks',f'近 8 周贡献 {total} 次'),25))
     run = stats(counts)
     unit = 'day' if run == 1 else 'days'
-    s.append(label(end,start+46,t(f'Best streak · {run} {unit}',f'最长连续 {run} 天'),20,'meta','end'))
+    s.append(label(end,start+46,t(f'Best streak · {run} {unit}',f'最长连续 {run} 天'),21,'note meta','end'))
     baseline = height-57
     span = (end-edge)/(len(counts)-1)
     peak = max(1,max(counts))
@@ -375,8 +408,8 @@ def draw(projects, days, counts, zh=False, compact=False):
     s.append('</g>')
     for i in ([0,28,55] if compact else [0,14,28,42,55]):
         stamp = days[i]
-        name = t(stamp.strftime('%b %d'),f'{stamp.month} 月 {stamp.day} 日')
-        s.append(label(round(edge+span*i),height-15,name,20 if compact else 16,'meta',
+        name = t(stamp.strftime('%d %b'),f'{stamp.month} 月 {stamp.day} 日')
+        s.append(label(round(edge+span*i),height-15,name,20 if compact else 17,'meta',
                        'start' if i==0 else 'end' if i==55 else 'middle'))
     return '\n'.join(s+['</svg>'])+'\n'
 

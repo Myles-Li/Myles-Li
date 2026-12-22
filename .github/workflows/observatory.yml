@@ -11,6 +11,8 @@ on:
       - 'art/horizon.webp'
       - 'docs/Manrope-latin.woff2'
       - 'docs/OFL-Manrope.txt'
+      - 'docs/SourceSerif4*.woff2'
+      - 'docs/OFL-SourceSerif4.txt'
       - '.github/workflows/observatory.yml'
 
 permissions:

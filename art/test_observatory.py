@@ -27,6 +27,19 @@ class AtlasTests(unittest.TestCase):
         with patch.object(sky, 'fetch', return_value='Incomplete page'), self.assertRaises(ValueError):
             sky.pinned()
 
+    def test_future_labels(self):
+        self.assertEqual(sky.fit('Cijian',21,120),'Cijian')
+        self.assertEqual(sky.fit('Java',19,78),'Java')
+        self.assertTrue(sky.fit('W'*16,21,166).endswith('…'))
+        for compact in (True,False):
+            projects = [dict(name='W'*45+str(i),language='JavaScript',stars=i) for i in range(6)]
+            sky.arrange(projects,[sky.OWNER+'/'+p['name'] for p in projects])
+            days = [date(2026,1,1)+timedelta(days=i) for i in range(56)]
+            root = ElementTree.fromstring(sky.draw(projects,days,[1]*56,False,compact))
+            labels = root.findall('.//{*}text[@class="label"]')
+            self.assertEqual(len(labels),6)
+            self.assertTrue(all(node.text.endswith('…') for node in labels))
+
     def test_phone_cover(self):
         for names in ([], ['a'], list('abcdef')):
             projects = [dict(name=n,stars=i) for i,n in enumerate('abcdef')]
@@ -54,6 +67,8 @@ class AtlasTests(unittest.TestCase):
                 self.assertEqual(root.get('viewBox'), '0 0 640 708' if small else '0 0 1000 526')
                 self.assertIn('data:font/woff2;base64,',chart)
                 self.assertIn('SIL OPEN FONT LICENSE',chart)
+                self.assertIn('Source Serif 4 Project Authors',chart)
+                self.assertIn('font-style:italic',chart)
                 self.assertNotIn('https://fonts.gstatic.com',chart)
                 self.assertIn('>9</text>',chart)
                 self.assertNotIn('<script',chart)
