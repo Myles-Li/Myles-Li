@@ -1,6 +1,6 @@
 # Myles · Public projects
 
-![149 contributions in the 56 days to 2026-12-22](activity.svg)
+![152 contributions in the 56 days to 2026-12-22](activity.svg)
 
 Each spoke shows one day, clockwise from the top. Longer spokes mean more contributions. Orange marks the busiest days. Language counts use the primary language of each public repository, excluding forks and the profile itself.
 
