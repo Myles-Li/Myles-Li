@@ -8,9 +8,9 @@
 </p>
 
 <p align="center">
-  <a href="https://myles-li.github.io/Myles-Li/">白洞</a> &nbsp; · &nbsp;
-  <a href="https://myles-li.github.io/Myles-Li/atlas.html?lang=zh">天秤座星图</a> &nbsp; · &nbsp;
-  <a href="https://github.com/Myles-Li/Myles-Li/blob/orbits/README.zh.md">全部项目</a> &nbsp; · &nbsp;
+  <a href="https://myles-li.github.io/Myles-Li/">白洞</a>&nbsp;·
+  <a href="https://myles-li.github.io/Myles-Li/atlas.html?lang=zh">星图</a>&nbsp;·
+  <a href="https://github.com/Myles-Li/Myles-Li/blob/orbits/README.zh.md">全部项目</a>&nbsp;·
   <a href="https://github.com/Myles-Li">English</a>
 </p>
 
@@ -63,7 +63,7 @@
 
 </details>
 
-[词间](https://github.com/Myles-Li/Cijian) 是我做的 Android 日语词卡应用，可以离线用，词卡能悬浮在其他应用上。[看 47 秒演示](https://myles-li.github.io/Cijian/)
+[词间](https://github.com/Myles-Li/Cijian) 是我做的 Android 日语词卡应用，可以离线用，词卡能悬浮在其他应用上。[47 秒演示](https://myles-li.github.io/Cijian/)
 
 <a href="https://myles-li.github.io/Myles-Li/atlas.html?lang=zh">
   <picture>
@@ -77,6 +77,6 @@
   我是天秤座，<a href="https://myles-li.github.io/Myles-Li/atlas.html?lang=zh">亮星是我的置顶项目</a>。
 </p>
 <p align="center">
-  <a href="https://myles-li.github.io/Myles-Li/#discover">随机项目</a> &nbsp; · &nbsp;
+  <a href="https://myles-li.github.io/Myles-Li/#discover">随机项目</a>&nbsp;·
   <a href="./whitehole/README.md">白洞的制作与参考</a>
 </p>

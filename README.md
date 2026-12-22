@@ -8,9 +8,9 @@
 </p>
 
 <p align="center">
-  <a href="https://myles-li.github.io/Myles-Li/">White hole</a> &nbsp; · &nbsp;
-  <a href="https://myles-li.github.io/Myles-Li/atlas.html">Project atlas</a> &nbsp; · &nbsp;
-  <a href="https://github.com/Myles-Li/Myles-Li/tree/orbits">Projects</a> &nbsp; · &nbsp;
+  <a href="https://myles-li.github.io/Myles-Li/">White hole</a>&nbsp;·
+  <a href="https://myles-li.github.io/Myles-Li/atlas.html">Atlas</a>&nbsp;·
+  <a href="https://github.com/Myles-Li/Myles-Li/tree/orbits">Projects</a>&nbsp;·
   <a href="./README.zh.md">中文</a>
 </p>
 
@@ -63,7 +63,7 @@ For my first serious try at AI for Math, I went straight to [Left to Solve](http
 
 </details>
 
-[Cijian · 词间](https://github.com/Myles-Li/Cijian) floats offline Japanese flashcards over other Android apps. [47-second demo](https://myles-li.github.io/Cijian/)
+[Cijian · 词间](https://github.com/Myles-Li/Cijian) floats offline Japanese flashcards over other Android apps. [47‑second demo](https://myles-li.github.io/Cijian/)
 
 <a href="https://myles-li.github.io/Myles-Li/atlas.html">
   <picture>
@@ -77,6 +77,6 @@ For my first serious try at AI for Math, I went straight to [Left to Solve](http
   I’m a Libra. <a href="https://myles-li.github.io/Myles-Li/atlas.html">The bright stars are my pins.</a>
 </p>
 <p align="center">
-  <a href="https://myles-li.github.io/Myles-Li/#discover">Random project</a> &nbsp; · &nbsp;
-  <a href="./whitehole/README.md">Making the white hole</a>
+  <a href="https://myles-li.github.io/Myles-Li/#discover">Random project</a>&nbsp;·
+  <a href="./whitehole/README.md">Making the white hole</a>
 </p>
