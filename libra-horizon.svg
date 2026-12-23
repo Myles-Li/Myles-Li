@@ -127,28 +127,28 @@ svg[lang="zh"] text:not(.title){font-family:SourceSerif,LibraCaption,'Songti SC'
  M129 30C158 30 157 65 130 65H110
  M190 65V0H210C235 0 235 34 209 34H190 M205 34Q213 34 219 45L232 65
  M264 65L289 0L314 65 M271 46H307"/>
-<text x="78" y="280" text-anchor="start" font-size="36" class="ice" letter-spacing="0">Explore my pins</text>
-<path transform="translate(389 267)" d="M-12 12L12 -12M-10 -12H12V10" fill="none" stroke="#ffcfaa" stroke-width="3"/>
+<path transform="translate(422 176)" d="M-12 12L12 -12M-10 -12H12V10" fill="none" stroke="#ffcfaa" stroke-width="3"/>
+<text x="78" y="289" text-anchor="start" font-size="38" class="ice number" letter-spacing="0">26 projects</text><g transform="translate(347.0 275.1) scale(1.583)"><title>4 GitHub stars</title><path class="marker" d="M0-11 3-3.8 10.6-3.3 4.6 1.8 6.5 9 0 5.1 -6.5 9 -4.6 1.8 -10.6-3.3 -3-3.8Z"/></g><text x="381.6" y="289" text-anchor="start" font-size="38" class="gold number" letter-spacing="0">4</text>
 <path d="M810.9 145.3L722.6 50.2M722.6 50.2L659.9 127.5M659.9 127.5L766.3 277.3M766.3 277.3L810.9 145.3M659.9 127.5L598.1 155.2M598.1 155.2L654.9 318.0" fill="none" stroke="#c9e0ff" stroke-width="1.8" opacity=".62"/>
-<g transform="translate(543.9 261.5)"><circle r="9" fill="url(#glow)"/><circle r="1.6" fill="#dbeeff"/></g>
-<g transform="translate(904.8 197.3)"><circle r="9" fill="url(#glow)"/><circle r="1.6" fill="#dbeeff"/></g>
-<g transform="translate(755.4 207.5)"><circle r="9" fill="url(#glow)"/><circle r="1.6" fill="#dbeeff"/></g>
-<g transform="translate(511.5 89.1)"><circle r="9" fill="url(#glow)"/><circle r="1.6" fill="#dbeeff"/></g>
-<g transform="translate(849.0 259.5)"><circle r="9" fill="url(#glow)"/><circle r="1.6" fill="#dbeeff"/></g>
-<g transform="translate(633.9 211.5)"><circle r="9" fill="url(#glow)"/><circle r="1.6" fill="#dbeeff"/></g>
-<g transform="translate(470.1 193.2)"><circle r="9" fill="url(#glow)"/><circle r="1.6" fill="#dbeeff"/></g>
-<g transform="translate(445.8 100.4)"><circle r="9" fill="url(#glow)"/><circle r="1.6" fill="#dbeeff"/></g>
-<g transform="translate(610.5 295.2)"><circle r="9" fill="url(#glow)"/><circle r="1.6" fill="#dbeeff"/></g>
-<g transform="translate(802.2 264.6)"><circle r="9" fill="url(#glow)"/><circle r="1.6" fill="#dbeeff"/></g>
-<g transform="translate(567.3 197.3)"><circle r="9" fill="url(#glow)"/><circle r="1.6" fill="#dbeeff"/></g>
-<g transform="translate(856.2 307.4)"><circle r="9" fill="url(#glow)"/><circle r="1.6" fill="#dbeeff"/></g>
-<g transform="translate(712.2 194.2)"><circle r="9" fill="url(#glow)"/><circle r="1.6" fill="#dbeeff"/></g>
-<g transform="translate(960.6 201.3)"><circle r="9" fill="url(#glow)"/><circle r="1.6" fill="#dbeeff"/></g>
-<g transform="translate(955.2 97.3)"><circle r="9" fill="url(#glow)"/><circle r="1.6" fill="#dbeeff"/></g>
 <g transform="translate(878.7 93.2)"><circle r="9" fill="url(#glow)"/><circle r="1.6" fill="#dbeeff"/></g>
+<g transform="translate(445.8 100.4)"><circle r="9" fill="url(#glow)"/><circle r="1.6" fill="#dbeeff"/></g>
+<g transform="translate(849.0 259.5)"><circle r="9" fill="url(#glow)"/><circle r="1.6" fill="#dbeeff"/></g>
+<g transform="translate(610.5 295.2)"><circle r="9" fill="url(#glow)"/><circle r="1.6" fill="#dbeeff"/></g>
+<g transform="translate(470.1 193.2)"><circle r="9" fill="url(#glow)"/><circle r="1.6" fill="#dbeeff"/></g>
 <g transform="translate(589.8 60.6)"><circle r="9" fill="url(#glow)"/><circle r="1.6" fill="#dbeeff"/></g>
+<g transform="translate(960.6 201.3)"><circle r="9" fill="url(#glow)"/><circle r="1.6" fill="#dbeeff"/></g>
+<g transform="translate(904.8 197.3)"><circle r="9" fill="url(#glow)"/><circle r="1.6" fill="#dbeeff"/></g>
+<g transform="translate(567.3 197.3)"><circle r="9" fill="url(#glow)"/><circle r="1.6" fill="#dbeeff"/></g>
+<g transform="translate(802.2 264.6)"><circle r="9" fill="url(#glow)"/><circle r="1.6" fill="#dbeeff"/></g>
+<g transform="translate(755.4 207.5)"><circle r="9" fill="url(#glow)"/><circle r="1.6" fill="#dbeeff"/></g>
+<g transform="translate(633.9 211.5)"><circle r="9" fill="url(#glow)"/><circle r="1.6" fill="#dbeeff"/></g>
+<g transform="translate(543.9 261.5)"><circle r="9" fill="url(#glow)"/><circle r="1.6" fill="#dbeeff"/></g>
+<g transform="translate(712.2 194.2)"><circle r="9" fill="url(#glow)"/><circle r="1.6" fill="#dbeeff"/></g>
+<g transform="translate(856.2 307.4)"><circle r="9" fill="url(#glow)"/><circle r="1.6" fill="#dbeeff"/></g>
 <g transform="translate(964.2 275.8)"><circle r="9" fill="url(#glow)"/><circle r="1.6" fill="#dbeeff"/></g>
 <g transform="translate(444.9 257.4)"><circle r="9" fill="url(#glow)"/><circle r="1.6" fill="#dbeeff"/></g>
+<g transform="translate(511.5 89.1)"><circle r="9" fill="url(#glow)"/><circle r="1.6" fill="#dbeeff"/></g>
+<g transform="translate(955.2 97.3)"><circle r="9" fill="url(#glow)"/><circle r="1.6" fill="#dbeeff"/></g>
 <g transform="translate(861.6 153.4)"><circle r="9" fill="url(#glow)"/><circle r="1.6" fill="#dbeeff"/></g>
 <g transform="translate(810.9 145.3) scale(1.47)"><title>Cijian</title>
 <circle r="40" fill="url(#ember)" opacity=".64"/>
