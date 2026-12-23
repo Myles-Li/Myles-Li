@@ -1,8 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="53" role="img">
-<title>Project index</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="38" role="img">
+<title>All projects</title>
 <style>:root {
   --ink: #1f2328;
-  --question: #203f62;
   --body: #273342;
   --soft: #4a5a70;
   --ice: #185d99;
@@ -12,7 +11,6 @@
 @media (prefers-color-scheme: dark) {
   :root {
     --ink: #f0f6fc;
-    --question: #add6ff;
     --body: #e1e7ee;
     --soft: #b4c2d2;
     --ice: #a2d2ff;
@@ -25,88 +23,69 @@ foreignObject > div {
   width: 100%;
   height: 100%;
   color: var(--ink);
-  font: 400 18px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", "PingFang SC", "Microsoft YaHei UI", "Noto Sans CJK SC", Helvetica, Arial, sans-serif;
+  font: 400 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", "PingFang SC", "Microsoft YaHei UI", "Noto Sans CJK SC", Helvetica, Arial, sans-serif;
   -webkit-text-size-adjust: 100%;
 }
-div[lang="zh"] { line-break: strict; word-break: normal }
+div[lang="zh"] {
+  line-break: strict;
+  word-break: normal;
+  font-family: "Segoe UI", "PingFang SC", "Noto Sans SC", "Noto Sans CJK SC", "Microsoft YaHei UI", sans-serif;
+  font-weight: 360;
+  letter-spacing: .11px;
+}
 /* links */
 foreignObject > div {
   display: flex;
   align-items: center;
-  gap: 11px;
-  font-size: 17px;
-  font-weight: 500;
-  line-height: 1.34;
+  color: var(--soft);
+  font-size: 15px;
+  line-height: 1.38;
+  gap: .35em;
 }
-div > svg {
-  flex: none;
-  width: 24px;
-  height: 24px;
-  color: var(--ice);
-}
-.hole svg, .demo svg { color: var(--warm) }
-.lang svg { color: var(--soft) }
-.nav {
-  border-bottom: 1px solid var(--line);
-  justify-content: center;
-  padding-bottom: 11px;
-}
-.first { color: var(--soft); font-weight: 400 }
-.first b { color: var(--warm); font-weight: 600 }
+.nav, .foot { color: var(--ice); font-size: 14px }
+.nav { padding-bottom: 3px }
+.legend span:last-child, .nav span, .demo span:last-child { color: var(--ice) }
+.first b { color: var(--warm); font-weight: 500 }
 .short { display: none }
 .app, .demo, .foot { border-top: 1px solid var(--line) }
-.app b::after { content: " ↗"; color: var(--ice); font-weight: 400 }
-.app b { font-size: 18px; font-weight: 600 }
-.app span { display: block; text-wrap: balance; color: var(--soft); font-size: 16px; font-weight: 400 }
-.demo, .making { justify-content: flex-end }
-.legend { color: var(--soft); font-weight: 400; text-wrap: balance }
-.legend .long::after { content: "  ↗"; color: var(--ice) }
-.foot { gap: 7px }
-.foot span:last-child { color: var(--ice); font-size: 20px; font-weight: 400 }
-.making span:last-child { color: var(--warm) }
-@media (max-width: 470px) {
+.app b { font-size: 17px; color: var(--ink); font-weight: 600 }
+.app b::after { content: " ↗"; font-weight: 400; color: var(--ice) }
+.app span { display: block; margin-top: 2px; text-wrap: balance }
+.demo, .making, .lang { justify-content: flex-end }
+.random { justify-content: center }
+@media (max-width: 420px) {
   .legend .long { display: none }
   .legend .short { display: inline }
-  .legend { font-size: 16px }
 }
-@media (max-width: 350px) {
-  .first { font-size: clamp(13px, 5.9vw, 15px) }
-  .first[lang='zh'] { font-size: clamp(12px,5.7vw,15px) }
-  .app span { font-size: 14px }
+@media (max-width: 330px) {
   .app b { font-size: 16px }
-  .legend { font-size: 15px }
+  .app span { font-size: 14px }
+  .first, .legend { font-size: 14px }
 }
-@media (max-width: 226px) {
-  .foot .long { display: none }
+@media (max-width: 240px) {
+  .app span { font-size: 13px; line-height: 1.28 }
   .first { font-size: 13px }
-
-  .foot .short { display: inline }
-  .foot { font-size: 15px; gap: 4px }
-  .demo { font-size: 16px }
+  .first[lang="zh"] { font-size: 12.5px }
 }
-@media (max-width: 180px) {
-  .long, .foot span:last-child { display: none }
+@media (max-width: 181px) {
+  .long { display: none }
   .short { display: inline }
-  .nav, .demo { gap: 7px; font-size: 16px }
+  .foot, .demo { font-size: 14px }
 }
-@media (max-width: 121px) {
-  .demo { flex-direction: column; justify-content: center; gap: 4px; font-size: 14px }
-  .nav { padding-bottom: 7px; font-size: 15px }
-  .nav[lang='zh'] { font-size: 16px }
-  .nav svg { display: none }
-  .foot { font-size: 14px }
+@media (max-width: 129px) {
+  .foot { font-size: 13.5px; text-wrap: balance }
+  .making { text-align: right }
+  .demo span:last-child { display: none }
 }
-@media (max-width: 190px) {
-  .app span { font-size: 13px }
+@media (max-width: 84px) {
+  .demo { font-size: 13px; text-align: right }
 }
-@media (max-width: 80px) {
-  .nav,.nav[lang='zh'] { font-size: 13px; letter-spacing: -.35px }
-}
-@media (max-width: 66px) {
-  .nav { font-size: 12px }
+@media (max-width: 305px) {
+  .first[lang="en"] .long { display: none }
+  .first[lang="en"] .short { display: inline }
 }
 </style>
 <foreignObject width="100%" height="100%">
-<div xmlns="http://www.w3.org/1999/xhtml" lang="en" class="nav projects"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg><span class="long">Project index</span><span class="short">Projects</span></div>
+<div xmlns="http://www.w3.org/1999/xhtml" lang="en" class="foot projects"><span class="long">All projects</span><span class="short">Projects</span></div>
 </foreignObject>
 </svg>

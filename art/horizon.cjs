@@ -75,7 +75,7 @@ for(let n=0;n<40500;n++){
 // the clouds near the horizon. Soft skylight still reaches the night side.
 const limb=x=>1720-sqrt(1380**2-sq(x-940))
 for(let i=0;i<w;i++){
-  const x=i/scale, dx=x-863, horizon=limb(x)
+  const x=1000-i/scale, dx=x-820, horizon=limb(x)
   const zone=bell(dx/260), sun=bell(dx/83)
   const trans=smooth((x-88)/469)
   for(let j=0;j<h;j++){

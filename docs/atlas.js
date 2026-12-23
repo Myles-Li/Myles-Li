@@ -96,8 +96,12 @@ function update(){
   el('random').hidden=shown.length<2
   if(!shown.length)el('list').textContent=t('No matching projects','没有匹配项目')
   const stars=shown.reduce((s,p)=>s+p.stars,0)
-  const section=onlyPins?t(' pinned projects',' 个置顶项目'):t(' public projects',' 个公开项目')
-  el('count').textContent=shown.length+section+' · '+t(stars+' stars received','收到 '+stars+' 个星标')
+  const section=onlyPins?t(' pinned project',' 个置顶项目'):t(' public project',' 个公开项目')
+  const projects=document.createElement('span')
+  projects.textContent=shown.length+section+(shown.length===1?'':t('s',''))
+  const received=document.createElement('span')
+  received.textContent=t(stars+(stars===1?' star':' stars'),'收到 '+stars+' 个星标')
+  el('count').replaceChildren(projects,received)
   choose(shown.includes(current)?current:shown[0])
 }
 el('random').onclick=()=>{

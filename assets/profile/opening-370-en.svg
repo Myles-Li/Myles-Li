@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="370" role="img">
+<title>I’m Myles, a second-year computer science student at Temple University, Japan Campus. I use Python and Java, and I’m looking for AI internships and research opportunities. AI for Math ↔ Math for AI. I started by asking AI for help with a matrix multiplication problem. Now I’m also looking for math that could help us build better models. I don’t have much computing power, so I look for ideas I can test on my laptop.</title>
+<style>:root {
+  --ink: #1f2328;
+  --body: #273342;
+  --soft: #4a5a70;
+  --ice: #185d99;
+  --warm: #9e4d25;
+  --line: #bac7d3;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #f0f6fc;
+    --body: #e1e7ee;
+    --soft: #b4c2d2;
+    --ice: #a2d2ff;
+    --warm: #ffc49f;
+    --line: #303c49;
+  }
+}
+* { box-sizing: border-box }
+foreignObject > div {
+  width: 100%;
+  height: 100%;
+  color: var(--ink);
+  font: 400 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", "PingFang SC", "Microsoft YaHei UI", "Noto Sans CJK SC", Helvetica, Arial, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+div[lang="zh"] {
+  line-break: strict;
+  word-break: normal;
+  font-family: "Segoe UI", "PingFang SC", "Noto Sans SC", "Noto Sans CJK SC", "Microsoft YaHei UI", sans-serif;
+  font-weight: 360;
+  letter-spacing: .11px;
+}
+
+.keep { white-space: nowrap }
+br.wide { display: none }
+@media (min-width: 584px) { br.wide { display: block } }
+.opening, .sample, .closing {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: var(--body);
+  font-size: 17px;
+  line-height: 1.54;
+}
+.opening > *, .closing > *, .sample > * { flex: none }
+p,h2 { margin: 0; text-wrap: pretty }
+strong, b { color: var(--ink); font-weight: 600 }
+.opening { padding-bottom: 6px }
+.headline {
+  display: flex;
+  align-items: center;
+  gap: .45em;
+  font-size: clamp(19px, 6.1vw, 26px);
+}
+.headline h2 {
+  font-size: inherit;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -.023em;
+  color: var(--ink);
+}
+.headline > svg { width: 1.84em; flex: none }
+.headline h2 { color: color-mix(in srgb,var(--ink) 76%,var(--ice)) }
+.headline h2:last-of-type { color: color-mix(in srgb,var(--ink) 76%,var(--warm)) }
+.sample { justify-content: center }
+.ref { color: var(--ice); text-decoration: underline; text-underline-offset: .14em; white-space: nowrap }
+.closing { padding-top: 5px }
+.joke { font-size: 16px; color: var(--soft) }
+.joke b { color: var(--ice); font-weight: 500 }
+.joke::before { content: "⊢"; margin-right: .5em; color: var(--warm) }
+div[lang="zh"] { line-height: 1.67; text-autospace: no-autospace }
+@media (max-width: 565px) {
+  .opening,.sample,.closing { font-size: 16px; line-height: 1.54 }
+  div[lang="zh"] { line-height: 1.68 }
+  .joke { font-size: 15px }
+}
+@media (max-width: 347px) {
+  .opening,.sample,.closing { font-size: 15.5px; line-height: 1.41 }
+  div[lang="zh"] { line-height: 1.55 }
+  .headline { font-size: 6.4vw }
+}
+@media (min-width:348px) and (max-width:411px) and (min-height:210px) {
+  .closing[lang="en"] { padding-top: 9px; line-height: 1.61 }
+}
+@media (min-width:348px) and (max-width:410px) and (min-height:267px) {
+  .opening[lang="zh"] { line-height: 1.72 }
+}
+</style>
+<foreignObject width="100%" height="100%">
+<div xmlns="http://www.w3.org/1999/xhtml" lang="en" class="opening">
+<p>I’m <strong>Myles</strong>, a second-year computer science student at Temple University, Japan Campus. I use Python and Java, and I’m looking for AI internships and research opportunities.</p>
+<div class="headline"><h2>AI for Math</h2><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 40" fill="none">
+  <defs>
+    <linearGradient id="light">
+      <stop stop-color="var(--ice,#71b1ec)"/>
+      <stop offset=".55" stop-color="var(--ink,#d2dff7)"/>
+      <stop offset="1" stop-color="var(--warm,#ffab81)"/>
+    </linearGradient>
+  </defs>
+  <g stroke="url(#light)" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 18Q35 8 80 15l-9-8M85 22Q53 32 10 25l9 8" stroke-width="2"/>
+    <path d="M5 18Q34 3 80 15M85 22Q56 37 10 25" stroke-opacity=".35"/>
+  </g>
+  <circle cx="5" cy="18" r="2" fill="var(--ice,#71b1ec)"/>
+  <circle cx="85" cy="22" r="2" fill="var(--warm,#ffab81)"/>
+</svg><h2>Math for AI</h2></div>
+<p>I started by asking AI for help with a matrix multiplication problem. Now I’m also looking for math that could help us build better models. I don’t have much computing power, so I look for ideas I can test on my laptop.</p></div>
+</foreignObject>
+</svg>

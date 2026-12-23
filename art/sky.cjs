@@ -1,7 +1,7 @@
 // Build the original star field once with Node and ffmpeg. Nothing here runs in a visitor's browser.
 const {execFileSync} = require('node:child_process')
 const {floor, exp, sin, hypot, pow, max, min} = Math
-const scale = 2, w = 1000*scale, h = 354*scale
+const scale = 2, w = 1000*scale, h = 480*scale
 const pixels = new Float32Array(w*h*3)
 let seed = 0x4d796c65
 function random(){
@@ -35,7 +35,7 @@ function dust(x,y){
   const cloud=exp(-d*d/8800)*(.55+smooth(.5+f))
   const knots=exp(-d*d/2000)*pow(max(0,.87+f+.6*grain),2.3)
   const vein=exp(-.033*max(0,Math.abs(d+38*f-16*grain)-5))
-  const fade=smooth((x-180)/240)*smooth((300-y)/96)
+  const fade=smooth((x-44)/364)*smooth((348-y)/92)
   return fade*max(0,(cloud*.56+knots*.78)*(1-.93*vein))*(.84+.23*grain)
 }
 for(let j=0,p=0;j<h;j++)for(let i=0;i<w;i++){
@@ -43,7 +43,7 @@ for(let j=0,p=0;j<h;j++)for(let i=0;i<w;i++){
   const violet=exp(-pow((x-665)/250,2)-pow((y-147)/170,2))
   const amber=smooth((x-580)/220+.17*noise(x/38,y/38))
   const gas=dust(x,y)*(31+random()*21+random()**12*78)
-  const base=smooth((300-y)/100)*smooth(x/440)
+  const base=smooth((434-y)/136)*smooth(x/334)
   pixels[p++]=2+violet*base*10+gas*(.44+amber*.93)
   pixels[p++]=4+violet*base*12+gas*(.79+amber*.03)
   pixels[p++]=10+violet*base*23+gas*(1.32-amber*.68)
@@ -63,48 +63,53 @@ for(let n=0;n<31500;n++){
     pixels[p+2]+=flux*(warm?.84:1.4)
   }
 }
-// Dawn seen from orbit. The layered falloffs approximate the light scattered
-// near the limb. Stretch the cloud detail in the direction of the horizon.
+// A low sunrise seen along a great circle. Work in kilometres on a fictitious
+// globe, then project the surface, airglow and cloud tops into the same frame.
 const square=x=>x*x
+const cx=871,cy=2020,R=1748
+const sun=Math.asin((790-cx)/R)
 for(let i=0;i<w;i++){
-  const x=i/scale
-  const limb=288+square(x-695)/3550
-  const dx=x-882
-  const east=exp(-square(dx/78)), scatter=exp(-square(dx/273))
-  const transmission=smooth((x-122)/460)
+  // Reflect the globe only, keeping the Milky Way and stars in place.
+  const x=1000-i/scale
   for(let j=0;j<h;j++){
     const p=3*(j*w+i),y=j/scale
-    const d=limb-y
-    const g=exp(-max(d,0)/9)*transmission
-    const blue=exp(-max(0,d)/21)*transmission*(.25+.75*scatter)
-    const orange=exp(-max(0,d)/25)*east
-    const edge=(.33+scatter*.67)*transmission
-    const radius=hypot(dx,d+1.4)
-    const halo=exp(-radius/18)+1.35*exp(-radius/3.8)
-    const glint=exp(-Math.abs(dx)/43-square((d+.55)/.72))
-    const shine=exp(-square(d/.68))*edge
-    let r=3*g+19*blue+92*orange+149*shine+164*halo+120*glint
-    let a=29*g+33*blue+45*orange+163*shine+113*halo+72*glint
-    let b=54*g+91*blue+7*orange+120*shine+65*halo+22*glint
+    const d=hypot(x-cx,cy-y)-R
+    const longitude=Math.atan2(x-cx,cy-y)*R
+    const dx=longitude-sun*R
+    const east=exp(-square(dx/140)), scatter=exp(-square(dx/495))
+    const edge=.33+scatter*.67
+    const blue=exp(-max(0,d)/27)*(.14+.86*scatter)
+    const air=exp(-max(d,0)/5)*edge
+    const orange=exp(-max(d,0)/28)*east
+    const radius=hypot(dx,d-1)
+    const halo=exp(-radius/17)+1.72*exp(-radius/3.3)
+    const glint=exp(-Math.abs(dx)/38-square((d-.66)/.65))
+    const shine=exp(-square(d/.8))*edge
+    let r=7*air+15*blue+98*orange+149*shine+203*halo+120*glint
+    let a=62*air+32*blue+47*orange+175*shine+149*halo+72*glint
+    let b=132*air+92*blue+8*orange+123*shine+105*halo+22*glint
     if(d<0){
-      // Project cloud bands into the foreshortened surface and graze their tops.
-      const u=x/71,v=Math.sqrt(-d)*1.09
-      const curl=wisps(u*.8,v*.43,5)
-      const local=wisps(u+.49*curl,v+.78*curl,7)
-      const clouds=pow(max(0,.85+local+.34*curl),2)*edge
-      const depth=exp(d/4),reflection=exp(-square(dx/(24-.79*d)) + d/32)
-      const cool=exp(d/38)*transmission,high=clouds*exp(d/29)
-      const lit=clouds*exp(d/15)*east
-      r=r*depth+high*39+lit*130+reflection*45+6*cool
-      a=a*depth+high*60+lit*61+reflection*28+17*cool
-      b=b*depth+high*91+lit*7+reflection*8+48*cool
-      const shore=exp(-square((wisps(u,v*.31,5)-.22)/.12))
-      const lamps=shore*pow(random(),8)*180*smooth((-d-9)/20)*edge
-      r+=lamps;a+=lamps*.72;b+=lamps*.34
+      const u=longitude/87, v=Math.sqrt(-d)*.79
+      const warp=wisps(u*.72,v*.46,5)
+      const curl=wisps(u+.43*warp,v+.69*warp,7)
+      const local=wisps(u*2+1.6*curl,v*2.7+1.2*warp,6)
+      const clouds=pow(max(0,.59+curl+.28*local+.22*warp),1.85)
+      const depth=exp(d/4),reflection=exp(-square(dx/(46-.93*d)) + d/60)
+      const cool=exp(d/127)*edge,high=clouds*exp(d/96)*edge
+      const lit=clouds*exp(d/36)*east
+      r=r*depth+high*43+lit*122+reflection*(42+54*clouds)+8*cool
+      a=a*depth+high*66+lit*65+reflection*(27+31*clouds)+26*cool
+      b=b*depth+high*102+lit*13+reflection*(13+13*clouds)+67*cool
+      const land=wisps(u*1.75+17,v*.56,8)
+      const shore=exp(-square((land-.05)/.075))
+      const city=pow(max(0,.75+wisps(u*5,v*2.7,5)),2)
+      const lamps=smooth((416-y)/70)*shore*city*(7+pow(random(),7)*350)*smooth((-d-13)/44)
+      r+=lamps;a+=lamps*.68;b+=lamps*.34
     }
     const sky=smooth(d+1)
-    const fade=smooth((354-y)/31)
-    const light=fade*(.98+random()*.04)
+    const fade=.095+.905*smooth((440-y)/68)
+    const shade=1-.62*exp(-square((x-845)/350)-square((y-350)/27))
+    const light=fade*shade*(.96+random()*.08)
     pixels[p]=2+(pixels[p]-2)*sky+r*light
     pixels[p+1]=4+(pixels[p+1]-4)*sky+a*light
     pixels[p+2]=10+(pixels[p+2]-10)*sky+b*light

@@ -40,6 +40,26 @@ class AtlasTests(unittest.TestCase):
             self.assertEqual(len(labels),6)
             self.assertTrue(all(node.text.endswith('…') for node in labels))
 
+    def test_project_and_star_spacing(self):
+        for zh in (False, True):
+            for count, stars in [(1, 0), (26, 4), (97, 65), (103, 1000), (1024, 100000)]:
+                root = ElementTree.fromstring('<g>'+sky.totals(56, 187, count, stars, zh, 24)+'</g>')
+                projects, number = root.findall('text')
+                size = int(projects.get('font-size'))
+                star_x = float(root.find('g').get('transform').split('(')[1].split()[0])
+                self.assertGreaterEqual(star_x - 56, size * (6.9 if zh else 7.7))
+                self.assertGreaterEqual(float(number.get('x'))-star_x, .97*size)
+                self.assertLess(float(number.get('x'))+.61*size*len(str(stars)), 302)
+                self.assertEqual(number.text, str(stars))
+
+    def test_named_pins(self):
+        names = ['Cijian','matmul-4x4-rank-41','lora-merge-capacity',
+                 'sharded-nucleus-sampling','moe-placement-regret','first-symbol-memory']
+        for zh in (False, True):
+            for name in names:
+                title = sky.caption(name, zh)
+                self.assertEqual(sky.fit(title, 21, 174), title)
+
     def test_phone_cover(self):
         for names in ([], ['a'], list('abcdef')):
             projects = [dict(name=n,stars=i) for i,n in enumerate('abcdef')]
@@ -88,6 +108,8 @@ class AtlasTests(unittest.TestCase):
                 self.assertNotIn('https://fonts.gstatic.com',chart)
                 self.assertIn('>9</text>',chart)
                 self.assertNotIn('<script',chart)
+                self.assertEqual('font-family:LibraCaption' in chart, cn)
+                self.assertEqual('2017-2023 Adobe' in chart, cn)
 
 
 if __name__ == '__main__':

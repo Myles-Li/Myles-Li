@@ -169,7 +169,7 @@ def stats(counts):
     return best
 
 
-def definitions(cover):
+def definitions(cover, zh=False):
     def face(name, file, style='normal', weight='400'):
         data = base64.b64encode((DOCS/file).read_bytes()).decode('ascii')
         return (f'@font-face{{font-family:{name};font-style:{style};font-weight:{weight};'
@@ -178,6 +178,9 @@ def definitions(cover):
     # Keep the phone illustration to one typeface. The wide map retains its wordmark.
     css = face('SourceSerif','SourceSerif4.woff2')
     licenses = ['OFL-SourceSerif4.txt']
+    if zh:
+        css += face('LibraCaption','LibraCaption.woff2')
+        licenses.append('OFL-LibraCaption.txt')
     if not cover:
         css += face('SourceSerif','SourceSerif4-Italic.woff2','italic')
         css += face('Manrope','Manrope-latin.woff2',weight='300 600')
@@ -202,9 +205,9 @@ text{font-family:SourceSerif,Georgia,'Songti SC',STSong,'Noto Serif CJK SC',SimS
 .title{font-family:'Segoe UI Light','Helvetica Neue',Manrope,'PingFang SC','Microsoft YaHei Light',sans-serif;font-weight:300;fill:#f7faff}
 .number{font-variant-numeric:lining-nums}
 .label,.note{font-style:italic;font-synthesis:none}
-.label{paint-order:stroke;stroke:#050814;stroke-opacity:.56;stroke-width:2px;stroke-linejoin:round}
-.leader{fill:none;stroke:#cbe2fb;stroke-opacity:.30;stroke-width:.9}
-svg[lang="zh"] text:not(.title){font-family:'Segoe UI','PingFang SC','Microsoft YaHei UI','Noto Sans CJK SC',sans-serif;font-style:normal;letter-spacing:.25px}
+.label{paint-order:stroke;stroke:#050814;stroke-opacity:.66;stroke-width:3px;stroke-linejoin:round}
+.leader{fill:none;stroke:#cbe2fb;stroke-opacity:.45;stroke-width:.9}
+svg[lang="zh"] text:not(.title){font-family:SourceSerif,LibraCaption,'Songti SC','Noto Serif CJK SC',serif;font-style:normal;letter-spacing:.35px;font-variant-numeric:lining-nums}
 .marker{fill:none;stroke:#ffcfaa;stroke-width:1.6;stroke-linejoin:round}
 </style>"""
 
@@ -253,20 +256,30 @@ def fit(text, size, room):
     return text.rstrip()+'…'
 
 
+WIDE_OFFSET = 303
+
+
 def scene(projects, zh, compact):
     sky = DOCS/'sky.webp'
     data = base64.b64encode(sky.read_bytes()).decode('ascii')
-    out = [f'<image x="-360" width="1000" height="354" xlink:href="data:image/webp;base64,{data}"/>']
+    offset = 360 if compact else WIDE_OFFSET
+    out = [f'<image x="{-offset}" width="1000" height="480" xlink:href="data:image/webp;base64,{data}"/>']
     xy = list(map(coordinates, LIBRA))
+    if not compact:
+        xy = [(round(320+(x-320)*1.14, 1), y) for x,y in xy]
     lines = ''.join(f'M{xy[a][0]} {xy[a][1]}L{xy[b][0]} {xy[b][1]}' for a,b in LINKS)
     out.append(f'<path d="{lines}" fill="none" stroke="url(#link)" stroke-width="1" opacity=".68"/>')
+    baselines = (120, 40, 69, 232, 167, 260)
     for p in projects:
         if 'pin' not in p:
-            out.append(f"""<g transform="translate({p['x']} {p['y']})"><circle r="7" fill="url(#glow)"/><circle r="1.3" fill="#e3f6ff"/></g>""")
+            # Keep the smaller stars, but dim any falling directly behind a label.
+            x, y = p['x'], p['y']
+            dim = any(abs(y-line+6) < 18 and (x < 201 if LIBRA[i][3] < 0 else x > 420)
+                      for i, line in enumerate(baselines))
+            out.append(f"""<g transform="translate({x} {y})" opacity="{.09 if dim else .84}"><circle r="7" fill="url(#glow)"/><circle r="1.3" fill="#e3f6ff"/></g>""")
     pins = {p['pin']:p for p in projects if 'pin' in p}
     # Keep labels outside the constellation on two fixed rails. The same slot
     # gets the same amount of space as its pinned repository changes.
-    baselines = (120, 40, 69, 232, 167, 260)
     for i, (x, y) in enumerate(xy):
         p = pins.get(i+1)
         if not p:
@@ -282,6 +295,8 @@ def scene(projects, zh, compact):
 <use xlink:href="#flare" transform="rotate(-8) scale(.78 .68)" opacity=".84"/>
 <circle r="2.5" fill="#fff"/></g>""")
         tx, ty = (182 if side < 0 else 449), baselines[i]
+        if not compact:
+            tx += side * 20
         anchor = 'end' if side < 0 else 'start'
         mid = tx - side*11
         out.append(f'<path class="leader" d="M{mid} {ty-6}h{-side*13}L{x} {y}"/>')
@@ -296,7 +311,7 @@ def scene(projects, zh, compact):
 def svg(w,h,title,cover=False,zh=False):
     return (f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" '
             f'lang="{"zh" if zh else "en"}" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img">\n'
-            f'<title>{escape(title)}</title>\n{definitions(cover)}\n'
+            f'<title>{escape(title)}</title>\n{definitions(cover, zh)}\n'
             f'<rect width="{w}" height="{h}" fill="#02040a"/>')
 
 
@@ -317,8 +332,8 @@ def horizon(projects, zh=False):
  M264 65L289 0L314 65 M271 46H307"/>"""
     out = [svg(1000,500,'Libra · '+caption,cover=True,zh=zh),
            f'<image width="1000" height="500" xlink:href="data:image/webp;base64,{sky}"/>',
-           title, label(78, 297, '查看置顶项目' if zh else 'Explore my pins', 38, 'ice'),
-           f'<path transform="translate({340 if zh else 406} 283)" d="M-12 12L12 -12M-10 -12H12V10" fill="none" stroke="#ffcfaa" stroke-width="3"/>']
+           title, label(78, 280, '查看置顶项目' if zh else 'Explore my pins', 36, 'ice'),
+           f'<path transform="translate({332 if zh else 389} 267)" d="M-12 12L12 -12M-10 -12H12V10" fill="none" stroke="#ffcfaa" stroke-width="3"/>']
     # Project the same six J2000 positions as the wide view, above the limb.
     xy = [(round(705+(x-320)*1.19,1),round(184+(y-150)*1.19,1))
           for x,y in map(coordinates, LIBRA)]
@@ -348,15 +363,15 @@ def horizon(projects, zh=False):
 def totals(x, y, count, stars, zh, size):
     # A five-point GitHub star, distinct from the diffraction spikes on the map.
     name = f'{count} 个项目' if zh else f'{count} {"project" if count == 1 else "projects"}'
-    dx = (5.35 if zh else 6.55) + max(0, len(str(count))-2)*.61
-    if len(str(count))+len(str(stars)) > 6:
-        size = 20
+    dx = (6.95 if zh else 7.75) + max(0, len(str(count))-2)*.61
+    # Leave a gutter before the left-hand labels even with larger totals.
+    size = min(size, int(245 / (dx + .99 + .61*len(str(stars)))))
     sx = round(x + dx*size, 1)
     text = f'收到 {stars} 个星标' if zh else f'{stars} GitHub {"star" if stars == 1 else "stars"}'
     return (label(x, y, name, size, 'ice number') +
             f'<g transform="translate({sx} {y-size*.365:.1f}) scale({size/24:.3f})">'
             f'<title>{text}</title><path class="marker" d="M0-11 3-3.8 10.6-3.3 4.6 1.8 6.5 9 0 5.1 -6.5 9 -4.6 1.8 -10.6-3.3 -3-3.8Z"/></g>' +
-            label(round(sx+size*.76,1), y, stars, size, 'gold number'))
+            label(round(sx+size*.99,1), y, stars, size, 'gold number'))
 
 
 def draw(projects, days, counts, zh=False, compact=False):
@@ -364,23 +379,23 @@ def draw(projects, days, counts, zh=False, compact=False):
     def t(en,cn):
         return cn if zh else en
     s = [svg(width, height, t('Libra · pinned projects and daily contributions', '天秤座 · 置顶项目与每日贡献'), zh=zh)]
-    offset = 0 if compact else 360
+    offset = 0 if compact else WIDE_OFFSET
     s += [f'<g transform="translate({offset} 0)">', scene(projects, zh, compact), '</g>']
     stars = sum(p['stars'] for p in projects)
-    edge = 35 if compact else 45
+    edge = 35 if compact else 56
     end = width - edge
     if compact:
         s += [label(edge, 367, 'LIBRA', 45, 'title', space=8),
               totals(350, 364, len(projects), stars, zh, 24)]
     else:
-        s += [label(edge, 139, 'LIBRA', 56, 'title', space=9),
-              totals(edge+2, 192, len(projects), stars, zh, 24)]
+        s += [label(edge-3, 137, 'LIBRA', 63, 'title', space=13),
+              totals(edge, 187, len(projects), stars, zh, 24)]
 
     # Keep one ray per active day. Preserve the linear scale even on quiet days.
     total = sum(counts)
     noun = 'contribution' if total == 1 else 'contributions'
     row = height - 119
-    s.append(label(edge,row,t(f'{total} {noun} in 8 weeks',f'近 8 周贡献 {total} 次'),23))
+    s.append(label(edge,row,t(f'{total} {noun} in 8 weeks',f'近 8 周贡献 {total} 次'),21,'ice'))
     run = stats(counts)
     unit = 'day' if run == 1 else 'days'
     s.append(label(end,row,t(f'Best streak · {run} {unit}',f'最长连续 {run} 天'),20,'note meta','end'))
