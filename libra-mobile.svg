@@ -286,8 +286,8 @@ svg[lang="zh"] text:not(.title){font-family:SourceSerif,LibraCaption,'Songti SC'
 <text x="182" y="260" text-anchor="end" font-size="22" class="label" letter-spacing="0.08">First symbol</text>
 </g>
 <text x="35" y="367" text-anchor="start" font-size="45" class="title" letter-spacing="8">LIBRA</text>
-<text x="350" y="364" text-anchor="start" font-size="24" class="ice number" letter-spacing="0">26 projects</text><g transform="translate(536.0 355.2) scale(1.000)"><title>4 GitHub stars</title><path class="marker" d="M0-11 3-3.8 10.6-3.3 4.6 1.8 6.5 9 0 5.1 -6.5 9 -4.6 1.8 -10.6-3.3 -3-3.8Z"/></g><text x="559.8" y="364" text-anchor="start" font-size="24" class="gold number" letter-spacing="0">4</text>
-<text x="35" y="444" text-anchor="start" font-size="21" class="ice" letter-spacing="0">176 contributions in 8 weeks</text>
+<text x="350" y="364" text-anchor="start" font-size="24" class="ice number" letter-spacing="0">26 projects</text><g transform="translate(519.9 355.2) scale(1.000)"><title>4 GitHub stars</title><path class="marker" d="M0-11 3-3.8 10.6-3.3 4.6 1.8 6.5 9 0 5.1 -6.5 9 -4.6 1.8 -10.6-3.3 -3-3.8Z"/></g><text x="541.7" y="364" text-anchor="start" font-size="24" class="gold number" letter-spacing="0">4</text>
+<text x="35" y="444" text-anchor="start" font-size="21" class="ice" letter-spacing="0">177 contributions in 8 weeks</text>
 <text x="605" y="444" text-anchor="end" font-size="20" class="note meta" letter-spacing="0">Best streak · 4 days</text>
 <path d="M35 517H605" stroke="#384a63"/>
 <g class="day" transform="translate(35.0 517)"><title>2026-10-29 · 0</title>
@@ -440,8 +440,8 @@ svg[lang="zh"] text:not(.title){font-family:SourceSerif,LibraCaption,'Songti SC'
 <rect x="-1.25" width="2.5" height="47.0" fill="url(#beam)"/>
 <circle r="9" fill="url(#ember)"/><use xlink:href="#flare" transform="scale(.32)"/>
 </g>
-<g class="day" transform="translate(605.0 511.8)"><title>2026-12-23 · 4</title>
-<rect x="-1.25" width="2.5" height="5.2" fill="url(#beam)"/>
+<g class="day" transform="translate(605.0 510.5)"><title>2026-12-23 · 5</title>
+<rect x="-1.25" width="2.5" height="6.5" fill="url(#beam)"/>
 <circle r="1.65" fill="#cbe2ff"/>
 </g>
 <text x="35" y="548" text-anchor="start" font-size="18" class="meta" letter-spacing="0">29 Oct</text>
