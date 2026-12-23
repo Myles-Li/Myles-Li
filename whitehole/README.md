@@ -4,9 +4,9 @@
 
 The view is an artistic interpretation of a rotating white hole. It uses a procedural star field, a bent luminous disk and repeated images of the sky. The inner rings get closer together toward their outer edge. The slider changes how many images fit into that space. This visual approximation makes no claim to solve the Kerr geodesic equations.
 
-## Original work and references
+## Implementation and references
 
-The shader, renderer, interface and profile graphics were developed independently for this profile with OpenAI Codex. No shader code, textures, footage or frames were copied from the reference works.
+The [interactive viewer](../docs/viewer.js) and [animation renderer](render.py) share a [fragment shader](../docs/field.glsl). I used Codex to help build them. The references below informed the design. The project uses no shader code, textures or video frames from those sources.
 
 * [Baopinsui’s real-time Kerr white hole video](https://www.bilibili.com/video/BV1oVRHBsExz/) inspired the layered rings and the changing appearance of the disk.
 * The [NPGS shader](https://github.com/baopinshui/NPGS/blob/HEAD/NPGS/Sources/Engine/Shaders/BlackHole_common.glsl) was consulted for the idea of continuing light paths across horizons. This project generates an image directly from screen coordinates.

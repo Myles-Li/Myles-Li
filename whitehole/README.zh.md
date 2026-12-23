@@ -1,8 +1,8 @@
 # 白洞
 
-[打开交互版](https://myles-li.github.io/Myles-Li/) · [看着色器源码](../docs/field.glsl) · [English](README.md)
+[打开交互版](https://myles-li.github.io/Myles-Li/?lang=zh) · [看着色器源码](../docs/field.glsl) · [English](README.md)
 
-主页上看到的是一段预先画好的循环动画。打开交互版，点 **Start live view** 才会启动 WebGL。拖动可以改变视角，滚轮可以拉近拉远。暂停时，画面会以更高的分辨率重新绘制一次。
+主页上看到的是一段预先画好的循环动画。打开交互版，点 **开始实时渲染** 才会启动 WebGL。拖动可以改变视角，滚轮可以拉近拉远。暂停时，画面会以更高的分辨率重新绘制一次。
 
 ## 一圈圈的光从哪来
 
@@ -10,9 +10,9 @@
 
 这是对旋转白洞的艺术想象。着色器从屏幕上每个像素的位置出发，算出它对应的星空和盘面颜色。这里没有求解 Kerr 时空的测地线方程。
 
-## 原创与参考
+## 实现与参考
 
-我和 Codex 为这个主页独立编写了[着色器](../docs/field.glsl)、[交互程序](../docs/viewer.js)和[动画渲染脚本](render.py)。作品没有复制参考项目的着色器代码、贴图、视频或画面。
+[交互程序](../docs/viewer.js)和[动画渲染脚本](render.py)共用同一份[着色器](../docs/field.glsl)。我用 Codex 辅助开发。下面的参考资料提供了视觉和光路方面的思路，项目没有采用其中的着色器代码、贴图或视频帧。
 
 - [实时 Kerr 白洞视频](https://www.bilibili.com/video/BV1oVRHBsExz/)启发了层层光环的设计，以及盘面随视角变化的效果。
 - 阅读 [NPGS 的着色器](https://github.com/baopinshui/NPGS/blob/HEAD/NPGS/Sources/Engine/Shaders/BlackHole_common.glsl)时，参考了让光路穿过视界后继续延伸的思路。

@@ -51,7 +51,8 @@ input{display:block;width:clamp(100px,11vw,190px);margin:0;accent-color:var(--ic
 #dismiss{float:right;padding:0 7px;background:none;border:0;font-size:22px}
 #project .mono{color:var(--sun)}
 #credit{max-width:440px;color:var(--muted);font-size:13px}
-#credit a{text-decoration:underline;white-space:nowrap}
+#credit a{white-space:nowrap}
+main:has(#credit:not([hidden])) #notes{display:none}
 header a{display:inline-flex;align-items:center;min-height:42px;margin-block:-10px}
 @media(max-width:840px){
  header,footer{gap:12px}header nav{gap:14px}.mono{font-size:10px}
@@ -63,6 +64,7 @@ header a{display:inline-flex;align-items:center;min-height:42px;margin-block:-10
  #controls input{width:100%}#controls label{order:-1}
  #hint{top:12%;font-size:12px}#project{bottom:210px;max-height:calc(100svh - 240px);padding:20px}
  #status{font-size:10px}.brand{font-size:15px}nav #source{display:none}
+ main:has(#credit:not([hidden])) nav #source{display:inline-flex}
  footer{background:linear-gradient(transparent,#030610b0)}#credit{font-size:12px}
 }
 :root:lang(zh) body{font-family:"Segoe UI","PingFang SC","Noto Sans SC","Microsoft YaHei UI",sans-serif}
@@ -131,7 +133,7 @@ header a{display:inline-flex;align-items:center;min-height:42px;margin-block:-10
 <aside id="project" aria-live="polite" hidden><button id="dismiss" aria-label="Close project">×</button>
 <span class="mono" id="kind"></span><a id="repo"></a><p id="about"></p></aside>
 <footer>
-<div id="credit"><span data-cn="我和 Codex 一起制作的原创作品。">An original visualization built with Codex.</span> <a id="process" data-cn="制作过程与参考" href="https://github.com/Myles-Li/Myles-Li/blob/main/whitehole/README.md">Process and references</a></div>
+<div id="credit"><a id="process" data-cn="制作过程与参考 ↗" href="https://github.com/Myles-Li/Myles-Li/blob/main/whitehole/README.md">Process and references ↗</a></div>
 <div id="controls" hidden>
 <button id="pause" data-cn="暂停">Pause</button>
 <label><span data-cn="光环层次">Light echoes</span><input type="range" id="echo" min="0" max="100" value="67"></label>
