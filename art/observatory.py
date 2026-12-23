@@ -363,15 +363,15 @@ def horizon(projects, zh=False):
 def totals(x, y, count, stars, zh, size):
     # A five-point GitHub star, distinct from the diffraction spikes on the map.
     name = f'{count} 个项目' if zh else f'{count} {"project" if count == 1 else "projects"}'
-    dx = (6.95 if zh else 7.75) + max(0, len(str(count))-2)*.61
+    dx = (6.36 if zh else 7.08) + max(0, len(str(count))-2)*.61
     # Leave a gutter before the left-hand labels even with larger totals.
-    size = min(size, int(245 / (dx + .99 + .61*len(str(stars)))))
+    size = min(size, int(245 / (dx + .91 + .61*len(str(stars)))))
     sx = round(x + dx*size, 1)
     text = f'收到 {stars} 个星标' if zh else f'{stars} GitHub {"star" if stars == 1 else "stars"}'
     return (label(x, y, name, size, 'ice number') +
             f'<g transform="translate({sx} {y-size*.365:.1f}) scale({size/24:.3f})">'
             f'<title>{text}</title><path class="marker" d="M0-11 3-3.8 10.6-3.3 4.6 1.8 6.5 9 0 5.1 -6.5 9 -4.6 1.8 -10.6-3.3 -3-3.8Z"/></g>' +
-            label(round(sx+size*.99,1), y, stars, size, 'gold number'))
+            label(round(sx+size*.91,1), y, stars, size, 'gold number'))
 
 
 def draw(projects, days, counts, zh=False, compact=False):

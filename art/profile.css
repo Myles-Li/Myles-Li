@@ -40,21 +40,39 @@ foreignObject > div {
   line-height: 1.38;
   gap: .35em;
 }
-.nav, .foot { color: var(--ice); font-size: 14px }
-.nav { padding-bottom: 3px }
-.legend span:last-child, .nav span, .demo span:last-child { color: var(--ice) }
-.first b { color: var(--warm); font-weight: 500 }
-.short { display: none }
-.app, .demo, .foot { border-top: 1px solid var(--line) }
-.app b { font-size: 17px; color: var(--ink); font-weight: 600 }
-.app b::after { content: " ↗"; font-weight: 400; color: var(--ice) }
-.app span { display: block; margin-top: 2px; text-wrap: balance }
-.demo, .making, .lang { justify-content: flex-end }
-.random { justify-content: center }
-@media (max-width: 420px) {
+.nav, .ref, .legend b {
+  font-size: 15px;
+  color: var(--body);
+  font-weight: 400;
+  white-space: nowrap;
+}
+.nav i, .ref i, .demo span:last-child, .legend i {
+  color: var(--warm);
+  font: normal 14px/1 "Segoe UI", sans-serif;
+}
+.ref { justify-content: center; gap: 2px; border-bottom: 1px solid var(--line) }
+.nav { padding-bottom: 11px }
+.hole { justify-content: flex-end; padding-right: 12px }
+.lang::before { content: ""; height: 1em; border-left: 1px solid var(--line); margin-right: 7px }
+.legend { justify-content: center; gap: 20px }
+.legend b { display: inline-block }
+@media (max-width: 405px) {
   .legend .long { display: none }
   .legend .short { display: inline }
 }
+@media (max-width: 309px) { .legend { text-wrap: balance } }
+@media (max-width: 552px) {
+  .legend { flex-direction: column; gap: 4px; font-size: 14px; text-align: center; line-height: 1.24 }
+  .legend b { font-size: 14px }
+}
+.first b { color: var(--warm); font-weight: 500 }
+.short { display: none }
+.app, .demo { border-top: 1px solid var(--line) }
+.app b { font-size: 17px; color: var(--ink); font-weight: 600 }
+.app b::after { content: " ↗"; font-weight: 400; color: var(--warm) }
+.app span { display: block; margin-top: 2px; text-wrap: balance }
+.demo { justify-content: flex-end }
+
 @media (max-width: 330px) {
   .app b { font-size: 16px }
   .app span { font-size: 14px }
@@ -68,11 +86,9 @@ foreignObject > div {
 @media (max-width: 181px) {
   .long { display: none }
   .short { display: inline }
-  .foot, .demo { font-size: 14px }
+  .demo { font-size: 14px }
 }
 @media (max-width: 129px) {
-  .foot { font-size: 13.5px; text-wrap: balance }
-  .making { text-align: right }
   .demo span:last-child { display: none }
 }
 @media (max-width: 84px) {
@@ -82,11 +98,13 @@ foreignObject > div {
   .first[lang="en"] .long { display: none }
   .first[lang="en"] .short { display: inline }
 }
+@media (max-width: 168px) { .nav { font-size: 14px; gap: .28em } }
 /* essay */
 .keep { white-space: nowrap }
 br.wide { display: none }
+@media (min-width: 344px) and (max-width: 386px) { .together { white-space: nowrap } }
 @media (min-width: 584px) { br.wide { display: block } }
-.opening, .sample, .closing {
+.opening, .closing {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -94,7 +112,7 @@ br.wide { display: none }
   font-size: 17px;
   line-height: 1.54;
 }
-.opening > *, .closing > *, .sample > * { flex: none }
+.opening > *, .closing > * { flex: none }
 p,h2 { margin: 0; text-wrap: pretty }
 strong, b { color: var(--ink); font-weight: 600 }
 .opening { padding-bottom: 6px }
@@ -114,25 +132,25 @@ strong, b { color: var(--ink); font-weight: 600 }
 .headline > svg { width: 1.84em; flex: none }
 .headline h2 { color: color-mix(in srgb,var(--ink) 76%,var(--ice)) }
 .headline h2:last-of-type { color: color-mix(in srgb,var(--ink) 76%,var(--warm)) }
-.sample { justify-content: center }
-.ref { color: var(--ice); text-decoration: underline; text-underline-offset: .14em; white-space: nowrap }
 .closing { padding-top: 5px }
+.closing p { margin-block: auto }
+.closing .joke { margin-top: 3px }
 .joke { font-size: 16px; color: var(--soft) }
-.joke b { color: var(--ice); font-weight: 500 }
+.joke b { color: var(--body); font-weight: 500 }
 .joke::before { content: "⊢"; margin-right: .5em; color: var(--warm) }
 div[lang="zh"] { line-height: 1.67; text-autospace: no-autospace }
 @media (max-width: 565px) {
-  .opening,.sample,.closing { font-size: 16px; line-height: 1.54 }
+  .opening,.closing { font-size: 16px; line-height: 1.54 }
   div[lang="zh"] { line-height: 1.68 }
   .joke { font-size: 15px }
 }
 @media (max-width: 347px) {
-  .opening,.sample,.closing { font-size: 15.5px; line-height: 1.41 }
+  .opening,.closing { font-size: 15.5px; line-height: 1.41 }
   div[lang="zh"] { line-height: 1.55 }
   .headline { font-size: 6.4vw }
 }
 @media (min-width:348px) and (max-width:411px) and (min-height:210px) {
-  .closing[lang="en"] { padding-top: 9px; line-height: 1.61 }
+  .closing[lang="en"] { padding-top: 9px; line-height: 1.54 }
 }
 @media (min-width:348px) and (max-width:410px) and (min-height:267px) {
   .opening[lang="zh"] { line-height: 1.72 }

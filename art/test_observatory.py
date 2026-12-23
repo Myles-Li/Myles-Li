@@ -47,8 +47,8 @@ class AtlasTests(unittest.TestCase):
                 projects, number = root.findall('text')
                 size = int(projects.get('font-size'))
                 star_x = float(root.find('g').get('transform').split('(')[1].split()[0])
-                self.assertGreaterEqual(star_x - 56, size * (6.9 if zh else 7.7))
-                self.assertGreaterEqual(float(number.get('x'))-star_x, .97*size)
+                self.assertGreaterEqual(star_x - 56, size * (6.3 if zh else 7.0))
+                self.assertGreaterEqual(float(number.get('x'))-star_x, .89*size)
                 self.assertLess(float(number.get('x'))+.61*size*len(str(stars)), 302)
                 self.assertEqual(number.text, str(stars))
 

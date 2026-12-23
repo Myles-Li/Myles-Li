@@ -1,6 +1,19 @@
 'use strict'
 const el = id => document.getElementById(id)
 const field = el('field')
+const zh = new URLSearchParams(location.search).get('lang') === 'zh'
+const t = (en,cn) => zh ? cn : en
+if(zh) {
+  document.documentElement.lang='zh-CN'
+  document.title='白洞 · Myles'
+  for(const node of document.querySelectorAll('[data-cn]')) node.textContent=node.dataset.cn
+  el('language').href='./'
+  el('atlas').href='atlas.html?lang=zh'
+  el('process').href=el('notes').href='https://github.com/Myles-Li/Myles-Li/blob/main/whitehole/README.zh.md'
+  el('cover').alt='层层白色光环，外缘环绕蓝色和琥珀色的光盘。'
+  field.setAttribute('aria-label','白洞。拖动或按方向键改变视角，也可以使用下方的控制栏。')
+  el('dismiss').setAttribute('aria-label','关闭项目')
+}
 const echo = el('echo'), zoom = el('zoom')
 const clamp = (x,a,b) => Math.min(b,Math.max(a,x))
 let gl, program, scheduled = 0, running = false, last = 0
@@ -61,8 +74,8 @@ function tick(now){
 }
 function play(on) {
   running=on
-  el('pause').textContent=on?'Pause':'Play'
-  el('status').textContent=on?'Live':'Paused'
+  el('pause').textContent=on?t('Pause','暂停'):t('Play','继续')
+  el('status').textContent=on?t('Live','实时'):t('Paused','已暂停')
   last=0
   kick()
 }
@@ -75,12 +88,13 @@ function fallback(){
   el('controls').hidden=el('hint').hidden=true
   el('start').hidden=true
   el('intro').hidden=el('credit').hidden=false
-  el('message').textContent='Live rendering is unavailable here. The still view and project explorer still work.'
-  el('status').textContent='Still'
+  el('message').textContent=t('Live rendering is unavailable here. The still view and project explorer still work.',
+    '当前设备无法实时渲染。你仍然可以看静态画面或浏览项目。')
+  el('status').textContent=t('Preview','预览')
 }
 el('start').onclick=async()=>{
   el('start').disabled=true
-  el('start').textContent='Preparing…'
+  el('start').textContent=t('Preparing…','准备中…')
   try{
     const result=await fetch('./field.glsl?v=3')
     if(!result.ok) throw Error('Shader unavailable')
@@ -107,7 +121,7 @@ el('start').onclick=async()=>{
     paint()
     el('intro').hidden=el('cover').hidden=el('credit').hidden=true
     el('controls').hidden=el('hint').hidden=false
-    if(matchMedia('(pointer:coarse)').matches) el('hint').textContent='Drag to tilt · Use the sliders to change the view'
+    if(matchMedia('(pointer:coarse)').matches) el('hint').textContent=t('Drag to tilt · Use the sliders to change the view','拖动改变视角 · 滑动调节光环和缩放')
     play(!document.hidden && document.hasFocus())
   }catch(err){ console.warn(err.message); fallback() }
 }
@@ -170,12 +184,12 @@ el('shuffle').onclick=async()=>{
   }
   if(!remaining.length)remaining=catalog.slice()
   const p=remaining.splice(Math.floor(Math.random()*remaining.length),1)[0]
-  el('kind').textContent='Project · '+p.language
+  el('kind').textContent=t('Project · ','项目 · ')+p.language
   el('repo').textContent=p.name+' ↗'
   el('repo').href='https://github.com/Myles-Li/'+p.name
   el('about').textContent=p.description
   el('project').hidden=false
-  button.textContent='Another project ↻'
+  button.textContent=t('Another project ↻','换一个项目 ↻')
   button.disabled=false
 }
 if(location.hash==='#discover')el('shuffle').click()

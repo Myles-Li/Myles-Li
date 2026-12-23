@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="177" role="img">
-<title>我是 Myles，在天普大学日本校区读计算机科学，今年大二。平时用 Python 和 Java，正在找 AI 方向的实习和研究机会。 AI for Math ↔ Math for AI. 一开始，我想试试 AI 能不能帮我解一道矩阵乘法题。现在我也想知道，哪些数学问题一旦弄明白，能让我们把模型做得更好。手头算力有限，挑题时我总会先想想，自己的笔记本能验证什么。</title>
+<title>我是 Myles，在天普大学日本校区读计算机科学，今年大二。平时用 Python 和 Java，正在找 AI 方向的实习和研究机会。 AI for Math ↔ Math for AI. 我第一次用 AI 做数学，挑的是一道矩阵乘法题。现在我也想知道，哪些数学问题解开了，能让我们把模型做得更好？手头算力有限，我尤其喜欢那些几句话能讲清楚、用自己的笔记本就能验证的题。</title>
 <style>:root {
   --ink: #1f2328;
   --body: #273342;
@@ -36,8 +36,9 @@ div[lang="zh"] {
 
 .keep { white-space: nowrap }
 br.wide { display: none }
+@media (min-width: 344px) and (max-width: 386px) { .together { white-space: nowrap } }
 @media (min-width: 584px) { br.wide { display: block } }
-.opening, .sample, .closing {
+.opening, .closing {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -45,7 +46,7 @@ br.wide { display: none }
   font-size: 17px;
   line-height: 1.54;
 }
-.opening > *, .closing > *, .sample > * { flex: none }
+.opening > *, .closing > * { flex: none }
 p,h2 { margin: 0; text-wrap: pretty }
 strong, b { color: var(--ink); font-weight: 600 }
 .opening { padding-bottom: 6px }
@@ -65,25 +66,25 @@ strong, b { color: var(--ink); font-weight: 600 }
 .headline > svg { width: 1.84em; flex: none }
 .headline h2 { color: color-mix(in srgb,var(--ink) 76%,var(--ice)) }
 .headline h2:last-of-type { color: color-mix(in srgb,var(--ink) 76%,var(--warm)) }
-.sample { justify-content: center }
-.ref { color: var(--ice); text-decoration: underline; text-underline-offset: .14em; white-space: nowrap }
 .closing { padding-top: 5px }
+.closing p { margin-block: auto }
+.closing .joke { margin-top: 3px }
 .joke { font-size: 16px; color: var(--soft) }
-.joke b { color: var(--ice); font-weight: 500 }
+.joke b { color: var(--body); font-weight: 500 }
 .joke::before { content: "⊢"; margin-right: .5em; color: var(--warm) }
 div[lang="zh"] { line-height: 1.67; text-autospace: no-autospace }
 @media (max-width: 565px) {
-  .opening,.sample,.closing { font-size: 16px; line-height: 1.54 }
+  .opening,.closing { font-size: 16px; line-height: 1.54 }
   div[lang="zh"] { line-height: 1.68 }
   .joke { font-size: 15px }
 }
 @media (max-width: 347px) {
-  .opening,.sample,.closing { font-size: 15.5px; line-height: 1.41 }
+  .opening,.closing { font-size: 15.5px; line-height: 1.41 }
   div[lang="zh"] { line-height: 1.55 }
   .headline { font-size: 6.4vw }
 }
 @media (min-width:348px) and (max-width:411px) and (min-height:210px) {
-  .closing[lang="en"] { padding-top: 9px; line-height: 1.61 }
+  .closing[lang="en"] { padding-top: 9px; line-height: 1.54 }
 }
 @media (min-width:348px) and (max-width:410px) and (min-height:267px) {
   .opening[lang="zh"] { line-height: 1.72 }
@@ -107,6 +108,6 @@ div[lang="zh"] { line-height: 1.67; text-autospace: no-autospace }
   <circle cx="5" cy="18" r="2" fill="var(--ice,#71b1ec)"/>
   <circle cx="85" cy="22" r="2" fill="var(--warm,#ffab81)"/>
 </svg><h2>Math for AI</h2></div>
-<p>一开始，我想试试 AI 能不能帮我解一道矩阵乘法题。现在我也想知道，哪些数学问题一旦弄明白，能让我们把模型做得更好。手头算力有限，挑题时我总会先想想，自己的笔记本能验证什么。</p></div>
+<p>我第一次用 AI 做数学，挑的是一道矩阵乘法题。<span class="together">现在我也</span>想知道，哪些数学问题解开了，能让我们把模型做得更好？手头算力有限，我尤其喜欢那些几句话能讲清楚、用自己的笔记本就能验证的题。</p></div>
 </foreignObject>
 </svg>

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="102" role="img">
-<title>我和 Codex 等 AI 助手一起挑题。读论文、推导、写代码、测试和写作，大半靠它们。我还在学，常问「这一步，我自己怎么验？」我会在项目里写清复现方法和 Lean 验过的部分。 I need someone to Lean on.</title>
+<title>我和 Codex 等 AI 助手一起选题。读论文、推导、编程、测试和写作，大半靠它们。我还在学，常问「这一步，我自己怎么验？」我会写明怎么复现，哪些部分用 Lean 验过。 I need someone to Lean on.</title>
 <style>:root {
   --ink: #1f2328;
   --body: #273342;
@@ -36,8 +36,9 @@ div[lang="zh"] {
 
 .keep { white-space: nowrap }
 br.wide { display: none }
+@media (min-width: 344px) and (max-width: 386px) { .together { white-space: nowrap } }
 @media (min-width: 584px) { br.wide { display: block } }
-.opening, .sample, .closing {
+.opening, .closing {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -45,7 +46,7 @@ br.wide { display: none }
   font-size: 17px;
   line-height: 1.54;
 }
-.opening > *, .closing > *, .sample > * { flex: none }
+.opening > *, .closing > * { flex: none }
 p,h2 { margin: 0; text-wrap: pretty }
 strong, b { color: var(--ink); font-weight: 600 }
 .opening { padding-bottom: 6px }
@@ -65,25 +66,25 @@ strong, b { color: var(--ink); font-weight: 600 }
 .headline > svg { width: 1.84em; flex: none }
 .headline h2 { color: color-mix(in srgb,var(--ink) 76%,var(--ice)) }
 .headline h2:last-of-type { color: color-mix(in srgb,var(--ink) 76%,var(--warm)) }
-.sample { justify-content: center }
-.ref { color: var(--ice); text-decoration: underline; text-underline-offset: .14em; white-space: nowrap }
 .closing { padding-top: 5px }
+.closing p { margin-block: auto }
+.closing .joke { margin-top: 3px }
 .joke { font-size: 16px; color: var(--soft) }
-.joke b { color: var(--ice); font-weight: 500 }
+.joke b { color: var(--body); font-weight: 500 }
 .joke::before { content: "⊢"; margin-right: .5em; color: var(--warm) }
 div[lang="zh"] { line-height: 1.67; text-autospace: no-autospace }
 @media (max-width: 565px) {
-  .opening,.sample,.closing { font-size: 16px; line-height: 1.54 }
+  .opening,.closing { font-size: 16px; line-height: 1.54 }
   div[lang="zh"] { line-height: 1.68 }
   .joke { font-size: 15px }
 }
 @media (max-width: 347px) {
-  .opening,.sample,.closing { font-size: 15.5px; line-height: 1.41 }
+  .opening,.closing { font-size: 15.5px; line-height: 1.41 }
   div[lang="zh"] { line-height: 1.55 }
   .headline { font-size: 6.4vw }
 }
 @media (min-width:348px) and (max-width:411px) and (min-height:210px) {
-  .closing[lang="en"] { padding-top: 9px; line-height: 1.61 }
+  .closing[lang="en"] { padding-top: 9px; line-height: 1.54 }
 }
 @media (min-width:348px) and (max-width:410px) and (min-height:267px) {
   .opening[lang="zh"] { line-height: 1.72 }
@@ -91,7 +92,7 @@ div[lang="zh"] { line-height: 1.67; text-autospace: no-autospace }
 </style>
 <foreignObject width="100%" height="100%">
 <div xmlns="http://www.w3.org/1999/xhtml" lang="zh" class="closing">
-<p>我和 Codex 等 AI 助手一起挑题。读论文、推导、写代码、测试和写作，大半靠它们。我还在学，常问「这一步，我自己<span class="keep">怎么验？</span>」我会在项目里写清复现方法和 Lean 验过的部分。</p>
+<p>我和 Codex 等 AI 助手一起选题。读论文、推导、编程、测试和写作，大半靠它们。我还在学，常问「这一步，我自己<span class="keep">怎么验？</span>」我会写明怎么复现，哪些部分用 Lean 验过。</p>
 <div class="joke"><i>I need someone to <b>Lean</b> on.</i></div></div>
 </foreignObject>
 </svg>

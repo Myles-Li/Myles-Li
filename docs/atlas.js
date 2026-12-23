@@ -9,6 +9,8 @@ if(zh){
   document.title='天秤座 · Myles'
   for(const n of document.querySelectorAll('[data-cn]')) n.textContent=n.dataset.cn
   el('index').href='https://github.com/Myles-Li/Myles-Li/blob/orbits/README.zh.md'
+  el('whitehole').href='./?lang=zh'
+  el('notes').href='https://github.com/Myles-Li/Myles-Li/blob/main/whitehole/README.zh.md'
   el('lang').textContent='English'
   el('q').placeholder='搜索项目'
   for(const [key,text] of Object.entries({q:'搜索项目',language:'主要语言',sort:'排序',map:'天秤座星图'}))

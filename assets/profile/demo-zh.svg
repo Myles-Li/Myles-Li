@@ -42,21 +42,39 @@ foreignObject > div {
   line-height: 1.38;
   gap: .35em;
 }
-.nav, .foot { color: var(--ice); font-size: 14px }
-.nav { padding-bottom: 3px }
-.legend span:last-child, .nav span, .demo span:last-child { color: var(--ice) }
-.first b { color: var(--warm); font-weight: 500 }
-.short { display: none }
-.app, .demo, .foot { border-top: 1px solid var(--line) }
-.app b { font-size: 17px; color: var(--ink); font-weight: 600 }
-.app b::after { content: " ↗"; font-weight: 400; color: var(--ice) }
-.app span { display: block; margin-top: 2px; text-wrap: balance }
-.demo, .making, .lang { justify-content: flex-end }
-.random { justify-content: center }
-@media (max-width: 420px) {
+.nav, .ref, .legend b {
+  font-size: 15px;
+  color: var(--body);
+  font-weight: 400;
+  white-space: nowrap;
+}
+.nav i, .ref i, .demo span:last-child, .legend i {
+  color: var(--warm);
+  font: normal 14px/1 "Segoe UI", sans-serif;
+}
+.ref { justify-content: center; gap: 2px; border-bottom: 1px solid var(--line) }
+.nav { padding-bottom: 11px }
+.hole { justify-content: flex-end; padding-right: 12px }
+.lang::before { content: ""; height: 1em; border-left: 1px solid var(--line); margin-right: 7px }
+.legend { justify-content: center; gap: 20px }
+.legend b { display: inline-block }
+@media (max-width: 405px) {
   .legend .long { display: none }
   .legend .short { display: inline }
 }
+@media (max-width: 309px) { .legend { text-wrap: balance } }
+@media (max-width: 552px) {
+  .legend { flex-direction: column; gap: 4px; font-size: 14px; text-align: center; line-height: 1.24 }
+  .legend b { font-size: 14px }
+}
+.first b { color: var(--warm); font-weight: 500 }
+.short { display: none }
+.app, .demo { border-top: 1px solid var(--line) }
+.app b { font-size: 17px; color: var(--ink); font-weight: 600 }
+.app b::after { content: " ↗"; font-weight: 400; color: var(--warm) }
+.app span { display: block; margin-top: 2px; text-wrap: balance }
+.demo { justify-content: flex-end }
+
 @media (max-width: 330px) {
   .app b { font-size: 16px }
   .app span { font-size: 14px }
@@ -70,11 +88,9 @@ foreignObject > div {
 @media (max-width: 181px) {
   .long { display: none }
   .short { display: inline }
-  .foot, .demo { font-size: 14px }
+  .demo { font-size: 14px }
 }
 @media (max-width: 129px) {
-  .foot { font-size: 13.5px; text-wrap: balance }
-  .making { text-align: right }
   .demo span:last-child { display: none }
 }
 @media (max-width: 84px) {
@@ -84,6 +100,7 @@ foreignObject > div {
   .first[lang="en"] .long { display: none }
   .first[lang="en"] .short { display: inline }
 }
+@media (max-width: 168px) { .nav { font-size: 14px; gap: .28em } }
 </style>
 <foreignObject width="100%" height="100%">
 <div xmlns="http://www.w3.org/1999/xhtml" lang="zh" class="demo"><span class="long">47 秒演示</span><span class="short">47 秒演示</span><span>↗</span></div>
