@@ -2,9 +2,9 @@
 
 [English](README.md) · [探索天秤座](https://myles-li.github.io/Myles-Li/atlas.html?lang=zh)
 
-[![172 · 2026-10-28 – 2026-12-22](libra-zh.svg)](https://myles-li.github.io/Myles-Li/atlas.html?lang=zh)
+[![175 · 2026-10-29 – 2026-12-23](libra-zh.svg)](https://myles-li.github.io/Myles-Li/atlas.html?lang=zh)
 
-天秤座的亮星按 GitHub 置顶顺序分配。下方每个点是一天，越高代表当天贡献越多，最亮处是这八周里贡献最多的一天。
+天秤座的亮星按 GitHub 置顶顺序分配。下方每条光线代表近八周内有贡献的一天，越高代表贡献越多。金色标出贡献数达到峰值的首日和末日。
 
 星标和主要语言按公开项目统计，排除 fork 和主页仓库。贡献数据取自 GitHub 公开日历。项目按最近推送时间排列，时区为 UTC+9。
 
