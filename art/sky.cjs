@@ -75,7 +75,6 @@ for(let i=0;i<w;i++){
   for(let j=0;j<h;j++){
     const p=3*(j*w+i),y=j/scale
     const d=limb-y
-    const n=wisps(x*.047,d*.55,5)
     const g=exp(-max(d,0)/9)*transmission
     const blue=exp(-max(0,d)/21)*transmission*(.25+.75*scatter)
     const orange=exp(-max(0,d)/25)*east
@@ -88,12 +87,23 @@ for(let i=0;i<w;i++){
     let a=29*g+33*blue+45*orange+163*shine+113*halo+72*glint
     let b=54*g+91*blue+7*orange+120*shine+65*halo+22*glint
     if(d<0){
-      const clouds=pow(max(0,.85+n),2)*exp(d/10)*edge
-      const depth=exp(d/3.4)
-      r=r*depth+clouds*(16+64*east);a=a*depth+clouds*(21+27*east);b=b*depth+clouds*31
+      // Project cloud bands into the foreshortened surface and graze their tops.
+      const u=x/71,v=Math.sqrt(-d)*1.09
+      const curl=wisps(u*.8,v*.43,5)
+      const local=wisps(u+.49*curl,v+.78*curl,7)
+      const clouds=pow(max(0,.85+local+.34*curl),2)*edge
+      const depth=exp(d/4),reflection=exp(-square(dx/(24-.79*d)) + d/32)
+      const cool=exp(d/38)*transmission,high=clouds*exp(d/29)
+      const lit=clouds*exp(d/15)*east
+      r=r*depth+high*39+lit*130+reflection*45+6*cool
+      a=a*depth+high*60+lit*61+reflection*28+17*cool
+      b=b*depth+high*91+lit*7+reflection*8+48*cool
+      const shore=exp(-square((wisps(u,v*.31,5)-.22)/.12))
+      const lamps=shore*pow(random(),8)*180*smooth((-d-9)/20)*edge
+      r+=lamps;a+=lamps*.72;b+=lamps*.34
     }
     const sky=smooth(d+1)
-    const fade=smooth((354-y)/48)
+    const fade=smooth((354-y)/31)
     const light=fade*(.98+random()*.04)
     pixels[p]=2+(pixels[p]-2)*sky+r*light
     pixels[p+1]=4+(pixels[p+1]-4)*sky+a*light

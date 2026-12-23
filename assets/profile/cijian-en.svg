@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="82" role="img">
+<title>Cijian · 词间 — Offline Japanese flashcards that float over Android apps.</title>
+<style>:root {
+  --ink: #1f2328;
+  --question: #203f62;
+  --body: #273342;
+  --soft: #4a5a70;
+  --ice: #185d99;
+  --warm: #9e4d25;
+  --line: #bac7d3;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #f0f6fc;
+    --question: #add6ff;
+    --body: #e1e7ee;
+    --soft: #b4c2d2;
+    --ice: #a2d2ff;
+    --warm: #ffc49f;
+    --line: #303c49;
+  }
+}
+* { box-sizing: border-box }
+foreignObject > div {
+  width: 100%;
+  height: 100%;
+  color: var(--ink);
+  font: 400 18px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", "PingFang SC", "Microsoft YaHei UI", "Noto Sans CJK SC", Helvetica, Arial, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+div[lang="zh"] { line-break: strict; word-break: normal }
+/* links */
+foreignObject > div {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.34;
+}
+div > svg {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  color: var(--ice);
+}
+.hole svg, .demo svg { color: var(--warm) }
+.lang svg { color: var(--soft) }
+.nav {
+  border-bottom: 1px solid var(--line);
+  justify-content: center;
+  padding-bottom: 11px;
+}
+.first { color: var(--soft); font-weight: 400 }
+.first b { color: var(--warm); font-weight: 600 }
+.short { display: none }
+.app, .demo, .foot { border-top: 1px solid var(--line) }
+.app b::after { content: " ↗"; color: var(--ice); font-weight: 400 }
+.app b { font-size: 18px; font-weight: 600 }
+.app span { display: block; text-wrap: balance; color: var(--soft); font-size: 16px; font-weight: 400 }
+.demo, .making { justify-content: flex-end }
+.legend { color: var(--soft); font-weight: 400; text-wrap: balance }
+.legend .long::after { content: "  ↗"; color: var(--ice) }
+.foot { gap: 7px }
+.foot span:last-child { color: var(--ice); font-size: 20px; font-weight: 400 }
+.making span:last-child { color: var(--warm) }
+@media (max-width: 470px) {
+  .legend .long { display: none }
+  .legend .short { display: inline }
+  .legend { font-size: 16px }
+}
+@media (max-width: 350px) {
+  .first { font-size: clamp(13px, 5.9vw, 15px) }
+  .first[lang='zh'] { font-size: clamp(12px,5.7vw,15px) }
+  .app span { font-size: 14px }
+  .app b { font-size: 16px }
+  .legend { font-size: 15px }
+}
+@media (max-width: 226px) {
+  .foot .long { display: none }
+  .first { font-size: 13px }
+
+  .foot .short { display: inline }
+  .foot { font-size: 15px; gap: 4px }
+  .demo { font-size: 16px }
+}
+@media (max-width: 180px) {
+  .long, .foot span:last-child { display: none }
+  .short { display: inline }
+  .nav, .demo { gap: 7px; font-size: 16px }
+}
+@media (max-width: 121px) {
+  .demo { flex-direction: column; justify-content: center; gap: 4px; font-size: 14px }
+  .nav { padding-bottom: 7px; font-size: 15px }
+  .nav[lang='zh'] { font-size: 16px }
+  .nav svg { display: none }
+  .foot { font-size: 14px }
+}
+@media (max-width: 190px) {
+  .app span { font-size: 13px }
+}
+@media (max-width: 80px) {
+  .nav,.nav[lang='zh'] { font-size: 13px; letter-spacing: -.35px }
+}
+@media (max-width: 66px) {
+  .nav { font-size: 12px }
+}
+</style>
+<foreignObject width="100%" height="100%">
+<div xmlns="http://www.w3.org/1999/xhtml" lang="en" class="app"><div><b>Cijian · 词间</b><span>Offline Japanese flashcards that float over Android apps.</span></div></div>
+</foreignObject>
+</svg>

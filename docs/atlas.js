@@ -1,6 +1,7 @@
 'use strict'
 const el=id=>document.getElementById(id)
-const zh=new URLSearchParams(location.search).get('lang')==='zh'
+const params=new URLSearchParams(location.search)
+const zh=params.get('lang')==='zh'
 const t=(en,cn)=>zh?cn:en
 const url=p=>'https://github.com/Myles-Li/'+p.name
 if(zh){
@@ -26,8 +27,15 @@ function choose(p){
   el('desc').textContent=p.description
   for(const [entry,point] of points)point.setAttribute('aria-pressed',String(entry===p))
   for(const row of el('list').children)row.classList.toggle('active',row.dataset.name===p.name)
-  history.replaceState(null,'','#'+p.name)
-  el('lang').href=(zh?'atlas.html':'atlas.html?lang=zh')+'#'+p.name
+  const pins=el('pins').getAttribute('aria-pressed')==='true'
+  function address(cn){
+    const query=new URLSearchParams()
+    if(cn)query.set('lang','zh')
+    if(pins)query.set('pins','1')
+    return (query.size?'?'+query:'')+'#'+p.name
+  }
+  history.replaceState(null,'',location.pathname+address(zh))
+  el('lang').href='atlas.html'+address(!zh)
 }
 function plot(){
   for(const p of all){
@@ -88,7 +96,8 @@ function update(){
   el('random').hidden=shown.length<2
   if(!shown.length)el('list').textContent=t('No matching projects','没有匹配项目')
   const stars=shown.reduce((s,p)=>s+p.stars,0)
-  el('count').textContent=t(shown.length+' public projects · '+stars+' stars received',shown.length+' 个公开项目 · 收到 '+stars+' 颗星')
+  const section=onlyPins?t(' pinned projects',' 个置顶项目'):t(' public projects',' 个公开项目')
+  el('count').textContent=shown.length+section+' · '+t(stars+' stars received','收到 '+stars+' 个星标')
   choose(shown.includes(current)?current:shown[0])
 }
 el('random').onclick=()=>{
@@ -107,6 +116,7 @@ async function load(){
   if(!all.length)throw Error()
   el('language').add(new Option(t('All languages','全部语言'),''))
   for(const lang of [...new Set(all.map(p=>p.language))].sort())el('language').add(new Option(lang+' · '+all.filter(p=>p.language===lang).length,lang))
+  if(params.get('pins')==='1' && all.some(p=>p.pin))el('pins').setAttribute('aria-pressed','true')
   current=all.find(p=>p.name===location.hash.slice(1))
   plot()
   update()

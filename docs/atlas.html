@@ -12,6 +12,7 @@
 @font-face{font-family:SourceSerif;src:url('SourceSerif4-Italic.woff2') format('woff2');font-style:italic;font-display:swap}
 *{box-sizing:border-box}
 :root{--serif:SourceSerif,Georgia,'Songti SC','Noto Serif CJK SC',SimSun,serif;color-scheme:dark;--ice:#c6e3ff;--gold:#ffd0aa;--muted:#a7bad1;--line:#9fc8ff30}
+:root:lang(zh){--serif:'Segoe UI','PingFang SC','Microsoft YaHei UI','Noto Sans CJK SC',sans-serif}
 body{margin:0;background:#02040a;color:#f3f7ff;font:420 16px/1.6 Manrope,'Segoe UI','PingFang SC','Microsoft YaHei UI',system-ui,sans-serif}
 main{max-width:1500px;margin:auto;padding:0 clamp(18px,4vw,72px) 50px}
 a,button{color:inherit;text-decoration:none;touch-action:manipulation}
@@ -23,7 +24,7 @@ header,nav,#tools,.actions,footer{display:flex;align-items:center;gap:clamp(15px
 header,footer{justify-content:space-between;padding:26px 0;color:var(--ice);font-size:14px}
 .brand{letter-spacing:.34em;font-size:18px;font-weight:300;color:white}
 #hero{display:grid;grid-template-columns:32% 68%;align-items:center;position:relative;min-height:440px;padding:30px 0 38px}
-#hero:before{content:'';pointer-events:none;position:absolute;inset:0 -3vw;z-index:-1;background:url(sky.webp?v=dawn) center/100% 100% no-repeat;mask-image:linear-gradient(transparent,#000 13%,#000 92%,transparent)}
+#hero:before{content:'';pointer-events:none;position:absolute;inset:0 -3vw;z-index:-1;background:url(sky.webp?v=dawn2) center/100% 100% no-repeat;mask-image:linear-gradient(transparent,#000 13%,#000 92%,transparent)}
 #info{position:relative;z-index:1}
 h1{font:300 clamp(44px,4.5vw,72px)/1.1 'Segoe UI Light','Helvetica Neue',Manrope,'PingFang SC','Microsoft YaHei Light',sans-serif;letter-spacing:.17em;margin:0 0 8px}
 #count,#selection #name,#guide,#calendar{font-family:var(--serif);font-synthesis:none}
@@ -70,7 +71,7 @@ footer{color:var(--muted)}
 @media(max-width:880px){
  #hero{display:flex;flex-direction:column;align-items:stretch;min-height:0;padding:20px 0}
  #hero:before{display:none}
- #map:before{content:'';position:absolute;inset:0 -16px -22%;background:url(sky.webp?v=dawn) right/156.25% 100% no-repeat;mask-image:linear-gradient(transparent,#000 13%,#000 91%,transparent);pointer-events:none}
+ #map:before{content:'';position:absolute;inset:0 -16px -22%;background:url(sky.webp?v=dawn2) right/156.25% 100% no-repeat;mask-image:linear-gradient(transparent,#000 13%,#000 91%,transparent);pointer-events:none}
  #info{display:contents}
  #selection{order:2;margin:22px 0 8px;min-height:0}
  #map{margin-top:12px}
@@ -109,10 +110,10 @@ footer{color:var(--muted)}
 <body>
 <main>
 <header><a class="brand" href="https://github.com/Myles-Li">MYLES</a>
-<nav><a href="./" data-cn="白洞">White hole</a><a href="https://github.com/Myles-Li/Myles-Li/tree/orbits" id="index" data-cn="项目表">Index</a><a href="?lang=zh" id="lang">中文</a></nav></header>
+<nav><a href="./" data-cn="白洞">White hole</a><a href="https://github.com/Myles-Li/Myles-Li/tree/orbits" id="index" data-cn="全部项目">Index</a><a href="?lang=zh" id="lang">中文</a></nav></header>
 <section id="hero">
 <div id="info">
-<div><h1 data-cn="天秤座">LIBRA</h1><div id="count" data-cn="正在读取公开项目…">Loading public projects…</div></div>
+<div><h1>LIBRA</h1><div id="count" data-cn="正在读取公开项目…">Loading public projects…</div></div>
 <div id="selection" hidden>
 <div aria-live="polite"><div id="kind"></div><a id="name"></a><p id="desc"></p></div>
 <div class="actions"><a id="repo" data-cn="打开仓库 ↗">Open repository ↗</a><button id="random" data-cn="随机选一颗星">Pick a random star</button></div>
@@ -145,6 +146,6 @@ footer{color:var(--muted)}
 <a href="https://github.com/Myles-Li">GitHub ↗</a></footer>
 <noscript><a href="https://github.com/Myles-Li/Myles-Li/tree/orbits">View projects on GitHub</a></noscript>
 </main>
-<script src="atlas.js?v=3"></script>
+<script src="atlas.js?v=4"></script>
 </body>
 </html>

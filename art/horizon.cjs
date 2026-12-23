@@ -72,7 +72,7 @@ for(let n=0;n<40500;n++){
 }
 
 // Grazing light over the limb. The slope of the projected surface compresses
-// the clouds near the horizon. The night side falls away into black.
+// the clouds near the horizon. Soft skylight still reaches the night side.
 const limb=x=>1720-sqrt(1380**2-sq(x-940))
 for(let i=0;i<w;i++){
   const x=i/scale, dx=x-863, horizon=limb(x)
@@ -97,16 +97,19 @@ for(let i=0;i<w;i++){
       const swirl=mist(u,v*.44,5)
       const local=mist(u+swirl*.65,v+.77*swirl,7)
       const clouds=max(0,.83+1.7*local+.54*swirl)**2.4
-      const scatter=clouds*exp(d/30)*(.31+.69*zone)*trans
-      const depth=exp(d/3.8),reflection=bell(dx/(28-1.1*d))*exp(d/79)
-      r=r*depth+scatter*(26+84*sun)+reflection*(11+19*clouds)
-      g=g*depth+scatter*(38+42*sun)+reflection*(7+10*clouds)
-      b=b*depth+scatter*(66-16*sun)+reflection*8
-      const land=mist(u*.72-6,v*.28,5)
-      if(land>.19 && rand()<.17 && d<-15){
-        const lamps=rand()**3*(land-.16)*225*trans
-        r+=lamps;g+=lamps*.68;b+=lamps*.34
-      }
+      const scatter=clouds*(.41+.59*zone)*trans
+      const depth=exp(d/4.5),reflection=bell(dx/(36-.65*d))*exp(d/92)
+      const dusk=exp(d/86), blue=trans*(.25+.75*dusk)
+      const high=scatter*exp(d/76),lit=scatter*exp(d/37)*sun
+      r=r*depth+high*40+lit*109+reflection*(22+39*clouds)+5*blue
+      g=g*depth+high*62+lit*55+reflection*(14+18*clouds)+18*blue
+      b=b*depth+high*91+lit*8+reflection*7+45*blue
+      // Light clusters follow contours on the dark side, away from the glint.
+      const land=mist(u*.91-6,v*.32,6)
+      const shore=bell((land-.14)/.16)
+      const cities=shore*smooth(.46+2.1*mist(u*3,v*1.5,6))
+      const lamps=cities*(16+210*rand()**6)*trans*smooth((-d-28)/40)
+      r+=lamps;g+=lamps*.70;b+=lamps*.36
     }
     const bg=smooth(d+1)
     const grain=.98+.04*rand()

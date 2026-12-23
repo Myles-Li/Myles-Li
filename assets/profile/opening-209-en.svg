@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="209" role="img">
+<title>I’m Myles, a second-year computer science student at Temple University, Japan Campus. I use Python and Java. I’m looking for AI internships and research opportunities. AI for Math ↔ Math for AI. How far could AI get on a hard math problem?</title>
+<style>:root {
+  --ink: #1f2328;
+  --question: #203f62;
+  --body: #273342;
+  --soft: #4a5a70;
+  --ice: #185d99;
+  --warm: #9e4d25;
+  --line: #bac7d3;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #f0f6fc;
+    --question: #add6ff;
+    --body: #e1e7ee;
+    --soft: #b4c2d2;
+    --ice: #a2d2ff;
+    --warm: #ffc49f;
+    --line: #303c49;
+  }
+}
+* { box-sizing: border-box }
+foreignObject > div {
+  width: 100%;
+  height: 100%;
+  color: var(--ink);
+  font: 400 18px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", "PingFang SC", "Microsoft YaHei UI", "Noto Sans CJK SC", Helvetica, Arial, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+div[lang="zh"] { line-break: strict; word-break: normal }
+
+.opening, .turn, .sample, .closing {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: var(--body);
+  font-size: 19px;
+  line-height: 1.5;
+}
+.opening > *, .closing > * { flex: none }
+p,h2,h3 { margin: 0 }
+strong, b { color: var(--ink); font-weight: 600 }
+.opening { padding-bottom: 8px }
+.closing { padding-bottom: 16px }
+.headline {
+  display: flex;
+  align-items: center;
+  gap: .52em;
+  font-size: clamp(20px, 5.55vw, 35px);
+}
+.headline h2 {
+  font-size: inherit;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -.025em;
+  color: var(--ink);
+}
+.headline > svg { width: 1.95em; flex: none }
+.headline h2 { color: color-mix(in srgb,var(--ink) 73%,var(--ice)) }
+.headline h2:last-of-type { color: color-mix(in srgb,var(--ink) 73%,var(--warm)) }
+.tail { flex: 1; position: relative }
+.tail svg { width: 100%; max-width: 432px; position: absolute; top: 50%; right: 0; transform: translateY(-50%) }
+.reverse h3 {
+  font-size: 27px;
+  font-weight: 550;
+  line-height: 1.32;
+  letter-spacing: -.014em;
+  color: var(--question);
+  margin-top: 7px;
+  text-wrap: balance;
+}
+.sample p { text-wrap: balance }
+.sample span { color: var(--ice) }
+.turn { display: block }
+.sample { justify-content: center }
+.sample em { font-style: normal; white-space: nowrap }
+.sample br { display: none }
+@media (min-width: 300px) and (max-width: 414px) {
+  .sample br.narrow { display: inline }
+}
+@media (min-width: 560px) {
+  .sample br.broad { display: inline }
+}
+.closing[lang="en"] { padding-bottom: 23px }
+@media (min-width: 355px) and (max-width: 395px) {
+  .closing[lang="en"] { line-height: 1.56; padding-bottom: 26px }
+}
+.closing { padding-top: 2px }
+br.wide, br.phone { display: none }
+@media (min-width: 805px) { br.wide { display: inline } }
+@media (min-width: 320px) and (max-width: 455px) { br.phone { display: inline } }
+@media (min-width: 345px) and (max-width: 440px) {
+  .opening[lang="en"] { padding-bottom: 12px }
+  .opening[lang="en"] .bio { line-height: 1.55 }
+}
+.bio, .taste, .work { text-wrap: pretty }
+div[lang="zh"] { line-height: 1.64 }
+.opening[lang="zh"] .bio { text-autospace: no-autospace }
+.turn[lang="zh"] .reverse h3 { letter-spacing: 0 }
+@media (max-width: 540px) {
+  .reverse h3 span { display: block }
+}
+@media (max-width: 369px) {
+  .reverse h3 { text-wrap: pretty }
+}
+.joke { color: var(--soft) }
+.joke b { color: var(--ice); font-weight: 500 }
+.joke::before { content: "⊢"; margin-right: .65em; color: var(--warm) }
+@media (max-width: 809px) {
+  .bio p { display: inline }
+  .opening,.turn,.sample,.closing { font-size: 17px; line-height: 1.45 }
+  .reverse h3 { font-size: 24px }
+}
+@media (max-width: 565px) {
+  .opening,.turn,.sample,.closing { font-size: 16px; line-height: 1.46 }
+  .reverse h3 { font-size: 21px }
+  .headline { font-size: clamp(18px, 6.6vw, 29px); gap: .45em }
+  .headline > svg { width: 1.65em }
+  .tail { display: none }
+}
+@media (max-width: 320px) {
+  .opening,.turn,.sample,.closing { line-height: 1.4 }
+  div[lang="zh"] { line-height: 1.52 }
+  .reverse h3 { font-size: 19px }
+  .headline { font-size: 7.25vw }
+}
+</style>
+<foreignObject width="100%" height="100%">
+<div xmlns="http://www.w3.org/1999/xhtml" lang="en" class="opening">
+<div class="bio"><p>I’m <strong>Myles</strong>, a second-year computer science student at Temple University, Japan Campus.</p> <p>I use Python and Java. I’m looking for AI internships and research opportunities.</p></div>
+<div class="headline"><h2>AI for Math</h2><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 40" fill="none">
+  <defs>
+    <linearGradient id="light">
+      <stop stop-color="var(--ice,#71b1ec)"/>
+      <stop offset=".55" stop-color="var(--ink,#d2dff7)"/>
+      <stop offset="1" stop-color="var(--warm,#ffab81)"/>
+    </linearGradient>
+  </defs>
+  <g stroke="url(#light)" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 18Q35 8 80 15l-9-8M85 22Q53 32 10 25l9 8" stroke-width="2"/>
+    <path d="M5 18Q34 3 80 15M85 22Q56 37 10 25" stroke-opacity=".35"/>
+  </g>
+  <circle cx="5" cy="18" r="2" fill="var(--ice,#71b1ec)"/>
+  <circle cx="85" cy="22" r="2" fill="var(--warm,#ffab81)"/>
+</svg><h2>Math for AI</h2><div class="tail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 96" fill="none">
+  <defs>
+    <linearGradient id="ray" x1="0" x2="1">
+      <stop stop-color="var(--ice,#7bb2ed)" stop-opacity="0"/>
+      <stop offset=".42" stop-color="var(--ice,#7bb2ed)"/>
+      <stop offset=".85" stop-color="var(--warm,#e29f77)"/>
+      <stop offset="1" stop-color="var(--warm,#e29f77)" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="blue">
+      <stop stop-color="#699eff"/><stop offset=".2" stop-color="#699eff" stop-opacity=".45"/>
+      <stop offset=".6" stop-color="#699eff" stop-opacity=".09"/>
+      <stop offset="1" stop-color="#699eff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gold">
+      <stop stop-color="#ff9856"/><stop offset=".2" stop-color="#ff9856" stop-opacity=".45"/>
+      <stop offset=".6" stop-color="#ff9856" stop-opacity=".09"/>
+      <stop offset="1" stop-color="#ff9856" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <g stroke="url(#ray)">
+    <path d="M2 63Q107 65 174 46C236 28 302 39 360 31" stroke-width="1.2"/>
+    <path d="M20 60C134 87 229 -20 356 49" stroke-opacity=".38"/>
+    <path d="M60 49C156 85 204 49 276 36Q300 32 347 32" stroke-opacity=".45"/>
+    <path d="M77 80C161 74 165 16 309 14" stroke-opacity=".35" stroke-dasharray="1.5 6"/>
+    <path d="M32 69C167 66 153 39 296 36" stroke-opacity=".55"/>
+  </g>
+  <g transform="translate(143 54)">
+    <circle r="25" fill="url(#blue)"/><path fill="var(--ink,#fff)" d="M0-14Q1-2 3-1L22 0Q1 1 1 3L0 14Q-1 2-3 1L-22 0Q-1-1-1-3Z"/>
+  </g>
+  <g transform="translate(276 36)">
+    <circle r="36" fill="url(#gold)"/><path fill="var(--ink,#fff)" d="M0-23Q1-2 4-1L36 0Q1 1 1 4L0 23Q-1 2-4 1L-36 0Q-1-1-1-4Z"/>
+    <circle r="3" fill="var(--ink,#fff)"/>
+  </g>
+  <g fill="var(--soft,#fff)"><circle cx="118" cy="25" r="1"/><circle cx="238" cy="65" r="1.2"/><circle cx="220" cy="57" r=".8"/><circle cx="178" cy="72" r=".7"/><circle cx="65" cy="49" r=".8"/><circle cx="326" cy="14" r="1"/></g>
+</svg></div></div>
+<p>How far could AI get on a hard math problem?</p></div>
+</foreignObject>
+</svg>

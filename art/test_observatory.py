@@ -51,9 +51,25 @@ class AtlasTests(unittest.TestCase):
                 self.assertEqual(len(root.findall('.//{*}text')),1)
                 self.assertEqual(len(root.findall('.//{*}g/{*}title')),len(names))
                 self.assertIn('6 个项目' if cn else '6 projects',cover)
-                self.assertIn('15 颗星' if cn else '15 stars',cover)
+                self.assertIn('收到 15 个星标' if cn else '15 GitHub stars',cover)
                 self.assertIn('data:image/webp;base64,',cover)
                 self.assertNotIn('<script',cover)
+
+    def test_activity(self):
+        days = [date(2026,1,1)+timedelta(days=i) for i in range(56)]
+        for counts, peaks in [([0]*56, 0), ([5]*56, 2), ([7]+[0]*55, 1),
+                              ([2, 2, 0, 1]*14, 2)]:
+            root = ElementTree.fromstring(sky.draw([], days, counts))
+            columns = root.findall('.//{*}g[@class="day"]')
+            self.assertEqual(len(columns), 56)
+            self.assertEqual(sum(c.find('{*}use') is not None for c in columns), peaks)
+            for day, n, column in zip(days, counts, columns):
+                self.assertEqual(column.find('{*}title').text, f'{day} · {n}')
+                if n:
+                    bar = column.find('{*}rect')
+                    self.assertAlmostEqual(float(bar.get('height')), 47*n/max(counts), delta=.06)
+                else:
+                    self.assertIsNone(column.find('{*}rect'))
 
     def test_layout(self):
         self.assertEqual(sky.stats([0,3,1,2,0,8,9]),3)
@@ -64,7 +80,7 @@ class AtlasTests(unittest.TestCase):
                 sky.arrange(projects,[])
                 chart = sky.draw(projects,days,[0]*56,cn,small)
                 root = ElementTree.fromstring(chart)
-                self.assertEqual(root.get('viewBox'), '0 0 640 708' if small else '0 0 1000 526')
+                self.assertEqual(root.get('viewBox'), '0 0 640 563' if small else '0 0 1000 480')
                 self.assertIn('data:font/woff2;base64,',chart)
                 self.assertIn('SIL OPEN FONT LICENSE',chart)
                 self.assertIn('Source Serif 4 Project Authors',chart)

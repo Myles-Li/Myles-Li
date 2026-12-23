@@ -1,0 +1,201 @@
+:root {
+  --ink: #1f2328;
+  --question: #203f62;
+  --body: #273342;
+  --soft: #4a5a70;
+  --ice: #185d99;
+  --warm: #9e4d25;
+  --line: #bac7d3;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #f0f6fc;
+    --question: #add6ff;
+    --body: #e1e7ee;
+    --soft: #b4c2d2;
+    --ice: #a2d2ff;
+    --warm: #ffc49f;
+    --line: #303c49;
+  }
+}
+* { box-sizing: border-box }
+foreignObject > div {
+  width: 100%;
+  height: 100%;
+  color: var(--ink);
+  font: 400 18px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", "PingFang SC", "Microsoft YaHei UI", "Noto Sans CJK SC", Helvetica, Arial, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+div[lang="zh"] { line-break: strict; word-break: normal }
+/* links */
+foreignObject > div {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.34;
+}
+div > svg {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  color: var(--ice);
+}
+.hole svg, .demo svg { color: var(--warm) }
+.lang svg { color: var(--soft) }
+.nav {
+  border-bottom: 1px solid var(--line);
+  justify-content: center;
+  padding-bottom: 11px;
+}
+.first { color: var(--soft); font-weight: 400 }
+.first b { color: var(--warm); font-weight: 600 }
+.short { display: none }
+.app, .demo, .foot { border-top: 1px solid var(--line) }
+.app b::after { content: " ↗"; color: var(--ice); font-weight: 400 }
+.app b { font-size: 18px; font-weight: 600 }
+.app span { display: block; text-wrap: balance; color: var(--soft); font-size: 16px; font-weight: 400 }
+.demo, .making { justify-content: flex-end }
+.legend { color: var(--soft); font-weight: 400; text-wrap: balance }
+.legend .long::after { content: "  ↗"; color: var(--ice) }
+.foot { gap: 7px }
+.foot span:last-child { color: var(--ice); font-size: 20px; font-weight: 400 }
+.making span:last-child { color: var(--warm) }
+@media (max-width: 470px) {
+  .legend .long { display: none }
+  .legend .short { display: inline }
+  .legend { font-size: 16px }
+}
+@media (max-width: 350px) {
+  .first { font-size: clamp(13px, 5.9vw, 15px) }
+  .first[lang='zh'] { font-size: clamp(12px,5.7vw,15px) }
+  .app span { font-size: 14px }
+  .app b { font-size: 16px }
+  .legend { font-size: 15px }
+}
+@media (max-width: 226px) {
+  .foot .long { display: none }
+  .first { font-size: 13px }
+
+  .foot .short { display: inline }
+  .foot { font-size: 15px; gap: 4px }
+  .demo { font-size: 16px }
+}
+@media (max-width: 180px) {
+  .long, .foot span:last-child { display: none }
+  .short { display: inline }
+  .nav, .demo { gap: 7px; font-size: 16px }
+}
+@media (max-width: 121px) {
+  .demo { flex-direction: column; justify-content: center; gap: 4px; font-size: 14px }
+  .nav { padding-bottom: 7px; font-size: 15px }
+  .nav[lang='zh'] { font-size: 16px }
+  .nav svg { display: none }
+  .foot { font-size: 14px }
+}
+@media (max-width: 190px) {
+  .app span { font-size: 13px }
+}
+@media (max-width: 80px) {
+  .nav,.nav[lang='zh'] { font-size: 13px; letter-spacing: -.35px }
+}
+@media (max-width: 66px) {
+  .nav { font-size: 12px }
+}
+/* essay */
+.opening, .turn, .sample, .closing {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: var(--body);
+  font-size: 19px;
+  line-height: 1.5;
+}
+.opening > *, .closing > * { flex: none }
+p,h2,h3 { margin: 0 }
+strong, b { color: var(--ink); font-weight: 600 }
+.opening { padding-bottom: 8px }
+.closing { padding-bottom: 16px }
+.headline {
+  display: flex;
+  align-items: center;
+  gap: .52em;
+  font-size: clamp(20px, 5.55vw, 35px);
+}
+.headline h2 {
+  font-size: inherit;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -.025em;
+  color: var(--ink);
+}
+.headline > svg { width: 1.95em; flex: none }
+.headline h2 { color: color-mix(in srgb,var(--ink) 73%,var(--ice)) }
+.headline h2:last-of-type { color: color-mix(in srgb,var(--ink) 73%,var(--warm)) }
+.tail { flex: 1; position: relative }
+.tail svg { width: 100%; max-width: 432px; position: absolute; top: 50%; right: 0; transform: translateY(-50%) }
+.reverse h3 {
+  font-size: 27px;
+  font-weight: 550;
+  line-height: 1.32;
+  letter-spacing: -.014em;
+  color: var(--question);
+  margin-top: 7px;
+  text-wrap: balance;
+}
+.sample p { text-wrap: balance }
+.sample span { color: var(--ice) }
+.turn { display: block }
+.sample { justify-content: center }
+.sample em { font-style: normal; white-space: nowrap }
+.sample br { display: none }
+@media (min-width: 300px) and (max-width: 414px) {
+  .sample br.narrow { display: inline }
+}
+@media (min-width: 560px) {
+  .sample br.broad { display: inline }
+}
+.closing[lang="en"] { padding-bottom: 23px }
+@media (min-width: 355px) and (max-width: 395px) {
+  .closing[lang="en"] { line-height: 1.56; padding-bottom: 26px }
+}
+.closing { padding-top: 2px }
+br.wide, br.phone { display: none }
+@media (min-width: 805px) { br.wide { display: inline } }
+@media (min-width: 320px) and (max-width: 455px) { br.phone { display: inline } }
+@media (min-width: 345px) and (max-width: 440px) {
+  .opening[lang="en"] { padding-bottom: 12px }
+  .opening[lang="en"] .bio { line-height: 1.55 }
+}
+.bio, .taste, .work { text-wrap: pretty }
+div[lang="zh"] { line-height: 1.64 }
+.opening[lang="zh"] .bio { text-autospace: no-autospace }
+.turn[lang="zh"] .reverse h3 { letter-spacing: 0 }
+@media (max-width: 540px) {
+  .reverse h3 span { display: block }
+}
+@media (max-width: 369px) {
+  .reverse h3 { text-wrap: pretty }
+}
+.joke { color: var(--soft) }
+.joke b { color: var(--ice); font-weight: 500 }
+.joke::before { content: "⊢"; margin-right: .65em; color: var(--warm) }
+@media (max-width: 809px) {
+  .bio p { display: inline }
+  .opening,.turn,.sample,.closing { font-size: 17px; line-height: 1.45 }
+  .reverse h3 { font-size: 24px }
+}
+@media (max-width: 565px) {
+  .opening,.turn,.sample,.closing { font-size: 16px; line-height: 1.46 }
+  .reverse h3 { font-size: 21px }
+  .headline { font-size: clamp(18px, 6.6vw, 29px); gap: .45em }
+  .headline > svg { width: 1.65em }
+  .tail { display: none }
+}
+@media (max-width: 320px) {
+  .opening,.turn,.sample,.closing { line-height: 1.4 }
+  div[lang="zh"] { line-height: 1.52 }
+  .reverse h3 { font-size: 19px }
+  .headline { font-size: 7.25vw }
+}
