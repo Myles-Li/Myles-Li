@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="62" role="img">
-<title>I’m a Libra. The bright stars mark my pinned projects. Explore all projects</title>
+<svg xmlns="http://www.w3.org/2000/svg" id="night" width="100%" height="37" role="img">
+<title>I’m a Libra. Open the star map to see my pins.</title>
 <style>:root {
   --ink: #1f2328;
   --body: #273342;
@@ -17,6 +17,15 @@
     --warm: #ffc49f;
     --line: #303c49;
   }
+}
+/* #night is selected by the page if the SVG cannot inherit its theme. */
+:root:target {
+  --ink: #f0f6fc;
+  --body: #e1e7ee;
+  --soft: #b4c2d2;
+  --ice: #a2d2ff;
+  --warm: #ffc49f;
+  --line: #303c49;
 }
 * { box-sizing: border-box }
 foreignObject > div {
@@ -42,13 +51,13 @@ foreignObject > div {
   line-height: 1.38;
   gap: .35em;
 }
-.nav, .ref, .legend b {
+.nav, .ref, .all {
   font-size: 15px;
   color: var(--body);
   font-weight: 400;
   white-space: nowrap;
 }
-.nav i, .ref i, .demo span:last-child, .legend i {
+.nav i, .ref i, .demo i, .all i {
   color: var(--warm);
   font: normal 14px/1 "Segoe UI", sans-serif;
 }
@@ -56,19 +65,14 @@ foreignObject > div {
 .nav { padding-bottom: 11px }
 .hole { justify-content: flex-end; padding-right: 12px }
 .lang::before { content: ""; height: 1em; border-left: 1px solid var(--line); margin-right: 7px }
-.legend { justify-content: center; gap: 20px }
-.legend b { display: inline-block }
-@media (max-width: 405px) {
+.legend, .all { justify-content: center; text-align: center; line-height: 1.23 }
+@media (max-width: 331px) {
   .legend .long { display: none }
   .legend .short { display: inline }
-}
-@media (max-width: 309px) { .legend { text-wrap: balance } }
-@media (max-width: 552px) {
-  .legend { flex-direction: column; gap: 4px; font-size: 14px; text-align: center; line-height: 1.24 }
-  .legend b { font-size: 14px }
+  .legend { font-size: 14px; text-wrap: balance }
 }
 .first b { color: var(--warm); font-weight: 500 }
-.short { display: none }
+.short, .tiny { display: none }
 .app, .demo { border-top: 1px solid var(--line) }
 .app b { font-size: 17px; color: var(--ink); font-weight: 600 }
 .app b::after { content: " ↗"; font-weight: 400; color: var(--warm) }
@@ -91,18 +95,20 @@ foreignObject > div {
   .demo { font-size: 14px }
 }
 @media (max-width: 129px) {
-  .demo span:last-child { display: none }
+  .demo { gap: .15em; white-space: nowrap }
 }
-@media (max-width: 84px) {
-  .demo { font-size: 13px; text-align: right }
+@media (max-width: 88px) { .demo { font-size: 13px } }
+@media (max-width: 80px) {
+  .demo .short { display: none }
+  .demo .tiny { display: inline }
 }
-@media (max-width: 305px) {
-  .first[lang="en"] .long { display: none }
-  .first[lang="en"] .short { display: inline }
+@media (max-width: 247px) {
+  .first .long { display: none }
+  .first .short { display: inline }
 }
 @media (max-width: 168px) { .nav { font-size: 14px; gap: .28em } }
 </style>
 <foreignObject width="100%" height="100%">
-<div xmlns="http://www.w3.org/1999/xhtml" lang="en" class="legend"><span class="long">I’m a Libra. The bright stars mark my pinned projects.</span><span class="short">I’m a Libra. The bright stars are my pins.</span><b>Explore all projects <i>↗</i></b></div>
+<div xmlns="http://www.w3.org/1999/xhtml" lang="en" class="legend"><span class="long">I’m a Libra. Open the star map to see my pins.</span><span class="short">I’m a Libra. Tap the stars for my pins.</span></div>
 </foreignObject>
 </svg>

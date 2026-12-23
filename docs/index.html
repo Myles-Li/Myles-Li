@@ -31,8 +31,10 @@ header,footer{padding:clamp(20px,3.5vw,64px);display:flex;justify-content:space-
 header nav{display:flex;gap:24px;color:var(--muted);align-items:center}
 #status{color:var(--ice);display:flex;gap:10px;align-items:center}
 #status:before{content:'';width:6px;height:6px;background:currentColor;border-radius:50%;box-shadow:0 0 14px currentColor}
-#intro{padding:20px clamp(24px,7vw,120px);margin:10vh 0 0;align-self:flex-start;background:radial-gradient(ellipse 51% 50% at 49% 49%,#03091cda 16%,#03091cbf 59%,transparent 99%);pointer-events:none}
+#stage{flex:1 0 auto;display:flex;position:relative;align-items:center;pointer-events:none}
+#intro{padding:20px clamp(24px,7vw,120px);margin:10vh 0 0;align-self:center;background:radial-gradient(ellipse 51% 50% at 49% 49%,#03091cda 16%,#03091cbf 59%,transparent 99%);pointer-events:none}
 #intro h1{text-shadow:0 1px 20px #020718aa}
+#intro[inert]{visibility:hidden}
 #intro button{pointer-events:auto}
 h1{font-size:clamp(42px,5.85vw,100px);font-weight:250;line-height:1;letter-spacing:-.06em;margin:12px 0 24px}
 #intro p{color:#d8e4f2;font-size:15px;max-width:320px;text-wrap:balance}
@@ -43,12 +45,13 @@ footer{align-items:end;flex-wrap:wrap}
 label{display:grid;gap:8px;color:#dce9fb}
 input{display:block;width:clamp(100px,11vw,190px);margin:0;accent-color:var(--ice)}
 #pause{min-width:86px}
-#hint{position:absolute;top:15%;text-align:center;left:10%;right:10%;font-size:13px;letter-spacing:.02em;color:var(--muted);pointer-events:none}
+#hint{position:absolute;top:4%;text-align:center;left:10%;right:10%;font-size:13px;letter-spacing:.02em;color:var(--muted);pointer-events:none}
 #shuffle{color:var(--sun);border-color:#ffd2ae88}
-#project{position:absolute;z-index:1;max-height:calc(100svh - 170px);overflow:auto;overscroll-behavior:contain;right:3vw;bottom:138px;background:#080f1df5;border:1px solid var(--stroke);border-radius:15px;padding:26px;width:min(420px,94vw);box-shadow:0 20px 80px #0009}
-#project a{display:block;color:#edf2f8;font-size:22px;overflow-wrap:anywhere;line-height:1.24;margin-top:16px}
-#project p{color:#c1cddc;font-size:14px;overflow-wrap:anywhere}
-#dismiss{float:right;padding:0 7px;background:none;border:0;font-size:22px}
+#project{position:absolute;pointer-events:auto;z-index:1;right:3vw;bottom:10px;max-height:calc(100% - 20px);overflow:auto;overscroll-behavior:contain;background:#080f1d;border:1px solid var(--stroke);border-radius:15px;padding:26px;width:min(420px,94vw);box-shadow:0 20px 80px #0009}
+#project a{display:flex;gap:.33em;color:#edf2f8;font-size:22px;overflow-wrap:anywhere;line-height:1.24;margin-top:16px}
+#project a::after{content:"↗";flex:none;color:var(--sun);font-size:.88em}
+#project p{margin:10px 0 0;line-height:1.45;color:#c1cddc;font-size:14px;overflow-wrap:anywhere}
+#dismiss{position:sticky;top:0;float:right;margin:-8px -8px 0 0;width:40px;height:40px;padding:0;background:#080f1d;border:0;font-size:22px}
 #project .mono{color:var(--sun)}
 #credit{max-width:440px;color:var(--muted);font-size:13px}
 #credit a{white-space:nowrap}
@@ -62,7 +65,7 @@ header a{display:inline-flex;align-items:center;min-height:42px;margin-block:-10
  h1{margin:9px 0 16px}
  #controls{display:grid;grid-template-columns:1fr 1fr;gap:14px 24px;width:100%}
  #controls input{width:100%}#controls label{order:-1}
- #hint{top:12%;font-size:12px}#project{bottom:210px;max-height:calc(100svh - 240px);padding:20px}
+ #hint{top:3%;font-size:12px}#project{padding:20px}
  #status{font-size:10px}.brand{font-size:15px}nav #source{display:none}
  main:has(#credit:not([hidden])) nav #source{display:inline-flex}
  footer{background:linear-gradient(transparent,#030610b0)}#credit{font-size:12px}
@@ -78,6 +81,7 @@ header a{display:inline-flex;align-items:center;min-height:42px;margin-block:-10
  #credit a{display:block;width:max-content;line-height:2}
  #intro{padding-top:36px}
  #project a{font-size:20px}
+ #project{bottom:18px}
  header .mono,header #status{font-size:11px;letter-spacing:.04em}
 }
 @media(max-width:374px){
@@ -91,11 +95,13 @@ header a{display:inline-flex;align-items:center;min-height:42px;margin-block:-10
   header{padding-block:13px}
   #intro h1{font-size:36px}
   #cover{height:100%;mask-image:none}
-  #project{bottom:92px;max-height:calc(100svh - 116px);width:50%;padding:16px}
+  #project{padding:14px 18px}
+  #project a{font-size:18px;margin-top:8px}
+  #project p{font-size:13.5px;line-height:1.4;margin-top:6px}
   #controls{display:flex;gap:13px;width:auto}
   #controls input{width:85px}
   footer{padding-block:10px}
-  #hint{top:19%}
+  #hint{top:3%}
   #credit{flex:1;min-width:195px}
   #controls{gap:10px}
   #controls button{padding:9px 12px}
@@ -123,6 +129,7 @@ header a{display:inline-flex;align-items:center;min-height:42px;margin-block:-10
 <a class="brand" href="https://github.com/Myles-Li">MYLES</a>
 <nav class="mono"><span id="status" data-cn="预览">Preview</span><a id="atlas" href="atlas.html" data-cn="星图">Libra</a><a id="notes" data-cn="制作" href="https://github.com/Myles-Li/Myles-Li/tree/main/whitehole">Making of</a><a id="source" href="https://github.com/Myles-Li/Myles-Li/blob/main/docs/field.glsl">GLSL ↗</a><a id="language" href="?lang=zh" data-cn="English">中文</a></nav>
 </header>
+<div id="stage">
 <section id="intro">
 <div class="mono" data-cn="White Hole">A study in light</div>
 <h1 data-cn="白洞">White Hole</h1>
@@ -132,6 +139,7 @@ header a{display:inline-flex;align-items:center;min-height:42px;margin-block:-10
 <div hidden id="hint" data-cn="拖动改变视角 · 滚轮缩放 · 暂停看细节">Drag to tilt · Scroll to zoom · Pause for detail</div>
 <aside id="project" aria-live="polite" hidden><button id="dismiss" aria-label="Close project">×</button>
 <span class="mono" id="kind"></span><a id="repo"></a><p id="about"></p></aside>
+</div>
 <footer>
 <div id="credit"><a id="process" data-cn="制作过程与参考 ↗" href="https://github.com/Myles-Li/Myles-Li/blob/main/whitehole/README.md">Process and references ↗</a></div>
 <div id="controls" hidden>
@@ -140,9 +148,9 @@ header a{display:inline-flex;align-items:center;min-height:42px;margin-block:-10
 <label><span data-cn="缩放">Zoom</span><input type="range" id="zoom" min="50" max="220" value="100"></label>
 <button id="reset" data-cn="重置视角">Reset view</button>
 </div>
-<button id="shuffle" data-cn="随机看一个项目 ↗">Explore a project &nbsp; ↗</button>
+<button id="shuffle" aria-controls="project" aria-expanded="false" data-cn="随机看一个项目 ↻">Random project &nbsp; ↻</button>
 </footer>
 </main>
-<script src="viewer.js?v=4"></script>
+<script src="viewer.js?v=5"></script>
 </body>
 </html>

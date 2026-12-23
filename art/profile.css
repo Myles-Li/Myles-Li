@@ -16,6 +16,15 @@
     --line: #303c49;
   }
 }
+/* #night is selected by the page if the SVG cannot inherit its theme. */
+:root:target {
+  --ink: #f0f6fc;
+  --body: #e1e7ee;
+  --soft: #b4c2d2;
+  --ice: #a2d2ff;
+  --warm: #ffc49f;
+  --line: #303c49;
+}
 * { box-sizing: border-box }
 foreignObject > div {
   width: 100%;
@@ -40,13 +49,13 @@ foreignObject > div {
   line-height: 1.38;
   gap: .35em;
 }
-.nav, .ref, .legend b {
+.nav, .ref, .all {
   font-size: 15px;
   color: var(--body);
   font-weight: 400;
   white-space: nowrap;
 }
-.nav i, .ref i, .demo span:last-child, .legend i {
+.nav i, .ref i, .demo i, .all i {
   color: var(--warm);
   font: normal 14px/1 "Segoe UI", sans-serif;
 }
@@ -54,19 +63,14 @@ foreignObject > div {
 .nav { padding-bottom: 11px }
 .hole { justify-content: flex-end; padding-right: 12px }
 .lang::before { content: ""; height: 1em; border-left: 1px solid var(--line); margin-right: 7px }
-.legend { justify-content: center; gap: 20px }
-.legend b { display: inline-block }
-@media (max-width: 405px) {
+.legend, .all { justify-content: center; text-align: center; line-height: 1.23 }
+@media (max-width: 331px) {
   .legend .long { display: none }
   .legend .short { display: inline }
-}
-@media (max-width: 309px) { .legend { text-wrap: balance } }
-@media (max-width: 552px) {
-  .legend { flex-direction: column; gap: 4px; font-size: 14px; text-align: center; line-height: 1.24 }
-  .legend b { font-size: 14px }
+  .legend { font-size: 14px; text-wrap: balance }
 }
 .first b { color: var(--warm); font-weight: 500 }
-.short { display: none }
+.short, .tiny { display: none }
 .app, .demo { border-top: 1px solid var(--line) }
 .app b { font-size: 17px; color: var(--ink); font-weight: 600 }
 .app b::after { content: " ↗"; font-weight: 400; color: var(--warm) }
@@ -89,14 +93,16 @@ foreignObject > div {
   .demo { font-size: 14px }
 }
 @media (max-width: 129px) {
-  .demo span:last-child { display: none }
+  .demo { gap: .15em; white-space: nowrap }
 }
-@media (max-width: 84px) {
-  .demo { font-size: 13px; text-align: right }
+@media (max-width: 88px) { .demo { font-size: 13px } }
+@media (max-width: 80px) {
+  .demo .short { display: none }
+  .demo .tiny { display: inline }
 }
-@media (max-width: 305px) {
-  .first[lang="en"] .long { display: none }
-  .first[lang="en"] .short { display: inline }
+@media (max-width: 247px) {
+  .first .long { display: none }
+  .first .short { display: inline }
 }
 @media (max-width: 168px) { .nav { font-size: 14px; gap: .28em } }
 /* essay */
@@ -104,7 +110,7 @@ foreignObject > div {
 br.wide { display: none }
 @media (min-width: 344px) and (max-width: 386px) { .together { white-space: nowrap } }
 @media (min-width: 584px) { br.wide { display: block } }
-.opening, .closing {
+.story {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -112,10 +118,10 @@ br.wide { display: none }
   font-size: 17px;
   line-height: 1.54;
 }
-.opening > *, .closing > * { flex: none }
+.story > * { flex: none }
 p,h2 { margin: 0; text-wrap: pretty }
 strong, b { color: var(--ink); font-weight: 600 }
-.opening { padding-bottom: 6px }
+.story { padding-bottom: 1px }
 .headline {
   display: flex;
   align-items: center;
@@ -132,26 +138,21 @@ strong, b { color: var(--ink); font-weight: 600 }
 .headline > svg { width: 1.84em; flex: none }
 .headline h2 { color: color-mix(in srgb,var(--ink) 76%,var(--ice)) }
 .headline h2:last-of-type { color: color-mix(in srgb,var(--ink) 76%,var(--warm)) }
-.closing { padding-top: 5px }
-.closing p { margin-block: auto }
-.closing .joke { margin-top: 3px }
+.headline { margin-top: 5px }
 .joke { font-size: 16px; color: var(--soft) }
 .joke b { color: var(--body); font-weight: 500 }
 .joke::before { content: "⊢"; margin-right: .5em; color: var(--warm) }
 div[lang="zh"] { line-height: 1.67; text-autospace: no-autospace }
 @media (max-width: 565px) {
-  .opening,.closing { font-size: 16px; line-height: 1.54 }
+  .story { font-size: 16px; line-height: 1.54 }
   div[lang="zh"] { line-height: 1.68 }
   .joke { font-size: 15px }
 }
 @media (max-width: 347px) {
-  .opening,.closing { font-size: 15.5px; line-height: 1.41 }
+  .story { font-size: 15.5px; line-height: 1.46 }
   div[lang="zh"] { line-height: 1.55 }
-  .headline { font-size: 6.4vw }
+  .headline { font-size: min(22px, 7.12vw); gap: .38em }
 }
-@media (min-width:348px) and (max-width:411px) and (min-height:210px) {
-  .closing[lang="en"] { padding-top: 9px; line-height: 1.54 }
-}
-@media (min-width:348px) and (max-width:410px) and (min-height:267px) {
-  .opening[lang="zh"] { line-height: 1.72 }
+@media (min-width: 280px) and (max-width: 347px) and (min-height: 600px) {
+  .story[lang="en"] { line-height: 1.6 }
 }

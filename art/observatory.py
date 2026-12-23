@@ -332,8 +332,10 @@ def horizon(projects, zh=False):
  M264 65L289 0L314 65 M271 46H307"/>"""
     out = [svg(1000,500,'Libra · '+caption,cover=True,zh=zh),
            f'<image width="1000" height="500" xlink:href="data:image/webp;base64,{sky}"/>',
-           title, label(78, 280, '查看置顶项目' if zh else 'Explore my pins', 36, 'ice'),
-           f'<path transform="translate({332 if zh else 389} 267)" d="M-12 12L12 -12M-10 -12H12V10" fill="none" stroke="#ffcfaa" stroke-width="3"/>']
+           title,
+           '<path transform="translate(422 176)" d="M-12 12L12 -12M-10 -12H12V10" '
+           'fill="none" stroke="#ffcfaa" stroke-width="3"/>',
+           totals(78, 289, count, stars, zh, 38, available=350)]
     # Project the same six J2000 positions as the wide view, above the limb.
     xy = [(round(705+(x-320)*1.19,1),round(184+(y-150)*1.19,1))
           for x,y in map(coordinates, LIBRA)]
@@ -360,12 +362,12 @@ def horizon(projects, zh=False):
     return '\n'.join(out+['</svg>'])+'\n'
 
 
-def totals(x, y, count, stars, zh, size):
+def totals(x, y, count, stars, zh, size, *, available=245):
     # A five-point GitHub star, distinct from the diffraction spikes on the map.
     name = f'{count} 个项目' if zh else f'{count} {"project" if count == 1 else "projects"}'
     dx = (6.36 if zh else 7.08) + max(0, len(str(count))-2)*.61
     # Leave a gutter before the left-hand labels even with larger totals.
-    size = min(size, int(245 / (dx + .91 + .61*len(str(stars)))))
+    size = min(size, int(available / (dx + .91 + .61*len(str(stars)))))
     sx = round(x + dx*size, 1)
     text = f'收到 {stars} 个星标' if zh else f'{stars} GitHub {"star" if stars == 1 else "stars"}'
     return (label(x, y, name, size, 'ice number') +
@@ -389,6 +391,8 @@ def draw(projects, days, counts, zh=False, compact=False):
               totals(350, 364, len(projects), stars, zh, 24)]
     else:
         s += [label(edge-3, 137, 'LIBRA', 63, 'title', space=13),
+              '<path transform="translate(277 102)" d="M-7 7L7 -7M-5 -7H7V5" '
+              'fill="none" stroke="#ffcfaa" stroke-width="1.65"/>',
               totals(edge, 187, len(projects), stars, zh, 24)]
 
     # Keep one ray per active day. Preserve the linear scale even on quiet days.

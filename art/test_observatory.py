@@ -68,12 +68,27 @@ class AtlasTests(unittest.TestCase):
                 cover = sky.horizon(projects,cn)
                 root = ElementTree.fromstring(cover)
                 self.assertEqual(root.get('viewBox'),'0 0 1000 500')
-                self.assertEqual(len(root.findall('.//{*}text')),1)
-                self.assertEqual(len(root.findall('.//{*}g/{*}title')),len(names))
+                self.assertEqual([x.text for x in root.findall('.//{*}text')],
+                                 ['6 个项目' if cn else '6 projects', '15'])
+                self.assertEqual(len(root.findall('.//{*}g/{*}title')),len(names)+1)
+                self.assertEqual(len(root.findall('.//{*}path[@class="marker"]')),1)
                 self.assertIn('6 个项目' if cn else '6 projects',cover)
                 self.assertIn('收到 15 个星标' if cn else '15 GitHub stars',cover)
                 self.assertIn('data:image/webp;base64,',cover)
                 self.assertNotIn('<script',cover)
+
+    def test_phone_totals_fit(self):
+        for zh in (False, True):
+            for count, stars in [(1, 0), (26, 4), (128, 4096), (1000, 100000)]:
+                values = sky.totals(78, 289, count, stars, zh, 38, available=350)
+                root = ElementTree.fromstring('<g>'+values+'</g>')
+                word, number = root.findall('text')
+                self.assertTrue(word.text.startswith(str(count)))
+                self.assertEqual(number.text, str(stars))
+                size = float(number.get('font-size'))
+                self.assertLessEqual(float(number.get('x'))+.61*size*len(str(stars)), 428.1)
+                if count < 1000 and stars <= 4096:
+                    self.assertGreaterEqual(size, 31)
 
     def test_activity(self):
         days = [date(2026,1,1)+timedelta(days=i) for i in range(56)]

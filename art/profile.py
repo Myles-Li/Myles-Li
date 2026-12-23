@@ -22,9 +22,9 @@ def save(name, lang, kind, height, alt, content):
     # A fixed intrinsic height and no viewBox keep glyphs at CSS pixel size.
     path = OUT / f'{name}-{lang}.svg'
     css = STYLE.split('/* essay */')[0]
-    if kind in ('opening', 'closing'):
+    if kind == 'story':
         css = STYLE.split('/* links */')[0] + STYLE.split('/* essay */')[1]
-    doc = f"""<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="{height}" role="img">
+    doc = f"""<svg xmlns="http://www.w3.org/2000/svg" id="night" width="100%" height="{height}" role="img">
 <title>{escape(alt)}</title>
 <style>{css}</style>
 <foreignObject width="100%" height="100%">
@@ -37,67 +37,66 @@ def save(name, lang, kind, height, alt, content):
     return './'+path.relative_to(ROOT).as_posix()
 
 
+def night_source(src, width, limit=None):
+    # Some image renderers see a light canvas even inside a dark page.
+    # The page selects a fragment on the same SVG, without a second image.
+    media = '(prefers-color-scheme: dark)'
+    if limit:
+        media += f' and (max-width: {limit}px)'
+    return f'<source media="{media}" width="{width}" srcset="{src}#night">'
+
+
 def story(lang):
     if lang == 'en':
         intro = ('I’m Myles, a second-year computer science student at Temple University, Japan Campus. '
                  'I use Python and Java, and I’m looking for AI internships and research opportunities.')
-        idea = ('I first asked AI for help with a matrix multiplication problem. Now I’m curious about how math '
-                'could help us build better models. I don’t have much computing power, so I look for ideas I can '
-                'test on my laptop.')
+        idea = ('I started by asking AI for help with a matrix multiplication problem. Now I wonder which math problems '
+                'could change how we build AI. I don’t have much computing power, so '
+                'I look for ideas I can test on my laptop.')
         work = ('I pick problems with Codex and other AI assistants. They do much of the reading, math, coding, '
-                'testing and writing. I’m still learning, so I ask, “How can I check this step myself?” '
+                'testing and writing. I’m still learning, so I keep asking, “How can I check this step myself?” '
                 'My notes explain how to reproduce the results and which parts of the proofs Lean has checked.')
     else:
         intro = ('我是 Myles，在天普大学日本校区读计算机科学，今年大二。'
                  '平时用 Python 和 Java，正在找 AI 方向的实习和研究机会。')
-        idea = ('我第一次用 AI 做数学，挑的是一道矩阵乘法题。现在我也想知道，哪些数学问题解开了，能让我们把模型做得更好？'
-                '手头算力有限，我尤其喜欢那些几句话能讲清楚、用自己的笔记本就能验证的题。')
+        idea = ('起初，我想看看 AI 能不能帮我解一道矩阵乘法题。现在选题时，我还会想，这道题要是解出来了，'
+                '对做 AI 的人有什么用？手头算力有限，我尤其喜欢那些几句话就能讲清楚、用笔记本就能验证的题。')
         work = ('我和 Codex 等 AI 助手一起选题。读论文、推导、编程、测试和写作，大半靠它们。'
-                '我还在学，常问「这一步，我自己怎么验？」我会写明怎么复现，哪些部分用 Lean 验过。')
+                '我还在学，常追问「这一步我自己怎么验？」项目里有复现步骤，也标出了 Lean 验过的部分。')
     lead_alt = intro + ' AI for Math ↔ Math for AI. ' + idea
     body_alt = work + ' ' + JOKE
     bio = intro.replace('Myles', '<strong>Myles</strong>')
     bio = bio.replace('平时', '<br class="wide"/>平时')
     idea = idea.replace('I can test on my laptop.', '<span class="keep">I can test on my laptop.</span>')
-    idea = idea.replace('现在我也', '<span class="together">现在我也</span>')
-    opening = f"""
+    idea = idea.replace('现在选题', '<span class="together">现在选题</span>')
+    work = work.replace('怎么验？', '<span class="keep">怎么验？</span>')
+    content = f"""
 <p>{bio}</p>
 <div class="headline"><h2>AI for Math</h2>{ARCS}<h2>Math for AI</h2></div>
-<p>{idea}</p>"""
-    work = work.replace('怎么验？', '<span class="keep">怎么验？</span>')
-    closing = f"""
+<p>{idea}</p>
 <p>{work}</p>
 <div class="joke"><i>I need someone to <b>Lean</b> on.</i></div>"""
 
-    # Viewport cutoffs followed by intrinsic heights of the two illustrations.
+    # A single column shares the space between paragraphs. Each pair is
+    # (maximum page width, image height) for the app and web layouts.
     sizes = {
-        'en': [(349, 370, 240), (378, 317, 215), (388, 290, 215),
-               (414, 290, 215), (449, 283, 215), (502, 283, 215),
-               (614, 278, 191), (767, 239, 173), (871, 278, 200),
-               (1011, 239, 173), (1140, 239, 147), (1240, 213, 147),
-               (1279, 187, 121), (None, 187, 121)],
-        'zh': [(349, 292, 189), (378, 278, 165), (388, 278, 165),
-               (414, 278, 165), (449, 278, 151), (502, 255, 151),
-               (614, 251, 151), (767, 205, 130), (871, 255, 151),
-               (1011, 205, 130), (1140, 205, 130), (1240, 205, 130),
-               (1279, 177, 102), (None, 177, 102)]
+        'en': [(349, 628), (378, 550), (414, 514), (449, 493),
+               (502, 476), (550, 456), (614, 421), (767, 357), (871, 464),
+               (1011, 413), (1140, 365), (1240, 350), (None, 305)],
+        'zh': [(349, 502), (378, 478), (414, 436), (449, 421),
+               (614, 401), (767, 329), (871, 401),
+               (1240, 329), (None, 282)]
     }
-
-    def part(kind, field, alt, content):
-        lines = ['<picture>']
-        ranges = sizes[lang]
-        for i, variant in enumerate(ranges):
-            limit, height = variant[0], variant[field]
-            if limit and ranges[i+1][field] == height:
-                continue
-            src = save(f'{kind}-{height}', lang, kind, height, alt, content)
-            if limit:
-                lines.append(f'  <source media="(max-width: {limit}px)" width="100%" srcset="{src}">')
-            else:
-                lines.append(f'  <img width="100%" src="{src}" alt="{escape(alt)}">')
-        return '\n'.join(lines+['</picture>'])
-
-    return part('opening', 1, lead_alt, opening) + part('closing', 2, body_alt, closing)
+    alt = lead_alt + ' ' + body_alt
+    lines = ['<picture>']
+    for limit, height in sizes[lang]:
+        src = save(f'story-{height}', lang, 'story', height, alt, content)
+        lines.append('  '+night_source(src, '100%', limit))
+        if limit:
+            lines.append(f'  <source media="(max-width: {limit}px)" width="100%" srcset="{src}">')
+        else:
+            lines.append(f'  <img width="100%" src="{src}" alt="{escape(alt)}">')
+    return '\n'.join(lines+['</picture>'])
 
 
 def profile(lang):
@@ -110,7 +109,8 @@ def profile(lang):
         src = save(name, lang, kind, height, alt, content)
         length = f'{width}%' if isinstance(width, int) else width
         align = ' align="absmiddle"' if kind == 'ref' else ''
-        return f'<a href="{href}"><img{align} width="{length}" src="{src}" alt="{escape(alt)}"></a>'
+        image = f'<img{align} width="{length}" src="{src}" alt="{escape(alt)}">'
+        return f'<a href="{href}"><picture>{night_source(src, length)}{image}</picture></a>'
 
     def words(long, short):
         return f'<span class="long">{long}</span><span class="short">{short}</span>'
@@ -130,25 +130,27 @@ def profile(lang):
     cijian = link('cijian',GIT+'/Cijian','app',75,78,app_name+'. '+app,
                   f'<div><b>{app_name}</b><span>{app}</span></div>')
     cijian += link('demo','https://myles-li.github.io/Cijian/','demo',25,78,demo,
-                   words(demo,t('47s demo','47 秒演示'))+'<span>↗</span>')
+                   words(demo,t('47s demo','47 秒演示')) +
+                   f'<span class="tiny">{t("Demo","演示")}</span><i>↗</i>')
 
-    caption = t('I’m a Libra. The bright stars mark my pinned projects.', '我是天秤座，就把置顶项目画成了星座。')
+    caption = t('I’m a Libra. Open the star map to see my pins.', '我是天秤座，点开星图就能看到我的置顶项目。')
+    short = t('I’m a Libra. Tap the stars for my pins.', '我是天秤座，点开星图看我的置顶。')
     explore = t('Explore all projects','查看全部项目')
-    legend = link('caption',atlas,'legend',100,62,caption+' '+explore,
-                  words(caption,t('I’m a Libra. The bright stars are my pins.','我是天秤座，亮星是我的置顶项目。')) +
-                  f'<b>{explore} <i>↗</i></b>')
+    # Two targets sit together on a wide display and wrap on phones.
+    legend = link('caption',pins,'legend',t('332','340'),37,caption,words(caption,short))
+    legend += link('all',atlas,'all',t('154','129'),37,explore,explore+'<i>↗</i>')
 
     essay = story(lang)
-    title = t('That matrix problem · Difficulty <b>100/100</b>', '那道矩阵题，难度 <b>100/100</b>')
+    title = t('My first pick · Difficulty <b>100/100</b>', '第一次就挑了道难度 <b>100/100</b> 的题')
     label = title.replace('<b>', '').replace('</b>', '')
-    small = t('Difficulty <b>100/100</b>', title)
+    small = t('First pick · Difficulty <b>100/100</b>', '第一题，难度 <b>100/100</b>')
     fold = save('first', lang, 'first', 26, label, words(title, small))
     lts = link('lts','https://lefttosolve.com/p/aist-rank-4x4-matrix-multiplication-char0','ref',
                '104',22,'Left to Solve','Left to Solve<i>↗</i>')
     attempt = t('My attempt','我的尝试')
     log = link('attempt',GIT+'/matmul-4x4-rank-41','ref',t('99','80'),22,attempt,attempt+'<i>↗</i>')
-    question = t(f'For my first serious try at AI for Math, I went straight for a {lts} problem rated 100/100. Can you multiply two 4×4 matrices over the rationals with just 47 multiplications? I didn’t solve it. {log}',
-                 f'第一次正式尝试 AI for Math，我直接在 {lts} 上挑了道难度 100/100 的题。在有理数上，两个 4×4 矩阵相乘，只用 47 次乘法够吗？这道题我没解出来。{log}')
+    question = t(f'Can you multiply two 4×4 matrices over the rationals with just 47 multiplications? I picked this {lts} problem for my first serious try at AI for Math. I didn’t solve it. {log}',
+                 f'在有理数上，两个 4×4 矩阵相乘，只用 47 次乘法够吗？这是我第一次正式尝试 AI for Math 时从 {lts} 挑的题。我没解出来。{log}')
     suffix = t('','-zh')
     alt = t('Libra · Explore pinned projects, stars received, and eight weeks of daily contributions.',
             '天秤座 · 打开星图，查看置顶项目、收到的星标和近八周的每日贡献。')
@@ -167,7 +169,7 @@ def profile(lang):
 {essay}
 
 <details>
-<summary><picture><img align="absmiddle" width="91%" src="{fold}" alt="{label}"></picture></summary>
+<summary><picture>{night_source(fold, '91%')}<img align="absmiddle" width="91%" src="{fold}" alt="{label}"></picture></summary>
 
 {question}
 
@@ -177,12 +179,12 @@ def profile(lang):
 
 <a href="{pins}">
   <picture>
-    <source media="(max-width: 1023px)" srcset="{ORBIT}libra-horizon{suffix}.svg?v=libra4">
-    <img width="100%" src="{ORBIT}libra{suffix}.svg?v=libra4" alt="{alt}">
+    <source media="(max-width: 1023px)" srcset="{ORBIT}libra-horizon{suffix}.svg?v=libra5">
+    <img width="100%" src="{ORBIT}libra{suffix}.svg?v=libra5" alt="{alt}">
   </picture>
 </a>
 
-<p>{legend}</p>
+<p align="center">{legend}</p>
 """
 
 

@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="251" role="img">
-<title>我是 Myles，在天普大学日本校区读计算机科学，今年大二。平时用 Python 和 Java，正在找 AI 方向的实习和研究机会。 AI for Math ↔ Math for AI. 我第一次用 AI 做数学，挑的是一道矩阵乘法题。现在我也想知道，哪些数学问题解开了，能让我们把模型做得更好？手头算力有限，我尤其喜欢那些几句话能讲清楚、用自己的笔记本就能验证的题。</title>
+<svg xmlns="http://www.w3.org/2000/svg" id="night" width="100%" height="401" role="img">
+<title>我是 Myles，在天普大学日本校区读计算机科学，今年大二。平时用 Python 和 Java，正在找 AI 方向的实习和研究机会。 AI for Math ↔ Math for AI. 起初，我想看看 AI 能不能帮我解一道矩阵乘法题。现在选题时，我还会想，这道题要是解出来了，对做 AI 的人有什么用？手头算力有限，我尤其喜欢那些几句话就能讲清楚、用笔记本就能验证的题。 我和 Codex 等 AI 助手一起选题。读论文、推导、编程、测试和写作，大半靠它们。我还在学，常追问「这一步我自己怎么验？」项目里有复现步骤，也标出了 Lean 验过的部分。 I need someone to Lean on.</title>
 <style>:root {
   --ink: #1f2328;
   --body: #273342;
@@ -17,6 +17,15 @@
     --warm: #ffc49f;
     --line: #303c49;
   }
+}
+/* #night is selected by the page if the SVG cannot inherit its theme. */
+:root:target {
+  --ink: #f0f6fc;
+  --body: #e1e7ee;
+  --soft: #b4c2d2;
+  --ice: #a2d2ff;
+  --warm: #ffc49f;
+  --line: #303c49;
 }
 * { box-sizing: border-box }
 foreignObject > div {
@@ -38,7 +47,7 @@ div[lang="zh"] {
 br.wide { display: none }
 @media (min-width: 344px) and (max-width: 386px) { .together { white-space: nowrap } }
 @media (min-width: 584px) { br.wide { display: block } }
-.opening, .closing {
+.story {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -46,10 +55,10 @@ br.wide { display: none }
   font-size: 17px;
   line-height: 1.54;
 }
-.opening > *, .closing > * { flex: none }
+.story > * { flex: none }
 p,h2 { margin: 0; text-wrap: pretty }
 strong, b { color: var(--ink); font-weight: 600 }
-.opening { padding-bottom: 6px }
+.story { padding-bottom: 1px }
 .headline {
   display: flex;
   align-items: center;
@@ -66,32 +75,27 @@ strong, b { color: var(--ink); font-weight: 600 }
 .headline > svg { width: 1.84em; flex: none }
 .headline h2 { color: color-mix(in srgb,var(--ink) 76%,var(--ice)) }
 .headline h2:last-of-type { color: color-mix(in srgb,var(--ink) 76%,var(--warm)) }
-.closing { padding-top: 5px }
-.closing p { margin-block: auto }
-.closing .joke { margin-top: 3px }
+.headline { margin-top: 5px }
 .joke { font-size: 16px; color: var(--soft) }
 .joke b { color: var(--body); font-weight: 500 }
 .joke::before { content: "⊢"; margin-right: .5em; color: var(--warm) }
 div[lang="zh"] { line-height: 1.67; text-autospace: no-autospace }
 @media (max-width: 565px) {
-  .opening,.closing { font-size: 16px; line-height: 1.54 }
+  .story { font-size: 16px; line-height: 1.54 }
   div[lang="zh"] { line-height: 1.68 }
   .joke { font-size: 15px }
 }
 @media (max-width: 347px) {
-  .opening,.closing { font-size: 15.5px; line-height: 1.41 }
+  .story { font-size: 15.5px; line-height: 1.46 }
   div[lang="zh"] { line-height: 1.55 }
-  .headline { font-size: 6.4vw }
+  .headline { font-size: min(22px, 7.12vw); gap: .38em }
 }
-@media (min-width:348px) and (max-width:411px) and (min-height:210px) {
-  .closing[lang="en"] { padding-top: 9px; line-height: 1.54 }
-}
-@media (min-width:348px) and (max-width:410px) and (min-height:267px) {
-  .opening[lang="zh"] { line-height: 1.72 }
+@media (min-width: 280px) and (max-width: 347px) and (min-height: 600px) {
+  .story[lang="en"] { line-height: 1.6 }
 }
 </style>
 <foreignObject width="100%" height="100%">
-<div xmlns="http://www.w3.org/1999/xhtml" lang="zh" class="opening">
+<div xmlns="http://www.w3.org/1999/xhtml" lang="zh" class="story">
 <p>我是 <strong>Myles</strong>，在天普大学日本校区读计算机科学，今年大二。<br class="wide"/>平时用 Python 和 Java，正在找 AI 方向的实习和研究机会。</p>
 <div class="headline"><h2>AI for Math</h2><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 40" fill="none">
   <defs>
@@ -108,6 +112,8 @@ div[lang="zh"] { line-height: 1.67; text-autospace: no-autospace }
   <circle cx="5" cy="18" r="2" fill="var(--ice,#71b1ec)"/>
   <circle cx="85" cy="22" r="2" fill="var(--warm,#ffab81)"/>
 </svg><h2>Math for AI</h2></div>
-<p>我第一次用 AI 做数学，挑的是一道矩阵乘法题。<span class="together">现在我也</span>想知道，哪些数学问题解开了，能让我们把模型做得更好？手头算力有限，我尤其喜欢那些几句话能讲清楚、用自己的笔记本就能验证的题。</p></div>
+<p>起初，我想看看 AI 能不能帮我解一道矩阵乘法题。<span class="together">现在选题</span>时，我还会想，这道题要是解出来了，对做 AI 的人有什么用？手头算力有限，我尤其喜欢那些几句话就能讲清楚、用笔记本就能验证的题。</p>
+<p>我和 Codex 等 AI 助手一起选题。读论文、推导、编程、测试和写作，大半靠它们。我还在学，常追问「这一步我自己<span class="keep">怎么验？</span>」项目里有复现步骤，也标出了 Lean 验过的部分。</p>
+<div class="joke"><i>I need someone to <b>Lean</b> on.</i></div></div>
 </foreignObject>
 </svg>

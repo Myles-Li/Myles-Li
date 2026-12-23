@@ -155,7 +155,7 @@ field.addEventListener('wheel',e=>{
   kick()
 },{passive:false})
 addEventListener('keydown',e=>{
-  if(e.key==='Escape'){el('project').hidden=true;return}
+  if(e.key==='Escape' && !el('project').hidden){closeProject();return}
   if(!ready || !program || e.target.closest('button,a,input'))return
   if(e.key===' ') play(!running)
   else if(e.key==='ArrowLeft')tilt-=.09
@@ -167,7 +167,13 @@ addEventListener('keydown',e=>{
   kick()
 })
 let catalog=[], remaining=[]
-el('dismiss').onclick=()=>{el('project').hidden=true;el('shuffle').focus()}
+function closeProject(){
+  el('project').hidden=true
+  el('intro').inert=false
+  el('shuffle').setAttribute('aria-expanded','false')
+  el('shuffle').focus({preventScroll:true})
+}
+el('dismiss').onclick=closeProject
 el('shuffle').onclick=async()=>{
   const button=el('shuffle')
   button.disabled=true
@@ -185,11 +191,15 @@ el('shuffle').onclick=async()=>{
   if(!remaining.length)remaining=catalog.slice()
   const p=remaining.splice(Math.floor(Math.random()*remaining.length),1)[0]
   el('kind').textContent=t('Project · ','项目 · ')+p.language
-  el('repo').textContent=p.name+' ↗'
+  el('repo').textContent=p.name
   el('repo').href='https://github.com/Myles-Li/'+p.name
   el('about').textContent=p.description
+  el('intro').inert=true
   el('project').hidden=false
+  el('project').scrollTop=0
+  button.setAttribute('aria-expanded','true')
   button.textContent=t('Another project ↻','换一个项目 ↻')
   button.disabled=false
+  el('dismiss').focus({preventScroll:true})
 }
 if(location.hash==='#discover')el('shuffle').click()
