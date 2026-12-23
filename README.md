@@ -2,16 +2,20 @@
 
 [中文](README.zh.md) · [Explore Libra](https://myles-li.github.io/Myles-Li/atlas.html)
 
-[![196 · 2026-10-29 – 2026-12-23](libra.svg)](https://myles-li.github.io/Myles-Li/atlas.html)
+[![202 · 2026-10-29 – 2026-12-23](libra.svg)](https://myles-li.github.io/Myles-Li/atlas.html)
 
 The brightest stars in Libra show my pinned projects in GitHub order. Each ray shows a day with contributions in the last eight weeks. Taller rays mean more contributions. Gold marks the first and last days to reach the peak.
 
 Stars received and primary language counts cover my public projects, excluding forks and the profile repository. The calendar comes from my public GitHub profile. Sorted by latest push, in UTC+9.
 
-Projects by primary language  ·  Lean 11  ·  Python 8  ·  Typst 6  ·  Java 1
+Projects by primary language  ·  Lean 12  ·  Python 10  ·  TeX 6  ·  Java 1
 
 | Project | Pin | Stars | Primary language | Last push |
 | --- | --- | ---: | --- | --- |
+| [loopover-nrg-4x4](https://github.com/Myles-Li/loopover-nrg-4x4) |  | 0 | Lean | 2026-12-24 04:39 |
+| [softmax-branch-survival](https://github.com/Myles-Li/softmax-branch-survival) |  | 0 | Lean | 2026-12-24 02:43 |
+| [matmul-4x4-rank-41](https://github.com/Myles-Li/matmul-4x4-rank-41) | β | 1 | Lean | 2026-12-23 18:56 |
+| [unbiased-weighted-summation](https://github.com/Myles-Li/unbiased-weighted-summation) |  | 0 | Lean | 2026-12-23 18:55 |
 | [moe-placement-regret](https://github.com/Myles-Li/moe-placement-regret) | θ | 0 | Python | 2026-12-23 18:53 |
 | [finite-label-selection](https://github.com/Myles-Li/finite-label-selection) |  | 0 | Lean | 2026-12-23 18:52 |
 | [grpo-rollout-limits](https://github.com/Myles-Li/grpo-rollout-limits) |  | 0 | Lean | 2026-12-23 18:52 |
@@ -20,21 +24,20 @@ Projects by primary language  ·  Lean 11  ·  Python 8  ·  Typst 6  ·  Java 1
 | [selective-recompute](https://github.com/Myles-Li/selective-recompute) |  | 0 | Python | 2026-12-23 18:51 |
 | [sharded-nucleus-sampling](https://github.com/Myles-Li/sharded-nucleus-sampling) | σ | 0 | Python | 2026-12-23 18:51 |
 | [robust-permutation-composition](https://github.com/Myles-Li/robust-permutation-composition) |  | 0 | Python | 2026-12-23 18:50 |
-| [source-count-audits](https://github.com/Myles-Li/source-count-audits) |  | 0 | Typst | 2026-12-23 18:50 |
-| [shared-softmax-kl](https://github.com/Myles-Li/shared-softmax-kl) |  | 0 | Typst | 2026-12-23 18:50 |
+| [source-count-audits](https://github.com/Myles-Li/source-count-audits) |  | 0 | Python | 2026-12-23 18:50 |
+| [shared-softmax-kl](https://github.com/Myles-Li/shared-softmax-kl) |  | 0 | TeX | 2026-12-23 18:50 |
 | [plan-checks](https://github.com/Myles-Li/plan-checks) |  | 0 | Python | 2026-12-23 18:50 |
 | [lora-merge-capacity](https://github.com/Myles-Li/lora-merge-capacity) | γ | 0 | Python | 2026-12-23 18:50 |
 | [ridge-gains](https://github.com/Myles-Li/ridge-gains) |  | 0 | Python | 2026-12-23 18:49 |
-| [bounded-training-targets](https://github.com/Myles-Li/bounded-training-targets) |  | 0 | Typst | 2026-12-23 18:48 |
+| [bounded-training-targets](https://github.com/Myles-Li/bounded-training-targets) |  | 0 | TeX | 2026-12-23 18:48 |
 | [adam-subspace-limits](https://github.com/Myles-Li/adam-subspace-limits) |  | 0 | Python | 2026-12-23 18:47 |
-| [short-menu-attention](https://github.com/Myles-Li/short-menu-attention) |  | 0 | Lean | 2026-12-23 18:46 |
+| [short-menu-attention](https://github.com/Myles-Li/short-menu-attention) |  | 0 | TeX | 2026-12-23 18:46 |
 | [robust-latest-read](https://github.com/Myles-Li/robust-latest-read) |  | 0 | Lean | 2026-12-23 18:46 |
-| [query-replay](https://github.com/Myles-Li/query-replay) |  | 0 | Typst | 2026-12-23 18:46 |
-| [single-score-memory](https://github.com/Myles-Li/single-score-memory) |  | 0 | Typst | 2026-12-23 18:46 |
+| [query-replay](https://github.com/Myles-Li/query-replay) |  | 0 | TeX | 2026-12-23 18:46 |
+| [single-score-memory](https://github.com/Myles-Li/single-score-memory) |  | 0 | TeX | 2026-12-23 18:46 |
 | [jr313-lean](https://github.com/Myles-Li/jr313-lean) |  | 1 | Lean | 2026-12-23 18:46 |
-| [parallel-sampling-shared-choices](https://github.com/Myles-Li/parallel-sampling-shared-choices) |  | 0 | Typst | 2026-12-23 18:45 |
+| [parallel-sampling-shared-choices](https://github.com/Myles-Li/parallel-sampling-shared-choices) |  | 0 | TeX | 2026-12-23 18:45 |
 | [first-symbol-memory](https://github.com/Myles-Li/first-symbol-memory) | υ | 0 | Lean | 2026-12-23 18:45 |
-| [shared-witness-or-codes](https://github.com/Myles-Li/shared-witness-or-codes) |  | 0 | Lean | 2026-12-23 18:45 |
+| [shared-witness-or-codes](https://github.com/Myles-Li/shared-witness-or-codes) |  | 0 | Python | 2026-12-23 18:45 |
 | [masked-order-audit](https://github.com/Myles-Li/masked-order-audit) |  | 0 | Lean | 2026-12-23 18:44 |
-| [matmul-4x4-rank-41](https://github.com/Myles-Li/matmul-4x4-rank-41) | β | 1 | Lean | 2026-12-18 13:46 |
 | [Cijian](https://github.com/Myles-Li/Cijian) | α² | 2 | Java | 2026-12-14 15:44 |

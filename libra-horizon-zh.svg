@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" lang="zh" viewBox="0 0 1000 500" width="1000" height="500" role="img">
-<title>Libra · 26 个项目 · 收到 4 个星标</title>
+<title>Libra · 29 个项目 · 收到 4 个星标</title>
 <metadata>Copyright 2014 The Source Serif 4 Project Authors (https://github.com/adobe-fonts/source-serif)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
@@ -223,8 +223,11 @@ svg[lang="zh"] text:not(.title){font-family:SourceSerif,LibraCaption,'Songti SC'
  M190 65V0H210C235 0 235 34 209 34H190 M205 34Q213 34 219 45L232 65
  M264 65L289 0L314 65 M271 46H307"/>
 <path transform="translate(422 176)" d="M-12 12L12 -12M-10 -12H12V10" fill="none" stroke="#ffcfaa" stroke-width="3"/>
-<text x="78" y="289" text-anchor="start" font-size="38" class="ice number" letter-spacing="0">26 个项目</text><g transform="translate(319.7 275.1) scale(1.583)"><title>收到 4 个星标</title><path class="marker" d="M0-11 3-3.8 10.6-3.3 4.6 1.8 6.5 9 0 5.1 -6.5 9 -4.6 1.8 -10.6-3.3 -3-3.8Z"/></g><text x="354.3" y="289" text-anchor="start" font-size="38" class="gold number" letter-spacing="0">4</text>
+<text x="78" y="289" text-anchor="start" font-size="38" class="ice number" letter-spacing="0">29 个项目</text><g transform="translate(319.7 275.1) scale(1.583)"><title>收到 4 个星标</title><path class="marker" d="M0-11 3-3.8 10.6-3.3 4.6 1.8 6.5 9 0 5.1 -6.5 9 -4.6 1.8 -10.6-3.3 -3-3.8Z"/></g><text x="354.3" y="289" text-anchor="start" font-size="38" class="gold number" letter-spacing="0">4</text>
 <path d="M810.9 145.3L722.6 50.2M722.6 50.2L659.9 127.5M659.9 127.5L766.3 277.3M766.3 277.3L810.9 145.3M659.9 127.5L598.1 155.2M598.1 155.2L654.9 318.0" fill="none" stroke="#c9e0ff" stroke-width="1.8" opacity=".62"/>
+<g transform="translate(676.2 248.3)"><circle r="9" fill="url(#glow)"/><circle r="1.6" fill="#dbeeff"/></g>
+<g transform="translate(805.8 101.4)"><circle r="9" fill="url(#glow)"/><circle r="1.6" fill="#dbeeff"/></g>
+<g transform="translate(923.7 131.0)"><circle r="9" fill="url(#glow)"/><circle r="1.6" fill="#dbeeff"/></g>
 <g transform="translate(878.7 93.2)"><circle r="9" fill="url(#glow)"/><circle r="1.6" fill="#dbeeff"/></g>
 <g transform="translate(445.8 100.4)"><circle r="9" fill="url(#glow)"/><circle r="1.6" fill="#dbeeff"/></g>
 <g transform="translate(849.0 259.5)"><circle r="9" fill="url(#glow)"/><circle r="1.6" fill="#dbeeff"/></g>

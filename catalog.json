@@ -1,5 +1,43 @@
 [
   {
+    "name": "loopover-nrg-4x4",
+    "language": "Lean",
+    "stars": 0,
+    "pushed": "2026-12-23T19:39:27Z",
+    "description": "God's number for 4x4 Loopover NRG is 39. Full distance counts, 40 extremal boards, reproducible search and partial Lean 4 verification.",
+    "x": 288,
+    "y": 213
+  },
+  {
+    "name": "softmax-branch-survival",
+    "language": "Lean",
+    "stars": 0,
+    "pushed": "2026-12-23T17:43:30Z",
+    "description": "Sharp worst-case thresholds for retaining alternatives with Softmax, Lean proofs, and reproducible tests of late queries in two Transformers.",
+    "x": 432,
+    "y": 69
+  },
+  {
+    "name": "matmul-4x4-rank-41",
+    "language": "Lean",
+    "stars": 1,
+    "pushed": "2026-12-23T09:56:26Z",
+    "description": "A lower bound of 41 for the exact bilinear rank of 4x4 matrix multiplication over the complex and rational numbers, with Lean proofs and an English manuscript.",
+    "pin": 2,
+    "star": "β",
+    "x": 334.8,
+    "y": 37.6
+  },
+  {
+    "name": "unbiased-weighted-summation",
+    "language": "Lean",
+    "stars": 0,
+    "pushed": "2026-12-23T09:55:31Z",
+    "description": "How much can previous answers help when estimating a weighted mean? Minimax bounds for unbiased adaptive and fixed sampling under a hard query budget, with Lean proofs and exact certificates.",
+    "x": 563,
+    "y": 98
+  },
+  {
     "name": "moe-placement-regret",
     "language": "Python",
     "stars": 0,
@@ -77,7 +115,7 @@
   },
   {
     "name": "source-count-audits",
-    "language": "Typst",
+    "language": "Python",
     "stars": 0,
     "pushed": "2026-12-23T09:50:50Z",
     "description": "Minimax pair-audit bounds for counting sources from noisy links, with Lean proofs of the adaptive testing reduction and reproducible text experiments.",
@@ -86,7 +124,7 @@
   },
   {
     "name": "shared-softmax-kl",
-    "language": "Typst",
+    "language": "TeX",
     "stars": 0,
     "pushed": "2026-12-23T09:50:40Z",
     "description": "When does splitting a softmax help? Forward KL, moment criteria, Gaussian critical windows, Lean proofs and calibration experiments on SmolLM2 and Qwen2.5.",
@@ -124,7 +162,7 @@
   },
   {
     "name": "bounded-training-targets",
-    "language": "Typst",
+    "language": "TeX",
     "stars": 0,
     "pushed": "2026-12-23T09:48:52Z",
     "description": "Finite bounds on permutation prediction from input hints, with Lean checks and held-out program experiments.",
@@ -142,7 +180,7 @@
   },
   {
     "name": "short-menu-attention",
-    "language": "Lean",
+    "language": "TeX",
     "stars": 0,
     "pushed": "2026-12-23T09:46:50Z",
     "description": "Sharp bounds for top-k coverage in finite Luce mixtures from short-menu tests, with Lean proofs and CPU replays.",
@@ -160,7 +198,7 @@
   },
   {
     "name": "query-replay",
-    "language": "Typst",
+    "language": "TeX",
     "stars": 0,
     "pushed": "2026-12-23T09:46:24Z",
     "description": "Memory bounds for one Gaussian prediction with adaptive access to raw examples. Includes Lean 4 lemmas and reproducible CPU experiments.",
@@ -169,7 +207,7 @@
   },
   {
     "name": "single-score-memory",
-    "language": "Typst",
+    "language": "TeX",
     "stars": 0,
     "pushed": "2026-12-23T09:46:19Z",
     "description": "Sharp capacity bounds for additive associative memory with noisy queries, Lean proofs and reproducible edit tests.",
@@ -187,7 +225,7 @@
   },
   {
     "name": "parallel-sampling-shared-choices",
-    "language": "Typst",
+    "language": "TeX",
     "stars": 0,
     "pushed": "2026-12-23T09:45:21Z",
     "description": "Sharp forward KL bounds for adaptive parallel sampling with finite shared mixtures and local random bits.",
@@ -207,7 +245,7 @@
   },
   {
     "name": "shared-witness-or-codes",
-    "language": "Lean",
+    "language": "Python",
     "stars": 0,
     "pushed": "2026-12-23T09:45:13Z",
     "description": "Pairing information in set intersection with exact marginals. Noisy OR summaries, Lean 4 proofs and closed-list retrieval experiments.",
@@ -222,17 +260,6 @@
     "description": "How many fixed unmasking orders certify every adaptive policy? Sharp forward KL bounds for binary masked generation, with Python examples and partial Lean proofs.",
     "x": 494,
     "y": 120
-  },
-  {
-    "name": "matmul-4x4-rank-41",
-    "language": "Lean",
-    "stars": 1,
-    "pushed": "2026-12-18T04:46:20Z",
-    "description": "A lower bound of 41 for the exact bilinear rank of 4x4 matrix multiplication over the complex and rational numbers, with Lean proofs and an English manuscript.",
-    "pin": 2,
-    "star": "β",
-    "x": 334.8,
-    "y": 37.6
   },
   {
     "name": "Cijian",
