@@ -51,25 +51,12 @@ foreignObject > div {
   line-height: 1.38;
   gap: .35em;
 }
-.nav, .ref, .all {
-  font-size: 15px;
-  color: var(--body);
-  font-weight: 400;
-  white-space: nowrap;
-}
-.nav i, .ref i, .demo i, .all i {
-  color: var(--warm);
-  font: normal 14px/1 "Segoe UI", sans-serif;
-}
-.ref { justify-content: center; gap: 2px; border-bottom: 1px solid var(--line) }
-.nav { padding-bottom: 11px }
-.hole { justify-content: flex-end; padding-right: 12px }
-.lang::before { content: ""; height: 1em; border-left: 1px solid var(--line); margin-right: 7px }
-.legend, .all { justify-content: center; text-align: center; line-height: 1.23 }
+.demo svg { flex: none }
+.legend { justify-content: center; text-align: center; line-height: 1.23; text-wrap: balance }
 @media (max-width: 331px) {
   .legend .long { display: none }
   .legend .short { display: inline }
-  .legend { font-size: 14px; text-wrap: balance }
+  .legend { font-size: 14px }
 }
 .first b { color: var(--warm); font-weight: 500 }
 .short, .tiny { display: none }
@@ -77,7 +64,7 @@ foreignObject > div {
 .app b { font-size: 17px; color: var(--ink); font-weight: 600 }
 .app b::after { content: " ↗"; font-weight: 400; color: var(--warm) }
 .app span { display: block; margin-top: 2px; text-wrap: balance }
-.demo { justify-content: flex-end }
+.demo { justify-content: flex-end; padding-right: 3px; white-space: nowrap }
 
 @media (max-width: 330px) {
   .app b { font-size: 16px }
@@ -95,10 +82,10 @@ foreignObject > div {
   .demo { font-size: 14px }
 }
 @media (max-width: 129px) {
-  .demo { gap: .15em; white-space: nowrap }
+  .demo { gap: .25em }
 }
 @media (max-width: 88px) { .demo { font-size: 13px } }
-@media (max-width: 80px) {
+@media (max-width: 83px) {
   .demo .short { display: none }
   .demo .tiny { display: inline }
 }
@@ -106,7 +93,6 @@ foreignObject > div {
   .first .long { display: none }
   .first .short { display: inline }
 }
-@media (max-width: 168px) { .nav { font-size: 14px; gap: .28em } }
 </style>
 <foreignObject width="100%" height="100%">
 <div xmlns="http://www.w3.org/1999/xhtml" lang="en" class="first"><span class="long">My first pick · Difficulty <b>100/100</b></span><span class="short">First pick · Difficulty <b>100/100</b></span></div>

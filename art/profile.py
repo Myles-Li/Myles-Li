@@ -13,14 +13,23 @@ WEB = 'https://myles-li.github.io/Myles-Li/'
 GIT = 'https://github.com/Myles-Li'
 ORBIT = 'https://raw.githubusercontent.com/Myles-Li/Myles-Li/orbits/'
 ART = Path(__file__).parent
-STYLE = (ART/'profile.css').read_text(encoding='utf8')
+THEME, STYLES = (ART/'profile.css').read_text(encoding='utf8').split('/* fixed labels */\n')
+LABELS, FLOW = STYLES.split('/* flowing text */\n')
+STYLE = THEME + FLOW
 ARCS = (ART/'transfer.svg').read_text(encoding='utf8').strip()
 JOKE = 'I need someone to Lean on.'
+CAPTION_HEIGHT = 39  # Room for two lines when a phone uses wider glyphs.
+
+def write_svg(name, lang, doc):
+    path = OUT / f'{name}-{lang}.svg'
+    ET.fromstring(doc)
+    path.write_bytes(doc.encode('utf8'))
+    return './'+path.relative_to(ROOT).as_posix()
+
 
 def save(name, lang, kind, height, alt, content):
     # The image takes the width allocated by GitHub, including in the mobile app.
     # A fixed intrinsic height and no viewBox keep glyphs at CSS pixel size.
-    path = OUT / f'{name}-{lang}.svg'
     css = STYLE.split('/* essay */')[0]
     if kind == 'story':
         css = STYLE.split('/* links */')[0] + STYLE.split('/* essay */')[1]
@@ -32,9 +41,7 @@ def save(name, lang, kind, height, alt, content):
 </foreignObject>
 </svg>
 """
-    ET.fromstring(doc)
-    path.write_bytes(doc.encode('utf8'))
-    return './'+path.relative_to(ROOT).as_posix()
+    return write_svg(name, lang, doc)
 
 
 def night_source(src, width, limit=None):
@@ -44,6 +51,47 @@ def night_source(src, width, limit=None):
     if limit:
         media += f' and (max-width: {limit}px)'
     return f'<source media="{media}" width="{width}" srcset="{src}#night">'
+
+
+def anchor(href, src, length, alt, inline=False):
+    align = ' align="absmiddle"' if inline else ''
+    image = f'<img{align} width="{length}" src="{src}" alt="{escape(alt)}">'
+    return f'<a href="{href}"><picture>{night_source(src, length)}{image}</picture></a>'
+
+
+def arrow_path(x, y):
+    return (f'<path d="M{x} {y}l8-8m-6 0h6v6" stroke="var(--warm)" fill="none" '
+            'stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>')
+
+
+def label(name, lang, href, text, width, left, advance):
+    # An anonymous right-aligned flex item can start outside its SVG on phones.
+    # Fit only the label to its allotted space. The arrow is font-independent.
+    inline = name in ('lts', 'attempt')
+    if inline:
+        height, baseline, size, gap = 22, 16, 15, 4
+    elif name == 'all':
+        height, baseline, size, gap = CAPTION_HEIGHT, 25, 15, 6
+    else:
+        height, baseline, size, gap = 36, 18, 14, 6
+    arrow = left + advance + gap
+    if left < 4 or arrow + 8 > width - 4:
+        raise ValueError(f'{name}-{lang} needs more space at the edges')
+    line = ''
+    if name == 'lang':
+        line = '<path d="M.5 5v15" stroke="var(--line)"/>'
+    if inline:
+        line = f'<path d="M0 21.5h{width}" stroke="var(--line)"/>'
+    doc = f"""<svg xmlns="http://www.w3.org/2000/svg" id="night" lang="{lang}" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img">
+<title>{escape(text)}</title>
+<style>{THEME}{LABELS}</style>
+{line}
+<text x="{left}" y="{baseline}" font-size="{size}" textLength="{advance}" lengthAdjust="spacingAndGlyphs">{escape(text)}</text>
+{arrow_path(arrow, baseline-2)}
+</svg>
+"""
+    src = write_svg(name+'-link', lang, doc)
+    return anchor(href, src, width, text, inline)
 
 
 def story(lang):
@@ -108,9 +156,7 @@ def profile(lang):
     def link(name, href, kind, width, height, alt, content):
         src = save(name, lang, kind, height, alt, content)
         length = f'{width}%' if isinstance(width, int) else width
-        align = ' align="absmiddle"' if kind == 'ref' else ''
-        image = f'<img{align} width="{length}" src="{src}" alt="{escape(alt)}">'
-        return f'<a href="{href}"><picture>{night_source(src, length)}{image}</picture></a>'
+        return anchor(href, src, length, alt)
 
     def words(long, short):
         return f'<span class="long">{long}</span><span class="short">{short}</span>'
@@ -120,8 +166,8 @@ def profile(lang):
     live = t('Explore the white hole', '探索白洞')
     switch = t('中文', 'English')
     viewer = WEB + t('', '?lang=zh')
-    nav = link('hole',viewer,'nav hole',t('168','94'),36,live,live+'<i>↗</i>')
-    nav += link('lang',t('./README.zh.md',GIT),'nav lang',t('59','82'),36,switch,switch+'<i>↗</i>')
+    nav = label('hole', lang, viewer, live, *t((168, 6, 137), (94, 11, 56)))
+    nav += label('lang', lang, t('./README.zh.md', GIT), switch, *t((59, 12, 28), (82, 13, 44)))
 
     demo = t('47-second demo','47 秒演示')
     app = t('Offline Japanese flashcards that float over Android apps.',
@@ -131,24 +177,25 @@ def profile(lang):
                   f'<div><b>{app_name}</b><span>{app}</span></div>')
     cijian += link('demo','https://myles-li.github.io/Cijian/','demo',25,78,demo,
                    words(demo,t('47s demo','47 秒演示')) +
-                   f'<span class="tiny">{t("Demo","演示")}</span><i>↗</i>')
+                   f'<span class="tiny">{t("Demo","演示")}</span>'
+                   f'<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10">{arrow_path(1, 9)}</svg>')
 
     caption = t('I’m a Libra. Open the star map to see my pins.', '我是天秤座，点开星图就能看到我的置顶项目。')
     short = t('I’m a Libra. Tap the stars for my pins.', '我是天秤座，点开星图看我的置顶。')
     explore = t('Explore all projects','查看全部项目')
     # Two targets sit together on a wide display and wrap on phones.
-    legend = link('caption',pins,'legend',t('332','340'),37,caption,words(caption,short))
-    legend += link('all',atlas,'all',t('154','129'),37,explore,explore+'<i>↗</i>')
+    legend = link('caption',pins,'legend',t('332','340'),CAPTION_HEIGHT,caption,words(caption,short))
+    legend += label('all', lang, atlas, explore, *t((154, 7, 125), (129, 12, 91)))
 
     essay = story(lang)
     title = t('My first pick · Difficulty <b>100/100</b>', '第一次就挑了道难度 <b>100/100</b> 的题')
-    label = title.replace('<b>', '').replace('</b>', '')
+    summary = title.replace('<b>', '').replace('</b>', '')
     small = t('First pick · Difficulty <b>100/100</b>', '第一题，难度 <b>100/100</b>')
-    fold = save('first', lang, 'first', 26, label, words(title, small))
-    lts = link('lts','https://lefttosolve.com/p/aist-rank-4x4-matrix-multiplication-char0','ref',
-               '104',22,'Left to Solve','Left to Solve<i>↗</i>')
+    fold = save('first', lang, 'first', 26, summary, words(title, small))
+    lts = label('lts', lang, 'https://lefttosolve.com/p/aist-rank-4x4-matrix-multiplication-char0',
+                'Left to Solve', 104, 5, 82)
     attempt = t('My attempt','我的尝试')
-    log = link('attempt',GIT+'/matmul-4x4-rank-41','ref',t('99','80'),22,attempt,attempt+'<i>↗</i>')
+    log = label('attempt', lang, GIT+'/matmul-4x4-rank-41', attempt, *t((99, 5, 77), (80, 4, 60)))
     question = t(f'Can you multiply two 4×4 matrices over the rationals with just 47 multiplications? I picked this {lts} problem for my first serious try at AI for Math. I didn’t solve it. {log}',
                  f'在有理数上，两个 4×4 矩阵相乘，只用 47 次乘法够吗？这是我第一次正式尝试 AI for Math 时从 {lts} 挑的题。我没解出来。{log}')
     suffix = t('','-zh')
@@ -169,7 +216,7 @@ def profile(lang):
 {essay}
 
 <details>
-<summary><picture>{night_source(fold, '91%')}<img align="absmiddle" width="91%" src="{fold}" alt="{label}"></picture></summary>
+<summary><picture>{night_source(fold, '91%')}<img align="absmiddle" width="91%" src="{fold}" alt="{summary}"></picture></summary>
 
 {question}
 

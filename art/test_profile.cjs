@@ -1,0 +1,71 @@
+// Run after python art/profile.py. Needs playwright-core and an installed browser.
+// Usage: node art/test_profile.cjs chrome   (or firefox, webkit, chromium)
+const {readFileSync} = require('node:fs')
+const {join} = require('node:path')
+const assert = require('node:assert/strict')
+const pw = require('playwright-core')
+const root = join(__dirname, '..')
+const assets = []
+for (const lang of ['en', 'zh']) {
+  const md = readFileSync(join(root, lang === 'en' ? 'README.md' : 'README.zh.md'), 'utf8')
+  const tags = [...md.matchAll(/<img[^>]*width="(\d+)" src="\.\/assets\/profile\/([a-z]+-link-(?:en|zh)\.svg)" alt="([^"]+)"/g)]
+  assert.equal(tags.length, 5)
+  for (const [, width, file, label] of tags) {
+    const svg = readFileSync(join(root, 'assets', 'profile', file), 'utf8')
+    assert(svg.includes('width="' + width + '"') && svg.includes('>' + label + '</text>'), file)
+    assets.push({file, svg, width: +width})
+  }
+}
+
+async function test(engine) {
+  const browser = engine === 'chrome' ? await pw.chromium.launch({channel:'chrome'}) : await pw[engine].launch()
+  try {
+    const page = await browser.newPage()
+    const results = await page.evaluate(async assets => {
+      const failures = []
+      let tested = 0
+      const canvas = document.createElement('canvas')
+      const ctx = canvas.getContext('2d', {willReadFrequently:true})
+      for (const {file, svg, width} of assets) {
+        const height = +svg.match(/height="(\d+)"/)[1]
+        for (const font of ['', 'Segoe UI', 'Arial', 'Noto Sans SC', 'Microsoft YaHei UI', 'Verdana']) {
+          const src = font ? svg.replace('</style>', 'text {font-family:"'+font+'",sans-serif}</style>') : svg
+          const image = new Image()
+          image.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(src)
+          await image.decode()
+          for (const scale of [1, 1.5, 2, 3]) {
+            const w = canvas.width = Math.round(width * scale)
+            const h = canvas.height = height * scale
+            ctx.drawImage(image, 0, 0, w, h)
+            const pixels = ctx.getImageData(0, 0, w, h).data
+            let first = w, last = -1, arrow = -1, end = -1
+            // Skip the divider on language switches and the rule under inline links.
+            for (let y=0; y<h-2*scale; ++y) {
+              for (let x=file.startsWith('lang-') ? Math.ceil(2*scale) : 0; x<w; ++x) {
+                const i = 4*(y*w+x)
+                if (pixels[i+3] < 64) continue
+                if (pixels[i] > pixels[i+2] + 25) {
+                  end = Math.max(x,end)
+                  arrow = arrow < 0 ? x : Math.min(x,arrow)
+                } else {
+                  first = Math.min(first,x)
+                  last = Math.max(last,x)
+                }
+              }
+            }
+            ++tested
+            if (last <= first || first < 3*scale || arrow-last < 2*scale || w-end <= 2*scale || end-arrow < 6*scale) {
+              failures.push({file,font,scale,first,last,arrow,end,w})
+            }
+          }
+        }
+      }
+      return {tested, failures}
+    }, assets)
+    console.log(engine, results.tested, 'renders,', results.failures.length, 'failures')
+    assert.equal(results.failures.length, 0, JSON.stringify(results.failures.slice(0, 6)))
+  } finally {
+    await browser.close()
+  }
+}
+test(process.argv[2] || 'chrome').catch(e => {console.error(e);process.exitCode=1})

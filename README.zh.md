@@ -7,7 +7,7 @@
   </a>
 </p>
 
-<p align="center"><a href="https://myles-li.github.io/Myles-Li/?lang=zh"><picture><source media="(prefers-color-scheme: dark)" width="94" srcset="./assets/profile/hole-zh.svg#night"><img width="94" src="./assets/profile/hole-zh.svg" alt="探索白洞"></picture></a><a href="https://github.com/Myles-Li"><picture><source media="(prefers-color-scheme: dark)" width="82" srcset="./assets/profile/lang-zh.svg#night"><img width="82" src="./assets/profile/lang-zh.svg" alt="English"></picture></a></p>
+<p align="center"><a href="https://myles-li.github.io/Myles-Li/?lang=zh"><picture><source media="(prefers-color-scheme: dark)" width="94" srcset="./assets/profile/hole-link-zh.svg#night"><img width="94" src="./assets/profile/hole-link-zh.svg" alt="探索白洞"></picture></a><a href="https://github.com/Myles-Li"><picture><source media="(prefers-color-scheme: dark)" width="82" srcset="./assets/profile/lang-link-zh.svg#night"><img width="82" src="./assets/profile/lang-link-zh.svg" alt="English"></picture></a></p>
 
 <picture>
   <source media="(prefers-color-scheme: dark) and (max-width: 349px)" width="100%" srcset="./assets/profile/story-502-zh.svg#night">
@@ -33,7 +33,7 @@
 <details>
 <summary><picture><source media="(prefers-color-scheme: dark)" width="91%" srcset="./assets/profile/first-zh.svg#night"><img align="absmiddle" width="91%" src="./assets/profile/first-zh.svg" alt="第一次就挑了道难度 100/100 的题"></picture></summary>
 
-在有理数上，两个 4×4 矩阵相乘，只用 47 次乘法够吗？这是我第一次正式尝试 AI for Math 时从 <a href="https://lefttosolve.com/p/aist-rank-4x4-matrix-multiplication-char0"><picture><source media="(prefers-color-scheme: dark)" width="104" srcset="./assets/profile/lts-zh.svg#night"><img align="absmiddle" width="104" src="./assets/profile/lts-zh.svg" alt="Left to Solve"></picture></a> 挑的题。我没解出来。<a href="https://github.com/Myles-Li/matmul-4x4-rank-41"><picture><source media="(prefers-color-scheme: dark)" width="80" srcset="./assets/profile/attempt-zh.svg#night"><img align="absmiddle" width="80" src="./assets/profile/attempt-zh.svg" alt="我的尝试"></picture></a>
+在有理数上，两个 4×4 矩阵相乘，只用 47 次乘法够吗？这是我第一次正式尝试 AI for Math 时从 <a href="https://lefttosolve.com/p/aist-rank-4x4-matrix-multiplication-char0"><picture><source media="(prefers-color-scheme: dark)" width="104" srcset="./assets/profile/lts-link-zh.svg#night"><img align="absmiddle" width="104" src="./assets/profile/lts-link-zh.svg" alt="Left to Solve"></picture></a> 挑的题。我没解出来。<a href="https://github.com/Myles-Li/matmul-4x4-rank-41"><picture><source media="(prefers-color-scheme: dark)" width="80" srcset="./assets/profile/attempt-link-zh.svg#night"><img align="absmiddle" width="80" src="./assets/profile/attempt-link-zh.svg" alt="我的尝试"></picture></a>
 
 </details>
 
@@ -46,4 +46,4 @@
   </picture>
 </a>
 
-<p align="center"><a href="https://myles-li.github.io/Myles-Li/atlas.html?lang=zh&amp;pins=1"><picture><source media="(prefers-color-scheme: dark)" width="340" srcset="./assets/profile/caption-zh.svg#night"><img width="340" src="./assets/profile/caption-zh.svg" alt="我是天秤座，点开星图就能看到我的置顶项目。"></picture></a><a href="https://myles-li.github.io/Myles-Li/atlas.html?lang=zh"><picture><source media="(prefers-color-scheme: dark)" width="129" srcset="./assets/profile/all-zh.svg#night"><img width="129" src="./assets/profile/all-zh.svg" alt="查看全部项目"></picture></a></p>
+<p align="center"><a href="https://myles-li.github.io/Myles-Li/atlas.html?lang=zh&amp;pins=1"><picture><source media="(prefers-color-scheme: dark)" width="340" srcset="./assets/profile/caption-zh.svg#night"><img width="340" src="./assets/profile/caption-zh.svg" alt="我是天秤座，点开星图就能看到我的置顶项目。"></picture></a><a href="https://myles-li.github.io/Myles-Li/atlas.html?lang=zh"><picture><source media="(prefers-color-scheme: dark)" width="129" srcset="./assets/profile/all-link-zh.svg#night"><img width="129" src="./assets/profile/all-link-zh.svg" alt="查看全部项目"></picture></a></p>

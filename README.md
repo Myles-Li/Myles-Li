@@ -7,7 +7,7 @@
   </a>
 </p>
 
-<p align="center"><a href="https://myles-li.github.io/Myles-Li/"><picture><source media="(prefers-color-scheme: dark)" width="168" srcset="./assets/profile/hole-en.svg#night"><img width="168" src="./assets/profile/hole-en.svg" alt="Explore the white hole"></picture></a><a href="./README.zh.md"><picture><source media="(prefers-color-scheme: dark)" width="59" srcset="./assets/profile/lang-en.svg#night"><img width="59" src="./assets/profile/lang-en.svg" alt="中文"></picture></a></p>
+<p align="center"><a href="https://myles-li.github.io/Myles-Li/"><picture><source media="(prefers-color-scheme: dark)" width="168" srcset="./assets/profile/hole-link-en.svg#night"><img width="168" src="./assets/profile/hole-link-en.svg" alt="Explore the white hole"></picture></a><a href="./README.zh.md"><picture><source media="(prefers-color-scheme: dark)" width="59" srcset="./assets/profile/lang-link-en.svg#night"><img width="59" src="./assets/profile/lang-link-en.svg" alt="中文"></picture></a></p>
 
 <picture>
   <source media="(prefers-color-scheme: dark) and (max-width: 349px)" width="100%" srcset="./assets/profile/story-628-en.svg#night">
@@ -41,7 +41,7 @@
 <details>
 <summary><picture><source media="(prefers-color-scheme: dark)" width="91%" srcset="./assets/profile/first-en.svg#night"><img align="absmiddle" width="91%" src="./assets/profile/first-en.svg" alt="My first pick · Difficulty 100/100"></picture></summary>
 
-Can you multiply two 4×4 matrices over the rationals with just 47 multiplications? I picked this <a href="https://lefttosolve.com/p/aist-rank-4x4-matrix-multiplication-char0"><picture><source media="(prefers-color-scheme: dark)" width="104" srcset="./assets/profile/lts-en.svg#night"><img align="absmiddle" width="104" src="./assets/profile/lts-en.svg" alt="Left to Solve"></picture></a> problem for my first serious try at AI for Math. I didn’t solve it. <a href="https://github.com/Myles-Li/matmul-4x4-rank-41"><picture><source media="(prefers-color-scheme: dark)" width="99" srcset="./assets/profile/attempt-en.svg#night"><img align="absmiddle" width="99" src="./assets/profile/attempt-en.svg" alt="My attempt"></picture></a>
+Can you multiply two 4×4 matrices over the rationals with just 47 multiplications? I picked this <a href="https://lefttosolve.com/p/aist-rank-4x4-matrix-multiplication-char0"><picture><source media="(prefers-color-scheme: dark)" width="104" srcset="./assets/profile/lts-link-en.svg#night"><img align="absmiddle" width="104" src="./assets/profile/lts-link-en.svg" alt="Left to Solve"></picture></a> problem for my first serious try at AI for Math. I didn’t solve it. <a href="https://github.com/Myles-Li/matmul-4x4-rank-41"><picture><source media="(prefers-color-scheme: dark)" width="99" srcset="./assets/profile/attempt-link-en.svg#night"><img align="absmiddle" width="99" src="./assets/profile/attempt-link-en.svg" alt="My attempt"></picture></a>
 
 </details>
 
@@ -54,4 +54,4 @@ Can you multiply two 4×4 matrices over the rationals with just 47 multiplicatio
   </picture>
 </a>
 
-<p align="center"><a href="https://myles-li.github.io/Myles-Li/atlas.html?pins=1"><picture><source media="(prefers-color-scheme: dark)" width="332" srcset="./assets/profile/caption-en.svg#night"><img width="332" src="./assets/profile/caption-en.svg" alt="I’m a Libra. Open the star map to see my pins."></picture></a><a href="https://myles-li.github.io/Myles-Li/atlas.html"><picture><source media="(prefers-color-scheme: dark)" width="154" srcset="./assets/profile/all-en.svg#night"><img width="154" src="./assets/profile/all-en.svg" alt="Explore all projects"></picture></a></p>
+<p align="center"><a href="https://myles-li.github.io/Myles-Li/atlas.html?pins=1"><picture><source media="(prefers-color-scheme: dark)" width="332" srcset="./assets/profile/caption-en.svg#night"><img width="332" src="./assets/profile/caption-en.svg" alt="I’m a Libra. Open the star map to see my pins."></picture></a><a href="https://myles-li.github.io/Myles-Li/atlas.html"><picture><source media="(prefers-color-scheme: dark)" width="154" srcset="./assets/profile/all-link-en.svg#night"><img width="154" src="./assets/profile/all-link-en.svg" alt="Explore all projects"></picture></a></p>
