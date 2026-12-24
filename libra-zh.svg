@@ -386,163 +386,168 @@ svg[lang="zh"] text:not(.title){font-family:SourceSerif,LibraCaption,'Songti SC'
 <text x="53" y="137" text-anchor="start" font-size="63" class="title" letter-spacing="13">LIBRA</text>
 <path transform="translate(277 102)" d="M-7 7L7 -7M-5 -7H7V5" fill="none" stroke="#ffcfaa" stroke-width="1.65"/>
 <text x="56" y="187" text-anchor="start" font-size="24" class="ice number" letter-spacing="0">29 个项目</text><g transform="translate(208.6 178.2) scale(1.000)"><title>收到 4 个星标</title><path class="marker" d="M0-11 3-3.8 10.6-3.3 4.6 1.8 6.5 9 0 5.1 -6.5 9 -4.6 1.8 -10.6-3.3 -3-3.8Z"/></g><text x="230.4" y="187" text-anchor="start" font-size="24" class="gold number" letter-spacing="0">4</text>
-<text x="56" y="361" text-anchor="start" font-size="21" class="ice" letter-spacing="0">近 8 周贡献 202 次</text>
-<text x="944" y="361" text-anchor="end" font-size="20" class="note meta" letter-spacing="0">最长连续 4 天</text>
+<text x="56" y="361" text-anchor="start" font-size="21" class="ice" letter-spacing="0">近 8 周贡献 204 次</text>
+<text x="944" y="361" text-anchor="end" font-size="20" class="note meta" letter-spacing="0">最长连续 5 天</text>
 <path d="M56 434H944" stroke="#384a63"/>
-<g class="day" transform="translate(56.0 434)"><title>2026-10-29 · 0</title>
+<g class="day" transform="translate(56.0 434)"><title>2026-10-30 · 0</title>
 <circle r="1.6" fill="#8291aa"/>
 </g>
-<g class="day" transform="translate(72.1 434)"><title>2026-10-30 · 0</title>
+<g class="day" transform="translate(72.1 434)"><title>2026-10-31 · 0</title>
 </g>
-<g class="day" transform="translate(88.3 434)"><title>2026-10-31 · 0</title>
-</g>
-<g class="day" transform="translate(104.4 432.7)"><title>2026-11-01 · 1</title>
+<g class="day" transform="translate(88.3 432.7)"><title>2026-11-01 · 1</title>
 <rect x="-1.25" width="2.5" height="1.3" fill="url(#beam)"/>
 <circle r="1.65" fill="#cbe2ff"/>
 </g>
-<g class="day" transform="translate(120.6 434)"><title>2026-11-02 · 0</title>
+<g class="day" transform="translate(104.4 434)"><title>2026-11-02 · 0</title>
 </g>
-<g class="day" transform="translate(136.7 427.5)"><title>2026-11-03 · 5</title>
+<g class="day" transform="translate(120.6 427.5)"><title>2026-11-03 · 5</title>
 <rect x="-1.25" width="2.5" height="6.5" fill="url(#beam)"/>
 <circle r="1.65" fill="#cbe2ff"/>
 </g>
-<g class="day" transform="translate(152.9 434)"><title>2026-11-04 · 0</title>
+<g class="day" transform="translate(136.7 434)"><title>2026-11-04 · 0</title>
 </g>
-<g class="day" transform="translate(169.0 430.1)"><title>2026-11-05 · 3</title>
+<g class="day" transform="translate(152.9 430.1)"><title>2026-11-05 · 3</title>
 <rect x="-1.25" width="2.5" height="3.9" fill="url(#beam)"/>
 <circle r="1.65" fill="#cbe2ff"/>
 </g>
-<g class="day" transform="translate(185.2 434)"><title>2026-11-06 · 0</title>
+<g class="day" transform="translate(169.0 434)"><title>2026-11-06 · 0</title>
+<circle r="1.6" fill="#8291aa"/>
 </g>
-<g class="day" transform="translate(201.3 427.5)"><title>2026-11-07 · 5</title>
+<g class="day" transform="translate(185.2 427.5)"><title>2026-11-07 · 5</title>
 <rect x="-1.25" width="2.5" height="6.5" fill="url(#beam)"/>
 <circle r="1.65" fill="#cbe2ff"/>
 </g>
-<g class="day" transform="translate(217.5 434)"><title>2026-11-08 · 0</title>
+<g class="day" transform="translate(201.3 434)"><title>2026-11-08 · 0</title>
 </g>
-<g class="day" transform="translate(233.6 434)"><title>2026-11-09 · 0</title>
+<g class="day" transform="translate(217.5 434)"><title>2026-11-09 · 0</title>
 </g>
-<g class="day" transform="translate(249.7 434)"><title>2026-11-10 · 0</title>
+<g class="day" transform="translate(233.6 434)"><title>2026-11-10 · 0</title>
 </g>
-<g class="day" transform="translate(265.9 434)"><title>2026-11-11 · 0</title>
+<g class="day" transform="translate(249.7 434)"><title>2026-11-11 · 0</title>
 </g>
-<g class="day" transform="translate(282.0 434)"><title>2026-11-12 · 0</title>
+<g class="day" transform="translate(265.9 434)"><title>2026-11-12 · 0</title>
+</g>
+<g class="day" transform="translate(282.0 434)"><title>2026-11-13 · 0</title>
 <circle r="1.6" fill="#8291aa"/>
 </g>
-<g class="day" transform="translate(298.2 434)"><title>2026-11-13 · 0</title>
+<g class="day" transform="translate(298.2 434)"><title>2026-11-14 · 0</title>
 </g>
-<g class="day" transform="translate(314.3 434)"><title>2026-11-14 · 0</title>
+<g class="day" transform="translate(314.3 434)"><title>2026-11-15 · 0</title>
 </g>
-<g class="day" transform="translate(330.5 434)"><title>2026-11-15 · 0</title>
+<g class="day" transform="translate(330.5 434)"><title>2026-11-16 · 0</title>
 </g>
-<g class="day" transform="translate(346.6 434)"><title>2026-11-16 · 0</title>
+<g class="day" transform="translate(346.6 434)"><title>2026-11-17 · 0</title>
 </g>
-<g class="day" transform="translate(362.8 434)"><title>2026-11-17 · 0</title>
+<g class="day" transform="translate(362.8 434)"><title>2026-11-18 · 0</title>
 </g>
-<g class="day" transform="translate(378.9 434)"><title>2026-11-18 · 0</title>
+<g class="day" transform="translate(378.9 434)"><title>2026-11-19 · 0</title>
 </g>
-<g class="day" transform="translate(395.1 434)"><title>2026-11-19 · 0</title>
+<g class="day" transform="translate(395.1 434)"><title>2026-11-20 · 0</title>
 <circle r="1.6" fill="#8291aa"/>
 </g>
-<g class="day" transform="translate(411.2 434)"><title>2026-11-20 · 0</title>
+<g class="day" transform="translate(411.2 434)"><title>2026-11-21 · 0</title>
 </g>
-<g class="day" transform="translate(427.3 434)"><title>2026-11-21 · 0</title>
+<g class="day" transform="translate(427.3 434)"><title>2026-11-22 · 0</title>
 </g>
-<g class="day" transform="translate(443.5 434)"><title>2026-11-22 · 0</title>
-</g>
-<g class="day" transform="translate(459.6 431.4)"><title>2026-11-23 · 2</title>
+<g class="day" transform="translate(443.5 431.4)"><title>2026-11-23 · 2</title>
 <rect x="-1.25" width="2.5" height="2.6" fill="url(#beam)"/>
 <circle r="1.65" fill="#cbe2ff"/>
 </g>
-<g class="day" transform="translate(475.8 432.7)"><title>2026-11-24 · 1</title>
+<g class="day" transform="translate(459.6 432.7)"><title>2026-11-24 · 1</title>
 <rect x="-1.25" width="2.5" height="1.3" fill="url(#beam)"/>
 <circle r="1.65" fill="#cbe2ff"/>
 </g>
-<g class="day" transform="translate(491.9 400.1)"><title>2026-11-25 · 26</title>
+<g class="day" transform="translate(475.8 400.1)"><title>2026-11-25 · 26</title>
 <rect x="-1.25" width="2.5" height="33.9" fill="url(#beam)"/>
 <circle r="1.65" fill="#cbe2ff"/>
 </g>
-<g class="day" transform="translate(508.1 401.4)"><title>2026-11-26 · 25</title>
+<g class="day" transform="translate(491.9 401.4)"><title>2026-11-26 · 25</title>
 <rect x="-1.25" width="2.5" height="32.6" fill="url(#beam)"/>
 <circle r="1.65" fill="#cbe2ff"/>
 </g>
-<g class="day" transform="translate(524.2 434)"><title>2026-11-27 · 0</title>
+<g class="day" transform="translate(508.1 434)"><title>2026-11-27 · 0</title>
+<circle r="1.6" fill="#8291aa"/>
 </g>
-<g class="day" transform="translate(540.4 434)"><title>2026-11-28 · 0</title>
+<g class="day" transform="translate(524.2 434)"><title>2026-11-28 · 0</title>
 </g>
-<g class="day" transform="translate(556.5 434)"><title>2026-11-29 · 0</title>
+<g class="day" transform="translate(540.4 434)"><title>2026-11-29 · 0</title>
 </g>
-<g class="day" transform="translate(572.7 434)"><title>2026-11-30 · 0</title>
+<g class="day" transform="translate(556.5 434)"><title>2026-11-30 · 0</title>
 </g>
-<g class="day" transform="translate(588.8 434)"><title>2026-12-01 · 0</title>
+<g class="day" transform="translate(572.7 434)"><title>2026-12-01 · 0</title>
 </g>
-<g class="day" transform="translate(604.9 434)"><title>2026-12-02 · 0</title>
+<g class="day" transform="translate(588.8 434)"><title>2026-12-02 · 0</title>
 </g>
-<g class="day" transform="translate(621.1 431.4)"><title>2026-12-03 · 2</title>
+<g class="day" transform="translate(604.9 431.4)"><title>2026-12-03 · 2</title>
 <rect x="-1.25" width="2.5" height="2.6" fill="url(#beam)"/>
 <circle r="1.65" fill="#cbe2ff"/>
 </g>
-<g class="day" transform="translate(637.2 434)"><title>2026-12-04 · 0</title>
+<g class="day" transform="translate(621.1 434)"><title>2026-12-04 · 0</title>
+<circle r="1.6" fill="#8291aa"/>
 </g>
-<g class="day" transform="translate(653.4 432.7)"><title>2026-12-05 · 1</title>
+<g class="day" transform="translate(637.2 432.7)"><title>2026-12-05 · 1</title>
 <rect x="-1.25" width="2.5" height="1.3" fill="url(#beam)"/>
 <circle r="1.65" fill="#cbe2ff"/>
 </g>
-<g class="day" transform="translate(669.5 434)"><title>2026-12-06 · 0</title>
+<g class="day" transform="translate(653.4 434)"><title>2026-12-06 · 0</title>
 </g>
-<g class="day" transform="translate(685.7 434)"><title>2026-12-07 · 0</title>
+<g class="day" transform="translate(669.5 434)"><title>2026-12-07 · 0</title>
 </g>
-<g class="day" transform="translate(701.8 434)"><title>2026-12-08 · 0</title>
+<g class="day" transform="translate(685.7 434)"><title>2026-12-08 · 0</title>
 </g>
-<g class="day" transform="translate(718.0 434)"><title>2026-12-09 · 0</title>
+<g class="day" transform="translate(701.8 434)"><title>2026-12-09 · 0</title>
 </g>
-<g class="day" transform="translate(734.1 434)"><title>2026-12-10 · 0</title>
+<g class="day" transform="translate(718.0 434)"><title>2026-12-10 · 0</title>
+</g>
+<g class="day" transform="translate(734.1 434)"><title>2026-12-11 · 0</title>
 <circle r="1.6" fill="#8291aa"/>
 </g>
-<g class="day" transform="translate(750.3 434)"><title>2026-12-11 · 0</title>
+<g class="day" transform="translate(750.3 434)"><title>2026-12-12 · 0</title>
 </g>
-<g class="day" transform="translate(766.4 434)"><title>2026-12-12 · 0</title>
-</g>
-<g class="day" transform="translate(782.5 431.4)"><title>2026-12-13 · 2</title>
+<g class="day" transform="translate(766.4 431.4)"><title>2026-12-13 · 2</title>
 <rect x="-1.25" width="2.5" height="2.6" fill="url(#beam)"/>
 <circle r="1.65" fill="#cbe2ff"/>
 </g>
-<g class="day" transform="translate(798.7 426.2)"><title>2026-12-14 · 6</title>
+<g class="day" transform="translate(782.5 426.2)"><title>2026-12-14 · 6</title>
 <rect x="-1.25" width="2.5" height="7.8" fill="url(#beam)"/>
 <circle r="1.65" fill="#cbe2ff"/>
 </g>
-<g class="day" transform="translate(814.8 434)"><title>2026-12-15 · 0</title>
+<g class="day" transform="translate(798.7 434)"><title>2026-12-15 · 0</title>
 </g>
-<g class="day" transform="translate(831.0 430.1)"><title>2026-12-16 · 3</title>
+<g class="day" transform="translate(814.8 430.1)"><title>2026-12-16 · 3</title>
 <rect x="-1.25" width="2.5" height="3.9" fill="url(#beam)"/>
 <circle r="1.65" fill="#cbe2ff"/>
 </g>
-<g class="day" transform="translate(847.1 417.0)"><title>2026-12-17 · 13</title>
+<g class="day" transform="translate(831.0 417.0)"><title>2026-12-17 · 13</title>
 <rect x="-1.25" width="2.5" height="17.0" fill="url(#beam)"/>
 <circle r="1.65" fill="#cbe2ff"/>
 </g>
-<g class="day" transform="translate(863.3 401.4)"><title>2026-12-18 · 25</title>
+<g class="day" transform="translate(847.1 401.4)"><title>2026-12-18 · 25</title>
 <rect x="-1.25" width="2.5" height="32.6" fill="url(#beam)"/>
 <circle r="1.65" fill="#cbe2ff"/>
 </g>
-<g class="day" transform="translate(879.4 434)"><title>2026-12-19 · 0</title>
+<g class="day" transform="translate(863.3 434)"><title>2026-12-19 · 0</title>
 </g>
-<g class="day" transform="translate(895.6 415.7)"><title>2026-12-20 · 14</title>
+<g class="day" transform="translate(879.4 415.7)"><title>2026-12-20 · 14</title>
 <rect x="-1.25" width="2.5" height="18.3" fill="url(#beam)"/>
 <circle r="1.65" fill="#cbe2ff"/>
 </g>
-<g class="day" transform="translate(911.7 431.4)"><title>2026-12-21 · 2</title>
+<g class="day" transform="translate(895.6 431.4)"><title>2026-12-21 · 2</title>
 <rect x="-1.25" width="2.5" height="2.6" fill="url(#beam)"/>
 <circle r="1.65" fill="#cbe2ff"/>
 </g>
-<g class="day" transform="translate(927.9 387.0)"><title>2026-12-22 · 36</title>
+<g class="day" transform="translate(911.7 387.0)"><title>2026-12-22 · 36</title>
 <rect x="-1.25" width="2.5" height="47.0" fill="url(#beam)"/>
 <circle r="9" fill="url(#ember)"/><use xlink:href="#flare" transform="scale(.32)"/>
 </g>
-<g class="day" transform="translate(944.0 394.8)"><title>2026-12-23 · 30</title>
+<g class="day" transform="translate(927.9 394.8)"><title>2026-12-23 · 30</title>
 <rect x="-1.25" width="2.5" height="39.2" fill="url(#beam)"/>
 <circle r="1.65" fill="#cbe2ff"/>
 </g>
-<text x="56" y="465" text-anchor="start" font-size="18" class="meta" letter-spacing="0">10 月 29 日</text>
-<text x="944" y="465" text-anchor="end" font-size="18" class="meta" letter-spacing="0">12 月 23 日</text>
+<g class="day" transform="translate(944.0 431.4)"><title>2026-12-24 · 2</title>
+<rect x="-1.25" width="2.5" height="2.6" fill="url(#beam)"/>
+<circle r="1.65" fill="#cbe2ff"/>
+</g>
+<text x="56" y="465" text-anchor="start" font-size="18" class="meta" letter-spacing="0">10 月 30 日</text>
+<text x="944" y="465" text-anchor="end" font-size="18" class="meta" letter-spacing="0">12 月 24 日</text>
 </svg>
