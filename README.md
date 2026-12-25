@@ -2,16 +2,17 @@
 
 [中文](README.zh.md) · [Explore Libra](https://myles-li.github.io/Myles-Li/atlas.html)
 
-[![204 · 2026-10-30 – 2026-12-24](libra.svg)](https://myles-li.github.io/Myles-Li/atlas.html)
+[![206 · 2026-10-31 – 2026-12-25](libra.svg)](https://myles-li.github.io/Myles-Li/atlas.html)
 
 The brightest stars in Libra show my pinned projects in GitHub order. Each ray shows a day with contributions in the last eight weeks. Taller rays mean more contributions. Gold marks the first and last days to reach the peak.
 
 Stars received and primary language counts cover my public projects, excluding forks and the profile repository. The calendar comes from my public GitHub profile. Sorted by latest push, in UTC+9.
 
-Projects by primary language  ·  Lean 12  ·  Python 10  ·  TeX 6  ·  Java 1
+Projects by primary language  ·  Lean 13  ·  Python 10  ·  TeX 6  ·  Java 1
 
 | Project | Pin | Stars | Primary language | Last push |
 | --- | --- | ---: | --- | --- |
+| [loopover-5x5](https://github.com/Myles-Li/loopover-5x5) |  | 0 | Lean | 2026-12-26 00:07 |
 | [loopover-nrg-4x4](https://github.com/Myles-Li/loopover-nrg-4x4) |  | 0 | Lean | 2026-12-24 04:39 |
 | [softmax-branch-survival](https://github.com/Myles-Li/softmax-branch-survival) |  | 0 | Lean | 2026-12-24 02:43 |
 | [matmul-4x4-rank-41](https://github.com/Myles-Li/matmul-4x4-rank-41) | β | 1 | Lean | 2026-12-23 18:56 |

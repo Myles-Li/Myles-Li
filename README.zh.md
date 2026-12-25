@@ -2,16 +2,17 @@
 
 [English](README.md) · [探索天秤座](https://myles-li.github.io/Myles-Li/atlas.html?lang=zh)
 
-[![204 · 2026-10-30 – 2026-12-24](libra-zh.svg)](https://myles-li.github.io/Myles-Li/atlas.html?lang=zh)
+[![206 · 2026-10-31 – 2026-12-25](libra-zh.svg)](https://myles-li.github.io/Myles-Li/atlas.html?lang=zh)
 
 天秤座的亮星按 GitHub 置顶顺序分配。下方每条光线代表近八周内有贡献的一天，越高代表贡献越多。金色标出贡献数达到峰值的首日和末日。
 
 星标和主要语言按公开项目统计，排除 fork 和主页仓库。贡献数据取自 GitHub 公开日历。项目按最近推送时间排列，时区为 UTC+9。
 
-按主要语言统计项目数  ·  Lean 12  ·  Python 10  ·  TeX 6  ·  Java 1
+按主要语言统计项目数  ·  Lean 13  ·  Python 10  ·  TeX 6  ·  Java 1
 
 | 项目 | 置顶星位 | 星标 | 主要语言 | 最近推送 |
 | --- | --- | ---: | --- | --- |
+| [loopover-5x5](https://github.com/Myles-Li/loopover-5x5) |  | 0 | Lean | 2026-12-26 00:07 |
 | [loopover-nrg-4x4](https://github.com/Myles-Li/loopover-nrg-4x4) |  | 0 | Lean | 2026-12-24 04:39 |
 | [softmax-branch-survival](https://github.com/Myles-Li/softmax-branch-survival) |  | 0 | Lean | 2026-12-24 02:43 |
 | [matmul-4x4-rank-41](https://github.com/Myles-Li/matmul-4x4-rank-41) | β | 1 | Lean | 2026-12-23 18:56 |

@@ -1,5 +1,14 @@
 [
   {
+    "name": "loopover-5x5",
+    "language": "Lean",
+    "stars": 0,
+    "pushed": "2026-12-25T15:07:27Z",
+    "description": "The 5×5 Loopover transpose takes 27 unit slides. A computer-assisted lower bound on the diameter, with a preprint, Lean 4 proofs and two C++ searches.",
+    "x": 70,
+    "y": 265
+  },
+  {
     "name": "loopover-nrg-4x4",
     "language": "Lean",
     "stars": 0,
