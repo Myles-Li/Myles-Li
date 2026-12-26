@@ -1,8 +1,17 @@
 [
   {
-    "name": "loopover-5x5",
+    "name": "puzzle-distance-complexity",
     "language": "Lean",
     "stars": 0,
+    "pushed": "2026-12-26T16:51:47Z",
+    "description": "Sliding tiles and Loopover: shortest solutions, optimality and worst-case distance. Bilingual preprints and Lean proofs.",
+    "x": 584,
+    "y": 129
+  },
+  {
+    "name": "loopover-5x5",
+    "language": "Lean",
+    "stars": 1,
     "pushed": "2026-12-25T15:07:27Z",
     "description": "The 5×5 Loopover transpose takes 27 unit slides. A computer-assisted lower bound on the diameter, with a preprint, Lean 4 proofs and two C++ searches.",
     "x": 70,
@@ -43,8 +52,8 @@
     "stars": 0,
     "pushed": "2026-12-23T09:55:31Z",
     "description": "How much can previous answers help when estimating a weighted mean? Minimax bounds for unbiased adaptive and fixed sampling under a hard query budget, with Lean proofs and exact certificates.",
-    "x": 563,
-    "y": 98
+    "x": 177,
+    "y": 111
   },
   {
     "name": "moe-placement-regret",
@@ -128,8 +137,8 @@
     "stars": 0,
     "pushed": "2026-12-23T09:50:50Z",
     "description": "Minimax pair-audit bounds for counting sources from noisy links, with Lean proofs of the adaptive testing reduction and reproducible text experiments.",
-    "x": 604,
-    "y": 167
+    "x": 261,
+    "y": 43
   },
   {
     "name": "shared-softmax-kl",
