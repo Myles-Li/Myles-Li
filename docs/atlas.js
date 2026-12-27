@@ -96,7 +96,8 @@ function update(){
   }
   el('selection').hidden=!shown.length
   el('random').hidden=shown.length<2
-  if(!shown.length)el('list').textContent=t('No matching projects','没有匹配项目')
+  if(!shown.length)el('list').textContent=onlyPins && !all.some(p=>p.pin)
+    ? t('No pinned projects','暂无置顶项目') : t('No matching projects','没有匹配项目')
   const stars=shown.reduce((s,p)=>s+p.stars,0)
   const section=onlyPins?t(' pinned project',' 个置顶项目'):t(' public project',' 个公开项目')
   const projects=document.createElement('span')
@@ -122,7 +123,7 @@ async function load(){
   if(!all.length)throw Error()
   el('language').add(new Option(t('All languages','全部语言'),''))
   for(const lang of [...new Set(all.map(p=>p.language))].sort())el('language').add(new Option(lang+' · '+all.filter(p=>p.language===lang).length,lang))
-  if(params.get('pins')==='1' && all.some(p=>p.pin))el('pins').setAttribute('aria-pressed','true')
+  if(params.get('pins')==='1')el('pins').setAttribute('aria-pressed','true')
   current=all.find(p=>p.name===location.hash.slice(1))
   plot()
   update()

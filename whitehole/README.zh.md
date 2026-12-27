@@ -22,4 +22,6 @@
 
 我是天秤座，就把 GitHub 上的置顶项目放到了星座里。点开[完整星图](https://myles-li.github.io/Myles-Li/atlas.html?lang=zh)，每一颗星都可以选。五角星旁的数字是公开项目收到的 GitHub 星标总数，光柱记录最近八周每天的贡献次数。
 
+[自动更新](https://github.com/Myles-Li/Myles-Li/actions/workflows/observatory.yml)设为每 5 分钟检查一次公开置顶。换项目或调整顺序后，星图会重新生成。每小时还会更新项目、星标和贡献统计。任务排队和图片缓存可能让新图晚些显示。
+
 左下方的蓝色星球由程序生成。地平线、云层和夜面的灯光都是想象中的景色。想看生成方法，可以打开[宽屏版](../art/sky.cjs)、[手机版](../art/horizon.cjs)和[星图脚本](../art/observatory.py)。星位来源、字体许可和复现步骤见[英文说明](README.md#libra)。

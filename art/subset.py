@@ -10,7 +10,7 @@ from fontTools.varLib.instancer import instantiateVariableFont
 from fontTools.ttLib import TTFont
 
 TARGET = Path(__file__).resolve().parents[1] / 'docs'
-CHARS = ('词间矩阵乘法合并采样部署首符号记忆'
+CHARS = ('词间矩阵乘法合并采样部署首符号记忆黑洞阴影猜想'
          '天秤座项目收到个星标查看置顶近周贡献次最长连续天月日'
          '最近八活跃共连续纪录记录公开收藏点亮中文名称星图探索项目集')
 

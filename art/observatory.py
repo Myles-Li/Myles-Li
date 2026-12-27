@@ -1,4 +1,5 @@
 """Build a public-only, self-contained activity chart and project index."""
+import argparse
 import base64
 import json
 import random
@@ -113,6 +114,10 @@ def coordinates(star):
 
 
 def arrange(projects, names):
+    # A previously pinned project may now be an ordinary star, or move slots.
+    for project in projects:
+        project.pop('pin', None)
+        project.pop('star', None)
     by_name = {f"{OWNER}/{p['name']}".lower(): p for p in projects}
     coords = list(map(coordinates, LIBRA))
     assigned = [by_name[n.lower()] for n in names if n.lower() in by_name][:6]
@@ -135,7 +140,30 @@ def arrange(projects, names):
         coords.append(point)
 
 
-def snapshot():
+def pin_order(projects):
+    # The catalog itself is sorted by push date, not by the profile's order.
+    pins = (p for p in projects if 'pin' in p)
+    return [p['name'] for p in sorted(pins, key=lambda p: p['pin'])]
+
+
+def pins_unchanged(names):
+    # Compare with the published branch via the API, not a cached image URL.
+    url = f'https://api.github.com/repos/{OWNER}/{OWNER}/contents/catalog.json?ref=orbits'
+    try:
+        blob = json.loads(fetch(url))
+        previous = json.loads(base64.b64decode(blob['content']))
+        ordered = [f'{OWNER}/{name}' for name in pin_order(previous)]
+    except (URLError, TimeoutError, KeyError, TypeError, ValueError):
+        # A first run, unavailable index or a new format needs a full refresh.
+        return False
+    return names == ordered
+
+
+def snapshot(names=None):
+    # Fetch pins before paging through repositories so a new pin cannot be
+    # paired with a catalog fetched before the repository was created.
+    if names is None:
+        names = pinned()
     projects = []
     for page in range(1, 101):
         batch = json.loads(fetch(f'https://api.github.com/users/{OWNER}/repos?type=owner&per_page=100&page={page}'))
@@ -150,7 +178,8 @@ def snapshot():
         if len(batch) < 100:
             break
     projects.sort(key=lambda x: x['pushed'], reverse=True)
-    arrange(projects, pinned())
+    arrange(projects, names)
+    print('Public pins in display order:', ', '.join(pin_order(projects)) or '(none)')
     cal = Calendar()
     cal.feed(fetch(f'https://github.com/users/{OWNER}/contributions'))
     end = max(cal.days)
@@ -220,6 +249,9 @@ def label(x,y,value,size=18,kind='',anchor='start',space=0):
 def caption(name, zh=False):
     # Optional display titles. Placement and links always come from the current pins.
     titles = {
+        'kerr-shadow-geometry': ('Kerr shadow', 'Kerr 黑洞阴影'),
+        'jr313-lean': ('JR 3.13', 'JR 猜想 3.13'),
+        'loopover-nrg-4x4': ('Loopover NRG', 'Loopover NRG'),
         'Cijian': ('Cijian', '词间'),
         'matmul-4x4-rank-41': ('4×4 matrices', '4×4 矩阵乘法'),
         'lora-merge-capacity': ('LoRA merging', 'LoRA 合并'),
@@ -457,8 +489,12 @@ def index(projects, days, counts, zh):
     return '\n'.join(lines)+'\n'
 
 
-def main():
-    projects,days,counts = snapshot()
+def main(if_pins_changed=False):
+    names = pinned()
+    if if_pins_changed and pins_unchanged(names):
+        print('Public pins and order are unchanged. Skipping the redraw.')
+        return
+    projects,days,counts = snapshot(names)
     OUT.mkdir(exist_ok=True)
     def save(name,content):
         (OUT/name).write_text(content,encoding='utf8')
@@ -474,4 +510,7 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--if-pins-changed', action='store_true',
+                        help='Skip rendering when the published pins still match GitHub.')
+    main(**vars(parser.parse_args()))

@@ -1,5 +1,9 @@
 """Offline checks for pin changes, day counts and layout variants."""
+import base64
 from datetime import date, timedelta
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 from xml.etree import ElementTree
@@ -7,6 +11,49 @@ import observatory as sky
 
 
 class AtlasTests(unittest.TestCase):
+    def test_pin_poll_compares_order_and_skips_unchanged_catalog(self):
+        projects = [dict(name='a', pin=2), dict(name='c'), dict(name='b', pin=1)]
+        encoded = base64.b64encode(json.dumps(projects).encode()).decode()
+        a, b, c = [sky.OWNER + '/' + n for n in 'abc']
+        with patch.object(sky, 'fetch', return_value=json.dumps({'content': encoded})):
+            self.assertTrue(sky.pins_unchanged([b,a]))
+            for pins in ([a,b], [b,c], [b], [], [b,a,c]):
+                self.assertFalse(sky.pins_unchanged(pins))
+            with patch.object(sky, 'pinned', return_value=[b,a]), patch.object(sky, 'snapshot') as build:
+                sky.main(if_pins_changed=True)
+                build.assert_not_called()
+        with patch.object(sky, 'fetch', return_value='{}'):
+            self.assertFalse(sky.pins_unchanged([]))
+
+    def test_pin_replacement_reorder_and_removal_reach_every_chart(self):
+        projects = [dict(name=name, language='Lean', stars=1, pushed='2026-01-01T04:00:00Z')
+                    for name in ['a','b','c']]
+        days = [date(2026,1,1) + timedelta(days=i) for i in range(sky.WINDOW)]
+
+        def build(names):
+            sky.arrange(projects, names)
+            return projects, days, [1] * sky.WINDOW
+
+        with TemporaryDirectory() as folder, patch.object(sky, 'OUT', Path(folder)), \
+                patch.object(sky, 'snapshot', side_effect=build), \
+                patch.object(sky, 'pins_unchanged', return_value=False):
+            for order in (['a','b'], ['c','b'], ['b','c'], []):
+                names = [sky.OWNER+'/'+n for n in order]
+                with patch.object(sky, 'pinned', return_value=names):
+                    sky.main(if_pins_changed=True)
+                saved = json.loads((sky.OUT/'catalog.json').read_text(encoding='utf8'))
+                self.assertEqual(sky.pin_order(saved), order)
+                self.assertEqual(sum('star' in p for p in saved), len(order))
+                charts = list(sky.OUT.glob('libra*.svg'))
+                self.assertEqual(len(charts), 6)
+                for chart in charts:
+                    root = ElementTree.parse(chart)
+                    titles = [t.text for t in root.findall('.//{*}g/{*}title')]
+                    self.assertEqual([t for t in titles if t in ('a','b','c')], order, chart.name)
+                    if 'horizon' not in chart.name:
+                        self.assertEqual([t.text for t in root.findall('.//{*}text[@class="label"]')],
+                                         order, chart.name)
+
     def test_choices(self):
         for names in ([], ['b'], ['b', 'a'], ['c','a','b'], ['b','c','a','d','e','f']):
             projects = [dict(name=n) for n in 'abcdefgh']
@@ -54,7 +101,8 @@ class AtlasTests(unittest.TestCase):
 
     def test_named_pins(self):
         names = ['Cijian','matmul-4x4-rank-41','lora-merge-capacity',
-                 'sharded-nucleus-sampling','moe-placement-regret','first-symbol-memory']
+                 'sharded-nucleus-sampling','moe-placement-regret','first-symbol-memory',
+                 'kerr-shadow-geometry','jr313-lean','loopover-nrg-4x4']
         for zh in (False, True):
             for name in names:
                 title = sky.caption(name, zh)
