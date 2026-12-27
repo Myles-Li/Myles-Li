@@ -2,34 +2,36 @@
 
 [English](README.md) · [探索天秤座](https://myles-li.github.io/Myles-Li/atlas.html?lang=zh)
 
-[![208 · 2026-11-01 – 2026-12-26](libra-zh.svg)](https://myles-li.github.io/Myles-Li/atlas.html?lang=zh)
+[![216 · 2026-11-02 – 2026-12-27](libra-zh.svg)](https://myles-li.github.io/Myles-Li/atlas.html?lang=zh)
 
 天秤座的亮星按 GitHub 置顶顺序分配。下方每条光线代表近八周内有贡献的一天，越高代表贡献越多。金色标出贡献数达到峰值的首日和末日。
 
 星标和主要语言按公开项目统计，排除 fork 和主页仓库。贡献数据取自 GitHub 公开日历。项目按最近推送时间排列，时区为 UTC+9。
 
-按主要语言统计项目数  ·  Lean 14  ·  Python 10  ·  TeX 6  ·  Java 1
+按主要语言统计项目数  ·  Lean 16  ·  Python 10  ·  TeX 6  ·  Java 1
 
 | 项目 | 置顶星位 | 星标 | 主要语言 | 最近推送 |
 | --- | --- | ---: | --- | --- |
+| [isco-pressure-bounds](https://github.com/Myles-Li/isco-pressure-bounds) |  | 0 | Lean | 2026-12-27 17:04 |
+| [kerr-shadow-geometry](https://github.com/Myles-Li/kerr-shadow-geometry) | α² | 0 | Lean | 2026-12-27 17:02 |
 | [puzzle-distance-complexity](https://github.com/Myles-Li/puzzle-distance-complexity) |  | 0 | Lean | 2026-12-27 01:51 |
 | [loopover-5x5](https://github.com/Myles-Li/loopover-5x5) |  | 1 | Lean | 2026-12-26 00:07 |
-| [loopover-nrg-4x4](https://github.com/Myles-Li/loopover-nrg-4x4) |  | 0 | Lean | 2026-12-24 04:39 |
+| [loopover-nrg-4x4](https://github.com/Myles-Li/loopover-nrg-4x4) | σ | 0 | Lean | 2026-12-24 04:39 |
 | [softmax-branch-survival](https://github.com/Myles-Li/softmax-branch-survival) |  | 0 | Lean | 2026-12-24 02:43 |
 | [matmul-4x4-rank-41](https://github.com/Myles-Li/matmul-4x4-rank-41) | β | 1 | Lean | 2026-12-23 18:56 |
 | [unbiased-weighted-summation](https://github.com/Myles-Li/unbiased-weighted-summation) |  | 0 | Lean | 2026-12-23 18:55 |
-| [moe-placement-regret](https://github.com/Myles-Li/moe-placement-regret) | θ | 0 | Python | 2026-12-23 18:53 |
+| [moe-placement-regret](https://github.com/Myles-Li/moe-placement-regret) | υ | 0 | Python | 2026-12-23 18:53 |
 | [finite-label-selection](https://github.com/Myles-Li/finite-label-selection) |  | 0 | Lean | 2026-12-23 18:52 |
 | [grpo-rollout-limits](https://github.com/Myles-Li/grpo-rollout-limits) |  | 0 | Lean | 2026-12-23 18:52 |
 | [mf01-five-products](https://github.com/Myles-Li/mf01-five-products) |  | 0 | Lean | 2026-12-23 18:51 |
 | [softmax-tail-mass](https://github.com/Myles-Li/softmax-tail-mass) |  | 0 | Lean | 2026-12-23 18:51 |
 | [selective-recompute](https://github.com/Myles-Li/selective-recompute) |  | 0 | Python | 2026-12-23 18:51 |
-| [sharded-nucleus-sampling](https://github.com/Myles-Li/sharded-nucleus-sampling) | σ | 0 | Python | 2026-12-23 18:51 |
+| [sharded-nucleus-sampling](https://github.com/Myles-Li/sharded-nucleus-sampling) | θ | 0 | Python | 2026-12-23 18:51 |
 | [robust-permutation-composition](https://github.com/Myles-Li/robust-permutation-composition) |  | 0 | Python | 2026-12-23 18:50 |
 | [source-count-audits](https://github.com/Myles-Li/source-count-audits) |  | 0 | Python | 2026-12-23 18:50 |
 | [shared-softmax-kl](https://github.com/Myles-Li/shared-softmax-kl) |  | 0 | TeX | 2026-12-23 18:50 |
 | [plan-checks](https://github.com/Myles-Li/plan-checks) |  | 0 | Python | 2026-12-23 18:50 |
-| [lora-merge-capacity](https://github.com/Myles-Li/lora-merge-capacity) | γ | 0 | Python | 2026-12-23 18:50 |
+| [lora-merge-capacity](https://github.com/Myles-Li/lora-merge-capacity) |  | 0 | Python | 2026-12-23 18:50 |
 | [ridge-gains](https://github.com/Myles-Li/ridge-gains) |  | 0 | Python | 2026-12-23 18:49 |
 | [bounded-training-targets](https://github.com/Myles-Li/bounded-training-targets) |  | 0 | TeX | 2026-12-23 18:48 |
 | [adam-subspace-limits](https://github.com/Myles-Li/adam-subspace-limits) |  | 0 | Python | 2026-12-23 18:47 |
@@ -37,9 +39,9 @@
 | [robust-latest-read](https://github.com/Myles-Li/robust-latest-read) |  | 0 | Lean | 2026-12-23 18:46 |
 | [query-replay](https://github.com/Myles-Li/query-replay) |  | 0 | TeX | 2026-12-23 18:46 |
 | [single-score-memory](https://github.com/Myles-Li/single-score-memory) |  | 0 | TeX | 2026-12-23 18:46 |
-| [jr313-lean](https://github.com/Myles-Li/jr313-lean) |  | 1 | Lean | 2026-12-23 18:46 |
+| [jr313-lean](https://github.com/Myles-Li/jr313-lean) | γ | 1 | Lean | 2026-12-23 18:46 |
 | [parallel-sampling-shared-choices](https://github.com/Myles-Li/parallel-sampling-shared-choices) |  | 0 | TeX | 2026-12-23 18:45 |
-| [first-symbol-memory](https://github.com/Myles-Li/first-symbol-memory) | υ | 0 | Lean | 2026-12-23 18:45 |
+| [first-symbol-memory](https://github.com/Myles-Li/first-symbol-memory) |  | 0 | Lean | 2026-12-23 18:45 |
 | [shared-witness-or-codes](https://github.com/Myles-Li/shared-witness-or-codes) |  | 0 | Python | 2026-12-23 18:45 |
 | [masked-order-audit](https://github.com/Myles-Li/masked-order-audit) |  | 0 | Lean | 2026-12-23 18:44 |
-| [Cijian](https://github.com/Myles-Li/Cijian) | α² | 2 | Java | 2026-12-14 15:44 |
+| [Cijian](https://github.com/Myles-Li/Cijian) |  | 2 | Java | 2026-12-14 15:44 |

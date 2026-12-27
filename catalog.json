@@ -1,12 +1,32 @@
 [
   {
+    "name": "isco-pressure-bounds",
+    "language": "Lean",
+    "stars": 0,
+    "pushed": "2026-12-27T08:04:19Z",
+    "description": "Pressure conditions and counterexamples for ISCO radius bounds around static spherical black holes, with Lean 4 proofs and reproducible interval checks.",
+    "x": 107,
+    "y": 27
+  },
+  {
+    "name": "kerr-shadow-geometry",
+    "language": "Lean",
+    "stars": 0,
+    "pushed": "2026-12-27T08:02:10Z",
+    "description": "Exact disk geometry and area bounds for Kerr black hole shadows at all spins and inclinations, with Lean 4 proofs and numerical checks.",
+    "pin": 1,
+    "star": "α²",
+    "x": 409.0,
+    "y": 117.5
+  },
+  {
     "name": "puzzle-distance-complexity",
     "language": "Lean",
     "stars": 0,
     "pushed": "2026-12-26T16:51:47Z",
     "description": "Sliding tiles and Loopover: shortest solutions, optimality and worst-case distance. Bilingual preprints and Lean proofs.",
-    "x": 584,
-    "y": 129
+    "x": 207,
+    "y": 246
   },
   {
     "name": "loopover-5x5",
@@ -23,8 +43,10 @@
     "stars": 0,
     "pushed": "2026-12-23T19:39:27Z",
     "description": "God's number for 4x4 Loopover NRG is 39. Full distance counts, 40 extremal boards, reproducible search and partial Lean 4 verification.",
-    "x": 288,
-    "y": 213
+    "pin": 4,
+    "star": "σ",
+    "x": 371.5,
+    "y": 228.4
   },
   {
     "name": "softmax-branch-survival",
@@ -32,8 +54,8 @@
     "stars": 0,
     "pushed": "2026-12-23T17:43:30Z",
     "description": "Sharp worst-case thresholds for retaining alternatives with Softmax, Lean proofs, and reproducible tests of late queries in two Transformers.",
-    "x": 432,
-    "y": 69
+    "x": 449,
+    "y": 83
   },
   {
     "name": "matmul-4x4-rank-41",
@@ -61,10 +83,10 @@
     "stars": 0,
     "pushed": "2026-12-23T09:53:37Z",
     "description": "Top-4 MoE expert placement from pair and triple counts. Minimax regret bounds for pairs, a 1/4 guarantee for triples, Lean proofs, a 16-expert planner and routing replay.",
-    "pin": 5,
-    "star": "θ",
-    "x": 230.2,
-    "y": 125.8
+    "pin": 6,
+    "star": "υ",
+    "x": 277.9,
+    "y": 262.6
   },
   {
     "name": "finite-label-selection",
@@ -72,8 +94,8 @@
     "stars": 0,
     "pushed": "2026-12-23T09:52:37Z",
     "description": "Unbiased candidate selection with finite labels and shared randomness. Theory, partial Lean proofs, and speculative decoding experiments.",
-    "x": 513,
-    "y": 61
+    "x": 608,
+    "y": 70
   },
   {
     "name": "grpo-rollout-limits",
@@ -99,8 +121,8 @@
     "stars": 0,
     "pushed": "2026-12-23T09:51:28Z",
     "description": "Recover softmax tail mass across temperatures with four quantized power sums. Includes a sharp sample count, integer certificates and Lean proofs.",
-    "x": 215,
-    "y": 259
+    "x": 387,
+    "y": 67
   },
   {
     "name": "selective-recompute",
@@ -117,10 +139,10 @@
     "stars": 0,
     "pushed": "2026-12-23T09:51:15Z",
     "description": "Exact top-p sampling over sharded vocabularies. Two exchanges suffice for a token with O(log V) bits per shard. Its exact probability after truncation can require Θ(√V log V) bits, even in expectation. Communication bounds, CPU protocols and partial Lean proofs.",
-    "pin": 4,
-    "star": "σ",
-    "x": 371.5,
-    "y": 228.4
+    "pin": 5,
+    "star": "θ",
+    "x": 230.2,
+    "y": 125.8
   },
   {
     "name": "robust-permutation-composition",
@@ -128,8 +150,8 @@
     "stars": 0,
     "pushed": "2026-12-23T09:50:54Z",
     "description": "Balanced endpoint queries for learning permutation compositions under adversarial label noise, with sample bounds, partial Lean proofs and reproducible tests.",
-    "x": 192,
-    "y": 29
+    "x": 41,
+    "y": 224
   },
   {
     "name": "source-count-audits",
@@ -137,8 +159,8 @@
     "stars": 0,
     "pushed": "2026-12-23T09:50:50Z",
     "description": "Minimax pair-audit bounds for counting sources from noisy links, with Lean proofs of the adaptive testing reduction and reproducible text experiments.",
-    "x": 261,
-    "y": 43
+    "x": 512,
+    "y": 268
   },
   {
     "name": "shared-softmax-kl",
@@ -164,10 +186,8 @@
     "stars": 0,
     "pushed": "2026-12-23T09:50:04Z",
     "description": "Static LoRA merging under per-task error limits. Sharp rank bounds, decision guarantees for additive classifiers, CPU certificates and partial Lean 4 proofs.",
-    "pin": 3,
-    "star": "γ",
-    "x": 282.1,
-    "y": 102.5
+    "x": 604,
+    "y": 125
   },
   {
     "name": "ridge-gains",
@@ -220,8 +240,8 @@
     "stars": 0,
     "pushed": "2026-12-23T09:46:24Z",
     "description": "Memory bounds for one Gaussian prediction with adaptive access to raw examples. Includes Lean 4 lemmas and reproducible CPU experiments.",
-    "x": 488,
-    "y": 271
+    "x": 105,
+    "y": 96
   },
   {
     "name": "single-score-memory",
@@ -238,8 +258,10 @@
     "stars": 1,
     "pushed": "2026-12-23T09:46:16Z",
     "description": "Can one more hidden unit lower the best squared error even when no network attains it? Two Lean 4 proofs of Jentzen and Riekert’s Conjecture 3.13 (OpenFrontiers OP-1239, Question 1).",
-    "x": 31,
-    "y": 222
+    "pin": 3,
+    "star": "γ",
+    "x": 282.1,
+    "y": 102.5
   },
   {
     "name": "parallel-sampling-shared-choices",
@@ -247,8 +269,8 @@
     "stars": 0,
     "pushed": "2026-12-23T09:45:21Z",
     "description": "Sharp forward KL bounds for adaptive parallel sampling with finite shared mixtures and local random bits.",
-    "x": 105,
-    "y": 57
+    "x": 537,
+    "y": 75
   },
   {
     "name": "first-symbol-memory",
@@ -256,10 +278,8 @@
     "stars": 0,
     "pushed": "2026-12-23T09:45:16Z",
     "description": "Sharp memory width and robustness bounds for nonexpansive linear recurrences on the first-symbol task, with Lean 4 proofs and reproducible numerical checks.",
-    "pin": 6,
-    "star": "υ",
-    "x": 277.9,
-    "y": 262.6
+    "x": 203,
+    "y": 33
   },
   {
     "name": "shared-witness-or-codes",
@@ -267,8 +287,8 @@
     "stars": 0,
     "pushed": "2026-12-23T09:45:13Z",
     "description": "Pairing information in set intersection with exact marginals. Noisy OR summaries, Lean 4 proofs and closed-list retrieval experiments.",
-    "x": 598,
-    "y": 65
+    "x": 437,
+    "y": 34
   },
   {
     "name": "masked-order-audit",
@@ -285,9 +305,7 @@
     "stars": 2,
     "pushed": "2026-12-14T06:44:42Z",
     "description": "Native Android app for learning Japanese with Chinese definitions. Study in the app or in a floating window. Built with Codex, primarily using GPT-6.1 Sol. 25+ hours of development (author estimate). Actively maintained.",
-    "pin": 1,
-    "star": "α²",
-    "x": 409.0,
-    "y": 117.5
+    "x": 515,
+    "y": 31
   }
 ]
