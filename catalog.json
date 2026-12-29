@@ -1,5 +1,14 @@
 [
   {
+    "name": "grouped-moe-sign-feedback",
+    "language": "Lean",
+    "stars": 0,
+    "pushed": "2026-12-29T17:06:08Z",
+    "description": "When sign feedback worsens group-limited MoE routing, with Lean proofs, exact counterexamples and replay on public router scores.",
+    "x": 153,
+    "y": 151
+  },
+  {
     "name": "isco-pressure-bounds",
     "language": "Lean",
     "stars": 0,
@@ -74,8 +83,8 @@
     "stars": 0,
     "pushed": "2026-12-23T09:55:31Z",
     "description": "How much can previous answers help when estimating a weighted mean? Minimax bounds for unbiased adaptive and fixed sampling under a hard query budget, with Lean proofs and exact certificates.",
-    "x": 177,
-    "y": 111
+    "x": 160,
+    "y": 88
   },
   {
     "name": "moe-placement-regret",
@@ -130,8 +139,8 @@
     "stars": 0,
     "pushed": "2026-12-23T09:51:27Z",
     "description": "Exact selective recomputation in recurrent models with changing addresses, Lean proofs, demand-driven vector evaluation and CPU benchmarks.",
-    "x": 59,
-    "y": 159
+    "x": 445,
+    "y": 25
   },
   {
     "name": "sharded-nucleus-sampling",
@@ -177,8 +186,8 @@
     "stars": 0,
     "pushed": "2026-12-23T09:50:18Z",
     "description": "Query complexity of learning shortest parallel schedules from batched serial trials, with Lean proofs and reproducible simulations.",
-    "x": 167,
-    "y": 163
+    "x": 86,
+    "y": 161
   },
   {
     "name": "lora-merge-capacity",
@@ -287,8 +296,8 @@
     "stars": 0,
     "pushed": "2026-12-23T09:45:13Z",
     "description": "Pairing information in set intersection with exact marginals. Noisy OR summaries, Lean 4 proofs and closed-list retrieval experiments.",
-    "x": 437,
-    "y": 34
+    "x": 329,
+    "y": 91
   },
   {
     "name": "masked-order-audit",
