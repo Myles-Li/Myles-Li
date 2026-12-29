@@ -1,5 +1,59 @@
 [
   {
+    "name": "residual-freshness",
+    "language": "Lean",
+    "stars": 0,
+    "pushed": "2026-12-29T21:00:43Z",
+    "description": "Sharp readout counts for doubly stochastic residual mixing, finite Sinkhorn counterexamples and Lean 4 proofs.",
+    "x": 436,
+    "y": 60
+  },
+  {
+    "name": "adam-restart-precision",
+    "language": "Lean",
+    "stars": 0,
+    "pushed": "2026-12-29T20:48:53Z",
+    "description": "Worst-case Adam checkpoint compression under shared gradients, with joint bit bounds, Lean proofs and PyTorch restart experiments.",
+    "x": 394,
+    "y": 271
+  },
+  {
+    "name": "centered-maxrl-weights",
+    "language": "Python",
+    "stars": 0,
+    "pushed": "2026-12-29T20:24:53Z",
+    "description": "Minimax bias and update noise for centered MaxRL with fixed rollouts. Exact certificates, Lean proofs and matched policy-gradient experiments.",
+    "x": 69,
+    "y": 36
+  },
+  {
+    "name": "failure-records",
+    "language": "Python",
+    "stars": 0,
+    "pushed": "2026-12-29T18:53:52Z",
+    "description": "How much failure history does a new skill need? Storage bounds, Lean proofs and reproducible experiments for choosing an action after a skill upgrade.",
+    "x": 72,
+    "y": 125
+  },
+  {
+    "name": "attention-visibility",
+    "language": "Python",
+    "stars": 0,
+    "pushed": "2026-12-29T18:53:35Z",
+    "description": "Locate missing or extra attention keys from low-precision outputs, with Lean proofs, packed-image tests and numerical counterexamples.",
+    "x": 537,
+    "y": 192
+  },
+  {
+    "name": "distillation-span-audit",
+    "language": "Python",
+    "stars": 0,
+    "pushed": "2026-12-29T18:29:18Z",
+    "description": "Audit cross-tokenizer distillation spans, masks and gradients with multilingual regression cases and Lean proofs.",
+    "x": 174,
+    "y": 195
+  },
+  {
     "name": "grouped-moe-sign-feedback",
     "language": "Lean",
     "stars": 0,
@@ -14,8 +68,8 @@
     "stars": 0,
     "pushed": "2026-12-27T08:04:19Z",
     "description": "Pressure conditions and counterexamples for ISCO radius bounds around static spherical black holes, with Lean 4 proofs and reproducible interval checks.",
-    "x": 107,
-    "y": 27
+    "x": 473,
+    "y": 197
   },
   {
     "name": "kerr-shadow-geometry",
@@ -63,8 +117,8 @@
     "stars": 0,
     "pushed": "2026-12-23T17:43:30Z",
     "description": "Sharp worst-case thresholds for retaining alternatives with Softmax, Lean proofs, and reproducible tests of late queries in two Transformers.",
-    "x": 449,
-    "y": 83
+    "x": 599,
+    "y": 188
   },
   {
     "name": "matmul-4x4-rank-41",
@@ -83,8 +137,8 @@
     "stars": 0,
     "pushed": "2026-12-23T09:55:31Z",
     "description": "How much can previous answers help when estimating a weighted mean? Minimax bounds for unbiased adaptive and fixed sampling under a hard query budget, with Lean proofs and exact certificates.",
-    "x": 160,
-    "y": 88
+    "x": 113,
+    "y": 228
   },
   {
     "name": "moe-placement-regret",
@@ -121,8 +175,8 @@
     "stars": 0,
     "pushed": "2026-12-23T09:51:40Z",
     "description": "Five-product Hermite contact for MF-01. Preprint, exact certificates and partial Lean 4 proofs. Formalization contributions welcome.",
-    "x": 480,
-    "y": 224
+    "x": 582,
+    "y": 267
   },
   {
     "name": "softmax-tail-mass",
@@ -130,8 +184,8 @@
     "stars": 0,
     "pushed": "2026-12-23T09:51:28Z",
     "description": "Recover softmax tail mass across temperatures with four quantized power sums. Includes a sharp sample count, integer certificates and Lean proofs.",
-    "x": 387,
-    "y": 67
+    "x": 569,
+    "y": 29
   },
   {
     "name": "selective-recompute",
@@ -139,8 +193,8 @@
     "stars": 0,
     "pushed": "2026-12-23T09:51:27Z",
     "description": "Exact selective recomputation in recurrent models with changing addresses, Lean proofs, demand-driven vector evaluation and CPU benchmarks.",
-    "x": 445,
-    "y": 25
+    "x": 364,
+    "y": 85
   },
   {
     "name": "sharded-nucleus-sampling",
@@ -168,8 +222,8 @@
     "stars": 0,
     "pushed": "2026-12-23T09:50:50Z",
     "description": "Minimax pair-audit bounds for counting sources from noisy links, with Lean proofs of the adaptive testing reduction and reproducible text experiments.",
-    "x": 512,
-    "y": 268
+    "x": 261,
+    "y": 43
   },
   {
     "name": "shared-softmax-kl",
@@ -177,8 +231,8 @@
     "stars": 0,
     "pushed": "2026-12-23T09:50:40Z",
     "description": "When does splitting a softmax help? Forward KL, moment criteria, Gaussian critical windows, Lean proofs and calibration experiments on SmolLM2 and Qwen2.5.",
-    "x": 542,
-    "y": 163
+    "x": 62,
+    "y": 177
   },
   {
     "name": "plan-checks",
@@ -186,8 +240,8 @@
     "stars": 0,
     "pushed": "2026-12-23T09:50:18Z",
     "description": "Query complexity of learning shortest parallel schedules from batched serial trials, with Lean proofs and reproducible simulations.",
-    "x": 86,
-    "y": 161
+    "x": 151,
+    "y": 70
   },
   {
     "name": "lora-merge-capacity",
@@ -231,8 +285,8 @@
     "stars": 0,
     "pushed": "2026-12-23T09:46:50Z",
     "description": "Sharp bounds for top-k coverage in finite Luce mixtures from short-menu tests, with Lean proofs and CPU replays.",
-    "x": 141,
-    "y": 226
+    "x": 136,
+    "y": 277
   },
   {
     "name": "robust-latest-read",
@@ -249,8 +303,8 @@
     "stars": 0,
     "pushed": "2026-12-23T09:46:24Z",
     "description": "Memory bounds for one Gaussian prediction with adaptive access to raw examples. Includes Lean 4 lemmas and reproducible CPU experiments.",
-    "x": 105,
-    "y": 96
+    "x": 488,
+    "y": 271
   },
   {
     "name": "single-score-memory",
@@ -258,8 +312,8 @@
     "stars": 0,
     "pushed": "2026-12-23T09:46:19Z",
     "description": "Sharp capacity bounds for additive associative memory with noisy queries, Lean proofs and reproducible edit tests.",
-    "x": 608,
-    "y": 240
+    "x": 293,
+    "y": 192
   },
   {
     "name": "jr313-lean",
@@ -296,8 +350,8 @@
     "stars": 0,
     "pushed": "2026-12-23T09:45:13Z",
     "description": "Pairing information in set intersection with exact marginals. Noisy OR summaries, Lean 4 proofs and closed-list retrieval experiments.",
-    "x": 329,
-    "y": 91
+    "x": 551,
+    "y": 121
   },
   {
     "name": "masked-order-audit",
