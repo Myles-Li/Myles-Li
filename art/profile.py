@@ -4,6 +4,7 @@ Run python art/profile.py from the repository after editing the copy below.
 The illustrations use system fonts. No browser script or web fonts.
 """
 import research
+from base64 import b64encode
 from html import escape
 from pathlib import Path
 from xml.etree import ElementTree as ET
@@ -162,6 +163,31 @@ def story(lang):
     return '\n\n'.join((intro, entry, body))
 
 
+def field_links(lang):
+    """Direct links to each subject, fitting a narrow profile README."""
+    zh = lang == 'zh'
+    suffix = '/.github/blob/main/profile/README.zh.md' if zh else ''
+    fields = [('AI', 'AI', 65, 14),
+              ('Math', '数学' if zh else 'Math', 82, 30 if zh else 34),
+              ('Physics', '物理' if zh else 'Physics', 82 if zh else 106, 30 if zh else 49)]
+    links = []
+    for org, text, width, advance in fields:
+        mark = b64encode((ART/'field-icons'/f'{org}.png').read_bytes()).decode('ascii')
+        alt = f'{text}研究项目' if zh else f'{text} research'
+        url = f'https://github.com/Myles-{org}-Research'+suffix
+        doc = f"""<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="night" lang="{lang}" width="{width}" height="40" viewBox="0 0 {width} 40" role="img">
+<title>{alt}</title>
+<style>{THEME}{LABELS}</style>
+<defs><clipPath id="bounds"><rect x="10" y="9" width="22" height="22" rx="5"/></clipPath></defs>
+<image x="10" y="9" width="22" height="22" clip-path="url(#bounds)" xlink:href="data:image/png;base64,{mark}"/>
+<text x="39" y="25.3" font-size="15" textLength="{advance}" lengthAdjust="spacingAndGlyphs">{text}</text>
+</svg>
+"""
+        src = write_svg('field-'+org.lower(), lang, doc)
+        links.append(anchor(url, src, width, alt))
+    return ''.join(links)
+
+
 def profile(lang):
     zh = lang == 'zh'
 
@@ -245,6 +271,8 @@ def profile(lang):
 {question}
 
 </details>
+
+<p align="center">{field_links(lang)}</p>
 
 <p>{cijian}</p>
 

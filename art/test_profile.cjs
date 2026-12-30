@@ -35,6 +35,20 @@ for (const lang of ['en', 'zh']) {
       assert(readFileSync(join(root, file)).length, file)
     }
   }
+  let fieldWidth = 0
+  for (const name of ['AI','Math','Physics']) {
+    const dst = destination.replace('Myles-AI-', 'Myles-' + name + '-')
+    const src = 'field-' + name.toLowerCase() + '-' + lang + '.svg'
+    const icon = readFileSync(join(root, 'art', 'field-icons', name + '.png')).toString('base64')
+    const svg = readFileSync(join(root, 'assets','profile', src), 'utf8')
+    assert(svg.includes('data:image/png;base64,' + icon))
+    const width = Number(svg.match(/width="([0-9]+)"/)[1])
+    assets.push({file:src, svg, width})
+    fieldWidth += width
+    const link = md.split('<a href="' + dst + '">').map(x=>x.split('</a>')[0]).find(x=>x.includes(src))
+    assert(link && link.includes(src+'#night') && link.includes('width="'+width+'" src="./assets/profile/'+src+'"'))
+  }
+  assert(fieldWidth <= 268)
   const tags = [...(md+'\n'+index).matchAll(/<img[^>]*width="(\d+)" src="\.\/assets\/profile\/([a-z]+-link-(?:en|zh)\.svg)" alt="([^"]+)"/g)]
   assert.equal(tags.length, 8)
   for (const [, width, file, label] of tags) {
@@ -65,6 +79,27 @@ async function test(engine) {
             const h = canvas.height = height * scale
             ctx.drawImage(image, 0, 0, w, h)
             const pixels = ctx.getImageData(0, 0, w, h).data
+            if (file.startsWith('field-')) {
+              // A decoded SVG can still lose its nested icon or clip the first letter.
+              let iconPixels = 0, glyphs = 0, left = w, right = -1
+              for (let y=0; y<h; y++) {
+                for (let x=0; x<w; x++) {
+                  const k = 4*(y*w+x)
+                  if (pixels[k+3] < 64) continue
+                  if (x < 35*scale) iconPixels++
+                  else {
+                    glyphs++
+                    left = Math.min(left, x)
+                    right = Math.max(right, x)
+                  }
+                }
+              }
+              ++tested
+              if (iconPixels < 360*scale*scale || glyphs < 15*scale*scale || left < 36*scale || w-right < 3*scale) {
+                failures.push({file, font, scale, iconPixels, glyphs, left, right, w})
+              }
+              continue
+            }
             let first = w, last = -1, arrow = -1, end = -1
             // Skip the divider on language switches and the rule under inline links.
             for (let y=0; y<h-2*scale; ++y) {

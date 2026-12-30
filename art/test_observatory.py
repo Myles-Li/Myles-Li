@@ -1,6 +1,6 @@
 """Offline checks for pin changes, day counts and layout variants."""
 import base64
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 from io import BytesIO
 import json
 from pathlib import Path
@@ -182,6 +182,72 @@ class TransferTests(unittest.TestCase):
                 expected = 'Bearer test' if token and req.host == 'api.github.com' else None
                 self.assertEqual(req.get_header('Authorization'), expected)
             self.assertEqual(send.call_args_list[0].args[0].get_method(), 'POST' if token else 'GET')
+
+
+class RefreshTests(unittest.TestCase):
+    def test_window_boundaries_and_delayed_runs(self):
+        for now, created, covered in [
+            ('2026-12-30T00:02+00:00', '2026-12-29T23:56:59Z', False),
+            ('2026-12-30T00:02+00:00', '2026-12-29T23:57:00Z', True),
+            ('2026-12-30T09:56:59+09:00', '2026-12-30T00:01:00Z', True),
+            ('2026-12-30T09:57:00+09:00', '2026-12-30T00:56:59Z', False),
+            ('2026-12-30T10:08+00:00', '2026-12-30T04:00:00Z', False),
+            ('2026-12-30T10:08+00:00', '2026-12-30T11:00:00Z', False),
+        ]:
+            last = dict(created_at=created, conclusion='success')
+            with self.subTest(now=now, created=created), patch.object(
+                    sky, 'fetch', return_value=json.dumps({'workflow_runs': [last]})) as read:
+                self.assertEqual(sky.refreshed_this_hour(datetime.fromisoformat(now)), covered)
+                read.assert_called_once_with(
+                    'https://api.github.com/repos/Myles-Li/Myles-Li/actions/workflows/'
+                    'observatory.yml/runs?branch=main&status=success&per_page=1')
+
+    def test_missing_or_unusable_history_requires_full_refresh(self):
+        now = datetime(2026, 12, 30, 10, 2, tzinfo=timezone.utc)
+        failed = dict(created_at='2026-12-30T09:57:00Z', conclusion='failure')
+        for reply in ('{}', '{"workflow_runs":[]}', 'bad json',
+                      json.dumps({'workflow_runs': [failed]}),
+                      sky.URLError('offline'), TimeoutError()):
+            with self.subTest(reply=reply), patch.object(sky, 'fetch', side_effect=[reply]):
+                self.assertFalse(sky.refreshed_this_hour(now))
+
+    def test_missed_hour_recovers_once_without_changing_output(self):
+        projects = [dict(name='Cijian', full_name='Myles-Li/Cijian', language='Java',
+                         stars=1, pushed='2026-01-01T04:00:00Z')]
+        names = ['Myles-Li/Cijian']
+        sky.arrange(projects, names)
+        days = [date(2026, 1, 1) + timedelta(days=i) for i in range(sky.WINDOW)]
+        with TemporaryDirectory() as folder, patch.object(sky, 'OUT', Path(folder)), \
+                patch.object(sky, 'pinned', return_value=names), \
+                patch.object(sky, 'snapshot', return_value=(projects, days, [0]*sky.WINDOW)) as build, \
+                patch.object(sky, 'datetime', wraps=datetime) as clock, patch.object(sky, 'fetch') as read:
+            sky.main()  # Manual or push runs always rebuild without checking history.
+            read.assert_not_called()
+            before = {f.name: f.read_bytes() for f in sky.OUT.iterdir()}
+            blob = json.dumps({'content': base64.b64encode(before['catalog.json']).decode()})
+            def success(when):
+                return json.dumps({'workflow_runs': [dict(created_at=when, conclusion='success')]})
+            read.side_effect = [blob, success('2026-12-30T03:12:00Z'),
+                                blob, success('2026-12-30T09:02:00Z')]
+            clock.now.return_value = datetime(2026, 12, 30, 9, 2, tzinfo=timezone.utc)
+            build.reset_mock()
+            sky.main(if_pins_changed=True, ensure_hourly=True)
+            build.assert_called_once_with(names)
+            self.assertEqual({f.name: f.read_bytes() for f in sky.OUT.iterdir()}, before)
+            clock.now.return_value += timedelta(minutes=5)
+            sky.main(if_pins_changed=True, ensure_hourly=True)
+            build.assert_called_once_with(names)
+            self.assertEqual(read.call_count, 4)
+
+    def test_pin_change_never_waits_for_the_hour(self):
+        with patch.object(sky, 'pinned', return_value=[]), \
+                patch.object(sky, 'pins_unchanged', return_value=False), \
+                patch.object(sky, 'refreshed_this_hour') as history, \
+                patch.object(sky, 'snapshot', side_effect=RuntimeError('building')) as build:
+            with self.assertRaisesRegex(RuntimeError, 'building'):
+                sky.main(if_pins_changed=True, ensure_hourly=True)
+            build.assert_called_once_with([])
+            history.assert_not_called()
 
 
 class AtlasTests(unittest.TestCase):

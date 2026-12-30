@@ -1,7 +1,7 @@
 name: Refresh public project orbits
 on:
   schedule:
-    # Check pin order every five minutes. The :57 run also refreshes activity.
+    # :57 refreshes all activity. The next actual poll covers a missed :57.
     - cron: '2,7,12,17,22,27,32,37,42,47,52 * * * *'
     - cron: '57 * * * *'
   workflow_dispatch:
@@ -10,6 +10,7 @@ on:
     paths:
       - 'art/observatory.py'
       - 'art/test_observatory.py'
+      - 'docs/projects.json'
       - 'docs/sky.webp'
       - 'art/horizon.webp'
       - 'docs/Manrope-latin.woff2'
@@ -21,6 +22,7 @@ on:
       - '.github/workflows/observatory.yml'
 
 permissions:
+  actions: read
   contents: write
 
 concurrency: profile-orbits
@@ -42,7 +44,7 @@ jobs:
           PINS_ONLY: ${{ github.event_name == 'schedule' && github.event.schedule != '57 * * * *' }}
         run: |
           if [ "$PINS_ONLY" = true ]; then
-            python3 art/observatory.py --if-pins-changed
+            python3 art/observatory.py --if-pins-changed --ensure-hourly
           else
             python3 art/observatory.py
           fi

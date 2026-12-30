@@ -77,6 +77,8 @@
 
 </details>
 
+<p align="center"><a href="https://github.com/Myles-AI-Research/.github/blob/main/profile/README.zh.md"><picture><source media="(prefers-color-scheme: dark)" width="65" srcset="./assets/profile/field-ai-zh.svg#night"><img width="65" src="./assets/profile/field-ai-zh.svg" alt="AI研究项目"></picture></a><a href="https://github.com/Myles-Math-Research/.github/blob/main/profile/README.zh.md"><picture><source media="(prefers-color-scheme: dark)" width="82" srcset="./assets/profile/field-math-zh.svg#night"><img width="82" src="./assets/profile/field-math-zh.svg" alt="数学研究项目"></picture></a><a href="https://github.com/Myles-Physics-Research/.github/blob/main/profile/README.zh.md"><picture><source media="(prefers-color-scheme: dark)" width="82" srcset="./assets/profile/field-physics-zh.svg#night"><img width="82" src="./assets/profile/field-physics-zh.svg" alt="物理研究项目"></picture></a></p>
+
 <p><a href="https://github.com/Myles-Li/Cijian"><picture><source media="(prefers-color-scheme: dark)" width="75%" srcset="./assets/profile/cijian-zh.svg#night"><img width="75%" src="./assets/profile/cijian-zh.svg" alt="词间 · Cijian. 安卓上的悬浮日语词卡，离线可用。"></picture></a><a href="https://myles-li.github.io/Cijian/"><picture><source media="(prefers-color-scheme: dark)" width="25%" srcset="./assets/profile/demo-zh.svg#night"><img width="25%" src="./assets/profile/demo-zh.svg" alt="47 秒演示"></picture></a></p>
 
 <a href="https://myles-li.github.io/Myles-Li/atlas.html?lang=zh&amp;pins=1">

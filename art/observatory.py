@@ -204,6 +204,32 @@ def pins_unchanged(names):
         return False
 
 
+def refreshed_this_hour(now=None):
+    """Whether a successful run already covers this :57-to-:57 UTC window.
+
+    A full check can leave the orbits tree and its commit time unchanged.
+    Every first successful run in a window must therefore refresh, even if
+    GitHub skipped the :57 schedule. Later runs can use its success as proof.
+    Use creation time so a late completion cannot cover the next window.
+    """
+    now = datetime.now(timezone.utc) if now is None else now.astimezone(timezone.utc)
+    start = now.replace(minute=57, second=0, microsecond=0)
+    if now < start:
+        start -= timedelta(hours=1)
+    url = (f'https://api.github.com/repos/{OWNER}/{OWNER}/actions/workflows/'
+           'observatory.yml/runs?branch=main&status=success&per_page=1')
+    try:
+        runs = json.loads(fetch(url))['workflow_runs']
+        if not runs:
+            return False
+        last = runs[0]
+        created = datetime.fromisoformat(last['created_at'].replace('Z', '+00:00'))
+        return last['conclusion'] == 'success' and start <= created <= now
+    except (URLError, TimeoutError, AttributeError, KeyError, TypeError, ValueError):
+        print('Could not confirm the last successful check. Refreshing the full snapshot.')
+        return False
+
+
 def repositories(owner):
     endpoint = f'users/{owner}/repos?type=owner' if owner == OWNER else f'orgs/{owner}/repos?type=public'
     profile = OWNER.lower() if owner == OWNER else '.github'
@@ -572,11 +598,13 @@ def index(projects, days, counts, zh):
     return '\n'.join(lines)+'\n'
 
 
-def main(if_pins_changed=False):
+def main(if_pins_changed=False, ensure_hourly=False):
     names = pinned()
     if if_pins_changed and pins_unchanged(names):
-        print('Public pins and order are unchanged. Skipping the redraw.')
-        return
+        if not ensure_hourly or refreshed_this_hour():
+            print('Public pins and order are unchanged. Skipping the redraw.')
+            return
+        print('No confirmed refresh since the latest :57 UTC. Checking all projects.')
     projects,days,counts = snapshot(names)
     OUT.mkdir(exist_ok=True)
     def save(name,content):
@@ -596,4 +624,6 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--if-pins-changed', action='store_true',
                         help='Skip rendering when the published pins still match GitHub.')
+    parser.add_argument('--ensure-hourly', action='store_true',
+                        help='Also refresh if the current UTC hour starting at :57 was missed.')
     main(**vars(parser.parse_args()))
