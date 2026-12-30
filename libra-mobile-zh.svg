@@ -396,7 +396,7 @@ svg[lang="zh"] text:not(.title){font-family:SourceSerif,LibraCaption,'Songti SC'
 </g>
 <text x="35" y="367" text-anchor="start" font-size="45" class="title" letter-spacing="8">LIBRA</text>
 <text x="350" y="364" text-anchor="start" font-size="24" class="ice number" letter-spacing="0">40 个项目</text><g transform="translate(502.6 355.2) scale(1.000)"><title>收到 5 个星标</title><path class="marker" d="M0-11 3-3.8 10.6-3.3 4.6 1.8 6.5 9 0 5.1 -6.5 9 -4.6 1.8 -10.6-3.3 -3-3.8Z"/></g><text x="524.4" y="364" text-anchor="start" font-size="24" class="gold number" letter-spacing="0">5</text>
-<text x="35" y="444" text-anchor="start" font-size="21" class="ice" letter-spacing="0">近 8 周贡献 204 次</text>
+<text x="35" y="444" text-anchor="start" font-size="21" class="ice" letter-spacing="0">近 8 周贡献 197 次</text>
 <text x="605" y="444" text-anchor="end" font-size="20" class="note meta" letter-spacing="0">最长连续 8 天</text>
 <path d="M35 517H605" stroke="#384a63"/>
 <g class="day" transform="translate(35.0 512.6)"><title>2026-11-05 · 3</title>
@@ -498,14 +498,14 @@ svg[lang="zh"] text:not(.title){font-family:SourceSerif,LibraCaption,'Songti SC'
 <rect x="-1.25" width="2.5" height="1.5" fill="url(#beam)"/>
 <circle r="1.65" fill="#cbe2ff"/>
 </g>
-<g class="day" transform="translate(439.2 508.2)"><title>2026-12-14 · 6</title>
-<rect x="-1.25" width="2.5" height="8.8" fill="url(#beam)"/>
+<g class="day" transform="translate(439.2 509.7)"><title>2026-12-14 · 5</title>
+<rect x="-1.25" width="2.5" height="7.3" fill="url(#beam)"/>
 <circle r="1.65" fill="#cbe2ff"/>
 </g>
 <g class="day" transform="translate(449.5 517)"><title>2026-12-15 · 0</title>
 </g>
-<g class="day" transform="translate(459.9 514.1)"><title>2026-12-16 · 2</title>
-<rect x="-1.25" width="2.5" height="2.9" fill="url(#beam)"/>
+<g class="day" transform="translate(459.9 515.5)"><title>2026-12-16 · 1</title>
+<rect x="-1.25" width="2.5" height="1.5" fill="url(#beam)"/>
 <circle r="1.65" fill="#cbe2ff"/>
 </g>
 <g class="day" transform="translate(470.3 506.7)"><title>2026-12-17 · 7</title>
@@ -530,24 +530,24 @@ svg[lang="zh"] text:not(.title){font-family:SourceSerif,LibraCaption,'Songti SC'
 <rect x="-1.25" width="2.5" height="47.0" fill="url(#beam)"/>
 <circle r="9" fill="url(#ember)"/><use xlink:href="#flare" transform="scale(.32)"/>
 </g>
-<g class="day" transform="translate(532.5 475.9)"><title>2026-12-23 · 28</title>
-<rect x="-1.25" width="2.5" height="41.1" fill="url(#beam)"/>
+<g class="day" transform="translate(532.5 477.3)"><title>2026-12-23 · 27</title>
+<rect x="-1.25" width="2.5" height="39.7" fill="url(#beam)"/>
 <circle r="1.65" fill="#cbe2ff"/>
 </g>
 <g class="day" transform="translate(542.8 514.1)"><title>2026-12-24 · 2</title>
 <rect x="-1.25" width="2.5" height="2.9" fill="url(#beam)"/>
 <circle r="1.65" fill="#cbe2ff"/>
 </g>
-<g class="day" transform="translate(553.2 514.1)"><title>2026-12-25 · 2</title>
-<rect x="-1.25" width="2.5" height="2.9" fill="url(#beam)"/>
+<g class="day" transform="translate(553.2 515.5)"><title>2026-12-25 · 1</title>
+<rect x="-1.25" width="2.5" height="1.5" fill="url(#beam)"/>
 <circle r="1.65" fill="#cbe2ff"/>
 </g>
-<g class="day" transform="translate(563.5 514.1)"><title>2026-12-26 · 2</title>
-<rect x="-1.25" width="2.5" height="2.9" fill="url(#beam)"/>
+<g class="day" transform="translate(563.5 515.5)"><title>2026-12-26 · 1</title>
+<rect x="-1.25" width="2.5" height="1.5" fill="url(#beam)"/>
 <circle r="1.65" fill="#cbe2ff"/>
 </g>
-<g class="day" transform="translate(573.9 503.8)"><title>2026-12-27 · 9</title>
-<rect x="-1.25" width="2.5" height="13.2" fill="url(#beam)"/>
+<g class="day" transform="translate(573.9 506.7)"><title>2026-12-27 · 7</title>
+<rect x="-1.25" width="2.5" height="10.3" fill="url(#beam)"/>
 <circle r="1.65" fill="#cbe2ff"/>
 </g>
 <g class="day" transform="translate(584.3 517)"><title>2026-12-28 · 0</title>

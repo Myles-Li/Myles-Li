@@ -2,7 +2,7 @@
 
 [中文](README.zh.md) · [Explore Libra](https://myles-li.github.io/Myles-Li/atlas.html) · [AI research](https://github.com/Myles-AI-Research) · [Mathematics & puzzles](https://github.com/Myles-Math-Research) · [Physics](https://github.com/Myles-Physics-Research)
 
-[![204 · 2026-11-05 – 2026-12-30](libra.svg)](https://myles-li.github.io/Myles-Li/atlas.html)
+[![197 · 2026-11-05 – 2026-12-30](libra.svg)](https://myles-li.github.io/Myles-Li/atlas.html)
 
 The brightest stars in Libra show my pinned projects in GitHub order. Each ray shows a day with contributions in the last eight weeks. Taller rays mean more contributions. Gold marks the first and last days to reach the peak.
 
@@ -19,18 +19,18 @@ Projects by primary language  ·  Lean 19  ·  Python 14  ·  TeX 6  ·  Java 1
 | [failure-records](https://github.com/Myles-AI-Research/failure-records) |  | 0 | Python | 2026-12-30 03:53 |
 | [distillation-span-audit](https://github.com/Myles-AI-Research/distillation-span-audit) |  | 0 | Python | 2026-12-30 03:29 |
 | [grouped-moe-sign-feedback](https://github.com/Myles-AI-Research/grouped-moe-sign-feedback) |  | 0 | Lean | 2026-12-30 02:06 |
-| [isco-pressure-bounds](https://github.com/Myles-Li/isco-pressure-bounds) |  | 0 | Lean | 2026-12-27 17:04 |
-| [kerr-shadow-geometry](https://github.com/Myles-Li/kerr-shadow-geometry) | α² | 0 | Lean | 2026-12-27 17:02 |
-| [puzzle-distance-complexity](https://github.com/Myles-Li/puzzle-distance-complexity) |  | 0 | Lean | 2026-12-27 01:51 |
-| [loopover-5x5](https://github.com/Myles-Li/loopover-5x5) |  | 1 | Lean | 2026-12-26 00:07 |
-| [loopover-nrg-4x4](https://github.com/Myles-Li/loopover-nrg-4x4) | σ | 0 | Lean | 2026-12-24 04:39 |
+| [isco-pressure-bounds](https://github.com/Myles-Physics-Research/isco-pressure-bounds) |  | 0 | Lean | 2026-12-27 17:04 |
+| [kerr-shadow-geometry](https://github.com/Myles-Physics-Research/kerr-shadow-geometry) | α² | 0 | Lean | 2026-12-27 17:02 |
+| [puzzle-distance-complexity](https://github.com/Myles-Math-Research/puzzle-distance-complexity) |  | 0 | Lean | 2026-12-27 01:51 |
+| [loopover-5x5](https://github.com/Myles-Math-Research/loopover-5x5) |  | 1 | Lean | 2026-12-26 00:07 |
+| [loopover-nrg-4x4](https://github.com/Myles-Math-Research/loopover-nrg-4x4) | σ | 0 | Lean | 2026-12-24 04:39 |
 | [softmax-branch-survival](https://github.com/Myles-AI-Research/softmax-branch-survival) |  | 0 | Lean | 2026-12-24 02:43 |
-| [matmul-4x4-rank-41](https://github.com/Myles-Li/matmul-4x4-rank-41) | β | 1 | Lean | 2026-12-23 18:56 |
+| [matmul-4x4-rank-41](https://github.com/Myles-Math-Research/matmul-4x4-rank-41) | β | 1 | Lean | 2026-12-23 18:56 |
 | [unbiased-weighted-summation](https://github.com/Myles-AI-Research/unbiased-weighted-summation) |  | 0 | Lean | 2026-12-23 18:55 |
 | [moe-placement-regret](https://github.com/Myles-AI-Research/moe-placement-regret) | υ | 0 | Python | 2026-12-23 18:53 |
 | [finite-label-selection](https://github.com/Myles-AI-Research/finite-label-selection) |  | 0 | Lean | 2026-12-23 18:52 |
 | [grpo-rollout-limits](https://github.com/Myles-AI-Research/grpo-rollout-limits) |  | 0 | Lean | 2026-12-23 18:52 |
-| [mf01-five-products](https://github.com/Myles-Li/mf01-five-products) |  | 0 | Lean | 2026-12-23 18:51 |
+| [mf01-five-products](https://github.com/Myles-Math-Research/mf01-five-products) |  | 0 | Lean | 2026-12-23 18:51 |
 | [softmax-tail-mass](https://github.com/Myles-AI-Research/softmax-tail-mass) |  | 0 | Lean | 2026-12-23 18:51 |
 | [selective-recompute](https://github.com/Myles-AI-Research/selective-recompute) |  | 0 | Python | 2026-12-23 18:51 |
 | [sharded-nucleus-sampling](https://github.com/Myles-AI-Research/sharded-nucleus-sampling) | θ | 0 | Python | 2026-12-23 18:51 |

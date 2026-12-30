@@ -71,7 +71,7 @@
   },
   {
     "name": "isco-pressure-bounds",
-    "full_name": "Myles-Li/isco-pressure-bounds",
+    "full_name": "Myles-Physics-Research/isco-pressure-bounds",
     "language": "Lean",
     "stars": 0,
     "pushed": "2026-12-27T08:04:19Z",
@@ -81,7 +81,7 @@
   },
   {
     "name": "kerr-shadow-geometry",
-    "full_name": "Myles-Li/kerr-shadow-geometry",
+    "full_name": "Myles-Physics-Research/kerr-shadow-geometry",
     "language": "Lean",
     "stars": 0,
     "pushed": "2026-12-27T08:02:10Z",
@@ -93,7 +93,7 @@
   },
   {
     "name": "puzzle-distance-complexity",
-    "full_name": "Myles-Li/puzzle-distance-complexity",
+    "full_name": "Myles-Math-Research/puzzle-distance-complexity",
     "language": "Lean",
     "stars": 0,
     "pushed": "2026-12-26T16:51:47Z",
@@ -103,7 +103,7 @@
   },
   {
     "name": "loopover-5x5",
-    "full_name": "Myles-Li/loopover-5x5",
+    "full_name": "Myles-Math-Research/loopover-5x5",
     "language": "Lean",
     "stars": 1,
     "pushed": "2026-12-25T15:07:27Z",
@@ -113,7 +113,7 @@
   },
   {
     "name": "loopover-nrg-4x4",
-    "full_name": "Myles-Li/loopover-nrg-4x4",
+    "full_name": "Myles-Math-Research/loopover-nrg-4x4",
     "language": "Lean",
     "stars": 0,
     "pushed": "2026-12-23T19:39:27Z",
@@ -135,7 +135,7 @@
   },
   {
     "name": "matmul-4x4-rank-41",
-    "full_name": "Myles-Li/matmul-4x4-rank-41",
+    "full_name": "Myles-Math-Research/matmul-4x4-rank-41",
     "language": "Lean",
     "stars": 1,
     "pushed": "2026-12-23T09:56:26Z",
@@ -189,7 +189,7 @@
   },
   {
     "name": "mf01-five-products",
-    "full_name": "Myles-Li/mf01-five-products",
+    "full_name": "Myles-Math-Research/mf01-five-products",
     "language": "Lean",
     "stars": 0,
     "pushed": "2026-12-23T09:51:40Z",
