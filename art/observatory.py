@@ -284,6 +284,22 @@ def public_projects():
     return sorted(projects.values(), key=lambda p: p['pushed'], reverse=True)
 
 
+def profile_blocks(text):
+    """Only accept complete, disjoint pairs, including the original unnamed block."""
+    pattern = r'^<!-- projects:auto(?::([a-z][a-z0-9-]*))?:(start|end) -->$'
+    markers = list(re.finditer(pattern, text, re.MULTILINE))
+    if len(markers) % 2 or len(markers) != len(re.findall(r'<!--\s*projects:auto:', text)):
+        return []
+    seen, blocks = set(), []
+    for start, end in zip(markers[::2], markers[1::2]):
+        key = start[1]
+        if start[2] != 'start' or end[2] != 'end' or key != end[1] or key in seen:
+            return []
+        seen.add(key)
+        blocks.append(text[start.end():end.start()])
+    return blocks if None in seen else []
+
+
 def profile_files(owner):
     """Read the links already checked by the organization's public profile job."""
     url = f'https://raw.githubusercontent.com/{owner}/.github/main/profile/README.md'
@@ -295,19 +311,14 @@ def profile_files(owner):
     if len(body) > limit:
         return {}
     text = body.decode('utf-8-sig').replace('\r\n', '\n')
-    start, end = '<!-- projects:auto:start -->', '<!-- projects:auto:end -->'
-    if text.count(start) != 1 or text.count(end) != 1:
-        return {}
-    block = re.search(rf'^{start}\n(.*?)^{end}$', text, re.MULTILINE | re.DOTALL)
-    if not block:
-        return {}
+    blocks = profile_blocks(text)
 
     # Match only generated image links. The atlas encodes each segment again,
     # so keep decoded paths and reject ambiguous or noncanonical encodings.
     links = re.compile(rf'<a href="https://github\.com/{re.escape(owner)}/([\w.-]+)/blob/main/'
                        r'([^"\r\n]+)"><img [^<>\r\n]+></a>')
     candidates = {}
-    for name, target in links.findall(block[1]):
+    for name, target in links.findall('\n'.join(blocks)):
         path = unquote(target)
         if (not re.fullmatch(r'[\w./ +()-]+', path) or quote(path, safe='/') != target
                 or any(part in ('', '.', '..') for part in path.split('/'))):

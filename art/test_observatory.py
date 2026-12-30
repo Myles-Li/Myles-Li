@@ -314,6 +314,50 @@ class ProfileFileTests(unittest.TestCase):
                                    self.project(sky.OWNER, 'future-personal')])
             read.assert_not_called()
 
+    def test_named_blocks_and_original_skip_manual_chapters(self):
+        owner = sky.RESEARCH
+        projects = [self.project(owner, name) for name in ('first', 'other', 'last')]
+        manual = self.link('first', 'manual.pdf', owner) + self.link('other', 'manual.lean', owner)
+        text = '\r\n'.join([
+            '\ufeff## Memory', manual, '<!-- projects:auto:memory:start -->',
+            self.link('first', 'proof.lean', owner) + self.link('first', 'paper.pdf', owner),
+            '<!-- projects:auto:memory:end -->', '## More', manual, 'See `projects:auto:memory`.',
+            self.start, self.link('other', 'other.pdf', owner), self.end, manual,
+            '<!-- projects:auto:topic-2:start -->', self.link('last', 'src/Last.lean', owner),
+            '<!-- projects:auto:topic-2:end -->', manual,
+            '<!-- projects:auto:empty:start -->', '<!-- projects:auto:empty:end -->'])
+        with patch.object(sky, 'urlopen', return_value=self.response(text, owner)) as read:
+            sky.add_profile_files(projects)
+            read.assert_called_once()
+        self.assertEqual(projects, [
+            dict(self.project(owner, 'first'), pdf='paper.pdf', lean='proof.lean'),
+            dict(self.project(owner, 'other'), pdf='other.pdf'),
+            dict(self.project(owner, 'last'), lean='src/Last.lean')])
+
+    def test_conflicting_paths_in_different_blocks_are_still_ambiguous(self):
+        text = '\n'.join([self.start, self.link('future', 'one.pdf'), self.end,
+                          '<!-- projects:auto:math:start -->', self.link('future', 'two.pdf'),
+                          '<!-- projects:auto:math:end -->'])
+        with patch.object(sky, 'urlopen', return_value=self.response(text)):
+            self.assertEqual(sky.profile_files(sky.MATH), {})
+
+    def test_reject_entire_profile_if_any_block_is_malformed(self):
+        start = '<!-- projects:auto:math:start -->'
+        end = '<!-- projects:auto:math:end -->'
+        link = self.link('future', 'paper.pdf')
+        original = '\n'.join([self.start, link, self.end])
+        chapter = '\n'.join([start, link, end])
+        invalid = [chapter, original+'\n'+original, start+'\n'+original+'\n'+end,
+                   '\n'.join([self.start, start, link, self.end, end])]
+        for bad in (chapter+'\n'+chapter, start, end, end+'\n'+start,
+                    chapter.replace(end, end.replace('math', 'puzzles')),
+                    chapter.replace('math', 'bad_key'), chapter.replace('math', '2math'),
+                    chapter.replace('math', 'Math'), ' '+chapter, chapter+' extra'):
+            invalid.append(original+'\n'+bad)
+        for text in invalid:
+            with self.subTest(text=text), patch.object(sky, 'urlopen', return_value=self.response(text)):
+                self.assertEqual(sky.profile_files(sky.MATH), {})
+
     def test_ignore_ambiguous_offsite_cross_repo_and_unsafe_paths(self):
         name = 'future-a'
         links = [self.link(name, path) for path in (
