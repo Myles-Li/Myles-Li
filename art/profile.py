@@ -218,7 +218,8 @@ def profile(lang):
     lts = label('lts', lang, 'https://lefttosolve.com/p/aist-rank-4x4-matrix-multiplication-char0',
                 'Left to Solve', 104, 5, 82)
     attempt = t('My attempt','我的尝试')
-    log = label('attempt', lang, GIT+'/matmul-4x4-rank-41', attempt, *t((99, 5, 77), (80, 4, 60)))
+    log = label('attempt', lang, 'https://github.com/Myles-Math-Research/matmul-4x4-rank-41',
+                attempt, *t((99, 5, 77), (80, 4, 60)))
     question = t(f'Can you multiply two 4×4 matrices over the rationals with just 47 multiplications? I picked this {lts} problem for my first serious try at AI for Math. I didn’t solve it. {log}',
                  f'在有理数上，两个 4×4 矩阵相乘，只用 47 次乘法够吗？这是我第一次正式尝试 AI for Math 时从 {lts} 挑的题。我没解出来。{log}')
     suffix = t('','-zh')

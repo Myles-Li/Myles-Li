@@ -73,7 +73,7 @@
 <details>
 <summary><picture><source media="(prefers-color-scheme: dark)" width="91%" srcset="./assets/profile/first-zh.svg#night"><img align="absmiddle" width="91%" src="./assets/profile/first-zh.svg" alt="第一次就挑了道难度 100/100 的题"></picture></summary>
 
-在有理数上，两个 4×4 矩阵相乘，只用 47 次乘法够吗？这是我第一次正式尝试 AI for Math 时从 <a href="https://lefttosolve.com/p/aist-rank-4x4-matrix-multiplication-char0"><picture><source media="(prefers-color-scheme: dark)" width="104" srcset="./assets/profile/lts-link-zh.svg#night"><img align="absmiddle" width="104" src="./assets/profile/lts-link-zh.svg" alt="Left to Solve"></picture></a> 挑的题。我没解出来。<a href="https://github.com/Myles-Li/matmul-4x4-rank-41"><picture><source media="(prefers-color-scheme: dark)" width="80" srcset="./assets/profile/attempt-link-zh.svg#night"><img align="absmiddle" width="80" src="./assets/profile/attempt-link-zh.svg" alt="我的尝试"></picture></a>
+在有理数上，两个 4×4 矩阵相乘，只用 47 次乘法够吗？这是我第一次正式尝试 AI for Math 时从 <a href="https://lefttosolve.com/p/aist-rank-4x4-matrix-multiplication-char0"><picture><source media="(prefers-color-scheme: dark)" width="104" srcset="./assets/profile/lts-link-zh.svg#night"><img align="absmiddle" width="104" src="./assets/profile/lts-link-zh.svg" alt="Left to Solve"></picture></a> 挑的题。我没解出来。<a href="https://github.com/Myles-Math-Research/matmul-4x4-rank-41"><picture><source media="(prefers-color-scheme: dark)" width="80" srcset="./assets/profile/attempt-link-zh.svg#night"><img align="absmiddle" width="80" src="./assets/profile/attempt-link-zh.svg" alt="我的尝试"></picture></a>
 
 </details>
 

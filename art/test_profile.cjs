@@ -17,6 +17,7 @@ for (const lang of ['en', 'zh']) {
   const organization = 'https://github.com/Myles-AI-Research'
   const destination = lang === 'en' ? organization : organization + '/.github/blob/main/profile/README.zh.md'
   assert(md.includes('<a href="' + destination + '">'))
+  assert(md.includes('<a href="https://github.com/Myles-Math-Research/matmul-4x4-rank-41">'))
   assert(md.includes('atlas.html' + (lang === 'en' ? '' : '?lang=zh') + '#projects'))
   assert.equal((index.match(/<details>/g) || []).length, topics.length)
   assert.equal((index.match(/^- /gm) || []).length, research.length)

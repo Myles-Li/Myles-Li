@@ -25,7 +25,10 @@ if(zh){
   el('whitehole').href='./?lang=zh'
   el('notes').href='https://github.com/Myles-Li/Myles-Li/blob/main/whitehole/README.zh.md'
   el('lang').textContent='English'
-  el('research').href='https://github.com/Myles-AI-Research/.github/blob/main/profile/README.zh.md'
+  for(const link of document.querySelectorAll('#projectHead .refs a')){
+    if(Object.keys(researchTopics).some(owner=>link.href==='https://github.com/'+owner))
+      link.href+='/.github/blob/main/profile/README.zh.md'
+  }
   el('q').placeholder='搜索问题或仓库名'
   for(const [key,text] of Object.entries({topic:'研究方向',q:'搜索问题或仓库名',language:'主要语言',sort:'排序',map:'天秤座星图'}))
     el(key).setAttribute('aria-label',text)
