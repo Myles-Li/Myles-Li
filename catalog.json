@@ -1,5 +1,14 @@
 [
   {
+    "name": "attention-visibility",
+    "language": "Python",
+    "stars": 0,
+    "pushed": "2026-12-30T04:41:47Z",
+    "description": "Locate missing or extra attention keys from low-precision outputs, with Lean proofs, packed-image tests and numerical counterexamples.",
+    "x": 537,
+    "y": 192
+  },
+  {
     "name": "residual-freshness",
     "language": "Lean",
     "stars": 0,
@@ -34,15 +43,6 @@
     "description": "How much failure history does a new skill need? Storage bounds, Lean proofs and reproducible experiments for choosing an action after a skill upgrade.",
     "x": 72,
     "y": 125
-  },
-  {
-    "name": "attention-visibility",
-    "language": "Python",
-    "stars": 0,
-    "pushed": "2026-12-29T18:53:35Z",
-    "description": "Locate missing or extra attention keys from low-precision outputs, with Lean proofs, packed-image tests and numerical counterexamples.",
-    "x": 537,
-    "y": 192
   },
   {
     "name": "distillation-span-audit",

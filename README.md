@@ -2,7 +2,7 @@
 
 [中文](README.zh.md) · [Explore Libra](https://myles-li.github.io/Myles-Li/atlas.html)
 
-[![222 · 2026-11-04 – 2026-12-29](libra.svg)](https://myles-li.github.io/Myles-Li/atlas.html)
+[![232 · 2026-11-05 – 2026-12-30](libra.svg)](https://myles-li.github.io/Myles-Li/atlas.html)
 
 The brightest stars in Libra show my pinned projects in GitHub order. Each ray shows a day with contributions in the last eight weeks. Taller rays mean more contributions. Gold marks the first and last days to reach the peak.
 
@@ -12,11 +12,11 @@ Projects by primary language  ·  Lean 19  ·  Python 14  ·  TeX 6  ·  Java 1
 
 | Project | Pin | Stars | Primary language | Last push |
 | --- | --- | ---: | --- | --- |
+| [attention-visibility](https://github.com/Myles-Li/attention-visibility) |  | 0 | Python | 2026-12-30 13:41 |
 | [residual-freshness](https://github.com/Myles-Li/residual-freshness) |  | 0 | Lean | 2026-12-30 06:00 |
 | [adam-restart-precision](https://github.com/Myles-Li/adam-restart-precision) |  | 0 | Lean | 2026-12-30 05:48 |
 | [centered-maxrl-weights](https://github.com/Myles-Li/centered-maxrl-weights) |  | 0 | Python | 2026-12-30 05:24 |
 | [failure-records](https://github.com/Myles-Li/failure-records) |  | 0 | Python | 2026-12-30 03:53 |
-| [attention-visibility](https://github.com/Myles-Li/attention-visibility) |  | 0 | Python | 2026-12-30 03:53 |
 | [distillation-span-audit](https://github.com/Myles-Li/distillation-span-audit) |  | 0 | Python | 2026-12-30 03:29 |
 | [grouped-moe-sign-feedback](https://github.com/Myles-Li/grouped-moe-sign-feedback) |  | 0 | Lean | 2026-12-30 02:06 |
 | [isco-pressure-bounds](https://github.com/Myles-Li/isco-pressure-bounds) |  | 0 | Lean | 2026-12-27 17:04 |

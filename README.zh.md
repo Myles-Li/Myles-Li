@@ -2,7 +2,7 @@
 
 [English](README.md) · [探索天秤座](https://myles-li.github.io/Myles-Li/atlas.html?lang=zh)
 
-[![222 · 2026-11-04 – 2026-12-29](libra-zh.svg)](https://myles-li.github.io/Myles-Li/atlas.html?lang=zh)
+[![232 · 2026-11-05 – 2026-12-30](libra-zh.svg)](https://myles-li.github.io/Myles-Li/atlas.html?lang=zh)
 
 天秤座的亮星按 GitHub 置顶顺序分配。下方每条光线代表近八周内有贡献的一天，越高代表贡献越多。金色标出贡献数达到峰值的首日和末日。
 
@@ -12,11 +12,11 @@
 
 | 项目 | 置顶星位 | 星标 | 主要语言 | 最近推送 |
 | --- | --- | ---: | --- | --- |
+| [attention-visibility](https://github.com/Myles-Li/attention-visibility) |  | 0 | Python | 2026-12-30 13:41 |
 | [residual-freshness](https://github.com/Myles-Li/residual-freshness) |  | 0 | Lean | 2026-12-30 06:00 |
 | [adam-restart-precision](https://github.com/Myles-Li/adam-restart-precision) |  | 0 | Lean | 2026-12-30 05:48 |
 | [centered-maxrl-weights](https://github.com/Myles-Li/centered-maxrl-weights) |  | 0 | Python | 2026-12-30 05:24 |
 | [failure-records](https://github.com/Myles-Li/failure-records) |  | 0 | Python | 2026-12-30 03:53 |
-| [attention-visibility](https://github.com/Myles-Li/attention-visibility) |  | 0 | Python | 2026-12-30 03:53 |
 | [distillation-span-audit](https://github.com/Myles-Li/distillation-span-audit) |  | 0 | Python | 2026-12-30 03:29 |
 | [grouped-moe-sign-feedback](https://github.com/Myles-Li/grouped-moe-sign-feedback) |  | 0 | Lean | 2026-12-30 02:06 |
 | [isco-pressure-bounds](https://github.com/Myles-Li/isco-pressure-bounds) |  | 0 | Lean | 2026-12-27 17:04 |
