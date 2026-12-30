@@ -1,7 +1,7 @@
 [
   {
     "name": "attention-visibility",
-    "full_name": "Myles-Li/attention-visibility",
+    "full_name": "Myles-AI-Research/attention-visibility",
     "language": "Python",
     "stars": 0,
     "pushed": "2026-12-30T04:41:47Z",
@@ -11,7 +11,7 @@
   },
   {
     "name": "residual-freshness",
-    "full_name": "Myles-Li/residual-freshness",
+    "full_name": "Myles-AI-Research/residual-freshness",
     "language": "Lean",
     "stars": 0,
     "pushed": "2026-12-29T21:00:43Z",
@@ -21,7 +21,7 @@
   },
   {
     "name": "adam-restart-precision",
-    "full_name": "Myles-Li/adam-restart-precision",
+    "full_name": "Myles-AI-Research/adam-restart-precision",
     "language": "Lean",
     "stars": 0,
     "pushed": "2026-12-29T20:48:53Z",
@@ -31,7 +31,7 @@
   },
   {
     "name": "centered-maxrl-weights",
-    "full_name": "Myles-Li/centered-maxrl-weights",
+    "full_name": "Myles-AI-Research/centered-maxrl-weights",
     "language": "Python",
     "stars": 0,
     "pushed": "2026-12-29T20:24:53Z",
@@ -41,7 +41,7 @@
   },
   {
     "name": "failure-records",
-    "full_name": "Myles-Li/failure-records",
+    "full_name": "Myles-AI-Research/failure-records",
     "language": "Python",
     "stars": 0,
     "pushed": "2026-12-29T18:53:52Z",
@@ -51,7 +51,7 @@
   },
   {
     "name": "distillation-span-audit",
-    "full_name": "Myles-Li/distillation-span-audit",
+    "full_name": "Myles-AI-Research/distillation-span-audit",
     "language": "Python",
     "stars": 0,
     "pushed": "2026-12-29T18:29:18Z",
@@ -61,7 +61,7 @@
   },
   {
     "name": "grouped-moe-sign-feedback",
-    "full_name": "Myles-Li/grouped-moe-sign-feedback",
+    "full_name": "Myles-AI-Research/grouped-moe-sign-feedback",
     "language": "Lean",
     "stars": 0,
     "pushed": "2026-12-29T17:06:08Z",
@@ -125,7 +125,7 @@
   },
   {
     "name": "softmax-branch-survival",
-    "full_name": "Myles-Li/softmax-branch-survival",
+    "full_name": "Myles-AI-Research/softmax-branch-survival",
     "language": "Lean",
     "stars": 0,
     "pushed": "2026-12-23T17:43:30Z",
@@ -147,7 +147,7 @@
   },
   {
     "name": "unbiased-weighted-summation",
-    "full_name": "Myles-Li/unbiased-weighted-summation",
+    "full_name": "Myles-AI-Research/unbiased-weighted-summation",
     "language": "Lean",
     "stars": 0,
     "pushed": "2026-12-23T09:55:31Z",
@@ -157,7 +157,7 @@
   },
   {
     "name": "moe-placement-regret",
-    "full_name": "Myles-Li/moe-placement-regret",
+    "full_name": "Myles-AI-Research/moe-placement-regret",
     "language": "Python",
     "stars": 0,
     "pushed": "2026-12-23T09:53:37Z",
@@ -169,7 +169,7 @@
   },
   {
     "name": "finite-label-selection",
-    "full_name": "Myles-Li/finite-label-selection",
+    "full_name": "Myles-AI-Research/finite-label-selection",
     "language": "Lean",
     "stars": 0,
     "pushed": "2026-12-23T09:52:37Z",
@@ -179,7 +179,7 @@
   },
   {
     "name": "grpo-rollout-limits",
-    "full_name": "Myles-Li/grpo-rollout-limits",
+    "full_name": "Myles-AI-Research/grpo-rollout-limits",
     "language": "Lean",
     "stars": 0,
     "pushed": "2026-12-23T09:52:17Z",
@@ -199,7 +199,7 @@
   },
   {
     "name": "softmax-tail-mass",
-    "full_name": "Myles-Li/softmax-tail-mass",
+    "full_name": "Myles-AI-Research/softmax-tail-mass",
     "language": "Lean",
     "stars": 0,
     "pushed": "2026-12-23T09:51:28Z",
@@ -209,7 +209,7 @@
   },
   {
     "name": "selective-recompute",
-    "full_name": "Myles-Li/selective-recompute",
+    "full_name": "Myles-AI-Research/selective-recompute",
     "language": "Python",
     "stars": 0,
     "pushed": "2026-12-23T09:51:27Z",
@@ -219,7 +219,7 @@
   },
   {
     "name": "sharded-nucleus-sampling",
-    "full_name": "Myles-Li/sharded-nucleus-sampling",
+    "full_name": "Myles-AI-Research/sharded-nucleus-sampling",
     "language": "Python",
     "stars": 0,
     "pushed": "2026-12-23T09:51:15Z",
@@ -231,7 +231,7 @@
   },
   {
     "name": "robust-permutation-composition",
-    "full_name": "Myles-Li/robust-permutation-composition",
+    "full_name": "Myles-AI-Research/robust-permutation-composition",
     "language": "Python",
     "stars": 0,
     "pushed": "2026-12-23T09:50:54Z",
@@ -241,7 +241,7 @@
   },
   {
     "name": "source-count-audits",
-    "full_name": "Myles-Li/source-count-audits",
+    "full_name": "Myles-AI-Research/source-count-audits",
     "language": "Python",
     "stars": 0,
     "pushed": "2026-12-23T09:50:50Z",
@@ -251,7 +251,7 @@
   },
   {
     "name": "shared-softmax-kl",
-    "full_name": "Myles-Li/shared-softmax-kl",
+    "full_name": "Myles-AI-Research/shared-softmax-kl",
     "language": "TeX",
     "stars": 0,
     "pushed": "2026-12-23T09:50:40Z",
@@ -261,7 +261,7 @@
   },
   {
     "name": "plan-checks",
-    "full_name": "Myles-Li/plan-checks",
+    "full_name": "Myles-AI-Research/plan-checks",
     "language": "Python",
     "stars": 0,
     "pushed": "2026-12-23T09:50:18Z",
@@ -271,7 +271,7 @@
   },
   {
     "name": "lora-merge-capacity",
-    "full_name": "Myles-Li/lora-merge-capacity",
+    "full_name": "Myles-AI-Research/lora-merge-capacity",
     "language": "Python",
     "stars": 0,
     "pushed": "2026-12-23T09:50:04Z",
@@ -281,7 +281,7 @@
   },
   {
     "name": "ridge-gains",
-    "full_name": "Myles-Li/ridge-gains",
+    "full_name": "Myles-AI-Research/ridge-gains",
     "language": "Python",
     "stars": 0,
     "pushed": "2026-12-23T09:49:39Z",
@@ -291,7 +291,7 @@
   },
   {
     "name": "bounded-training-targets",
-    "full_name": "Myles-Li/bounded-training-targets",
+    "full_name": "Myles-AI-Research/bounded-training-targets",
     "language": "TeX",
     "stars": 0,
     "pushed": "2026-12-23T09:48:52Z",
@@ -301,7 +301,7 @@
   },
   {
     "name": "adam-subspace-limits",
-    "full_name": "Myles-Li/adam-subspace-limits",
+    "full_name": "Myles-AI-Research/adam-subspace-limits",
     "language": "Python",
     "stars": 0,
     "pushed": "2026-12-23T09:47:15Z",
@@ -311,7 +311,7 @@
   },
   {
     "name": "short-menu-attention",
-    "full_name": "Myles-Li/short-menu-attention",
+    "full_name": "Myles-AI-Research/short-menu-attention",
     "language": "TeX",
     "stars": 0,
     "pushed": "2026-12-23T09:46:50Z",
@@ -321,7 +321,7 @@
   },
   {
     "name": "robust-latest-read",
-    "full_name": "Myles-Li/robust-latest-read",
+    "full_name": "Myles-AI-Research/robust-latest-read",
     "language": "Lean",
     "stars": 0,
     "pushed": "2026-12-23T09:46:27Z",
@@ -331,7 +331,7 @@
   },
   {
     "name": "query-replay",
-    "full_name": "Myles-Li/query-replay",
+    "full_name": "Myles-AI-Research/query-replay",
     "language": "TeX",
     "stars": 0,
     "pushed": "2026-12-23T09:46:24Z",
@@ -341,7 +341,7 @@
   },
   {
     "name": "single-score-memory",
-    "full_name": "Myles-Li/single-score-memory",
+    "full_name": "Myles-AI-Research/single-score-memory",
     "language": "TeX",
     "stars": 0,
     "pushed": "2026-12-23T09:46:19Z",
@@ -351,7 +351,7 @@
   },
   {
     "name": "jr313-lean",
-    "full_name": "Myles-Li/jr313-lean",
+    "full_name": "Myles-AI-Research/jr313-lean",
     "language": "Lean",
     "stars": 1,
     "pushed": "2026-12-23T09:46:16Z",
@@ -363,7 +363,7 @@
   },
   {
     "name": "parallel-sampling-shared-choices",
-    "full_name": "Myles-Li/parallel-sampling-shared-choices",
+    "full_name": "Myles-AI-Research/parallel-sampling-shared-choices",
     "language": "TeX",
     "stars": 0,
     "pushed": "2026-12-23T09:45:21Z",
@@ -373,7 +373,7 @@
   },
   {
     "name": "first-symbol-memory",
-    "full_name": "Myles-Li/first-symbol-memory",
+    "full_name": "Myles-AI-Research/first-symbol-memory",
     "language": "Lean",
     "stars": 0,
     "pushed": "2026-12-23T09:45:16Z",
@@ -383,7 +383,7 @@
   },
   {
     "name": "shared-witness-or-codes",
-    "full_name": "Myles-Li/shared-witness-or-codes",
+    "full_name": "Myles-AI-Research/shared-witness-or-codes",
     "language": "Python",
     "stars": 0,
     "pushed": "2026-12-23T09:45:13Z",
@@ -393,7 +393,7 @@
   },
   {
     "name": "masked-order-audit",
-    "full_name": "Myles-Li/masked-order-audit",
+    "full_name": "Myles-AI-Research/masked-order-audit",
     "language": "Lean",
     "stars": 0,
     "pushed": "2026-12-23T09:44:24Z",
