@@ -20,6 +20,14 @@ def repo(owner, name, **overrides):
     return {**record, **overrides}
 
 
+def contribution_calendar():
+    today = datetime.now(sky.JST).date()
+    return ''.join(
+        f'<td data-date="{today-timedelta(days=i)}" data-level="0" id="d{i}"></td>'
+        f'<tool-tip for="d{i}">No contributions on day {i}</tool-tip>'
+        for i in range(sky.WINDOW))
+
+
 class TransferTests(unittest.TestCase):
     def setUp(self):
         self.notes = json.loads((sky.DOCS/'projects.json').read_text(encoding='utf8'))
@@ -156,11 +164,7 @@ class TransferTests(unittest.TestCase):
         old = base64.b64encode(json.dumps(previous).encode()).decode()
         pages = [json.dumps(rows) for rows in self.rows.values()]
         pages.insert(2, json.dumps([repo(sky.MATH, f'fork-{i}', fork=True) for i in range(100)]))
-        today = datetime.now(sky.JST).date()
-        calendar = ''.join(
-            f'<td data-date="{today-timedelta(days=i)}" data-level="0" id="d{i}"></td>'
-            f'<tool-tip for="d{i}">No contributions on day {i}</tool-tip>'
-            for i in range(sky.WINDOW))
+        calendar = contribution_calendar()
         with TemporaryDirectory() as folder, patch.object(sky, 'OUT', Path(folder)), \
                 patch.object(sky, 'pinned', return_value=names), \
                 patch.object(sky, 'refreshed_this_hour', return_value=True) as recent, \
@@ -250,6 +254,94 @@ class TransferTests(unittest.TestCase):
                 expected = 'Bearer test' if token and req.host == 'api.github.com' else None
                 self.assertEqual(req.get_header('Authorization'), expected)
             self.assertEqual(send.call_args_list[0].args[0].get_method(), 'POST' if token else 'GET')
+
+
+class ProfileFileTests(unittest.TestCase):
+    start = '<!-- projects:auto:start -->'
+    end = '<!-- projects:auto:end -->'
+
+    @staticmethod
+    def project(owner, name):
+        return dict(name=name, full_name=f'{owner}/{name}', language='Lean', stars=0,
+                    pushed='2026-01-01T04:00:00Z')
+
+    @staticmethod
+    def link(name, path, owner=sky.MATH, branch='main'):
+        href = f'https://github.com/{owner}/{name}/blob/{branch}/{path}'
+        return f'<a href="{href}"><img src="icon.svg" height="30" alt="file"></a>'
+
+    @staticmethod
+    def response(text, owner=sky.MATH):
+        reply = BytesIO(text.encode() if isinstance(text, str) else text)
+        reply.status = 200
+        reply.url = f'https://raw.githubusercontent.com/{owner}/.github/main/profile/README.md'
+        return reply
+
+    def test_files_reach_catalog_once_per_org_only_when_redrawing(self):
+        projects = [self.project(sky.PHYSICS, 'future-physics'), self.project(sky.MATH, 'future-a'),
+                    self.project(sky.MATH, 'future-b'), self.project(sky.MATH, 'matmul-4x4-rank-41')]
+        links = (self.link('future-a', 'papers/Note%20%281%29.pdf') +
+                 self.link('future-a', 'src/%E8%AF%81%E6%98%8E.lean') +
+                 self.link('future-b', 'B%2BC.PDF') +
+                 self.link('matmul-4x4-rank-41', 'ignore.pdf'))
+        outside = self.link('future-b', 'ignore.lean')
+        response = self.response(f'{outside}\r\n{self.start}\r\n  {links}\r\n{self.end}\r\n{outside}')
+        with TemporaryDirectory() as folder, patch.object(sky, 'OUT', Path(folder)), \
+                patch.object(sky, 'pinned', return_value=[]), patch.object(sky, 'public_projects', return_value=projects), \
+                patch.object(sky, 'fetch', return_value=contribution_calendar()) as fetch, \
+                patch.object(sky, 'urlopen', side_effect=[sky.URLError('offline'), response]) as read:
+            sky.main()
+            self.assertEqual(read.call_count, 2)
+            self.assertEqual(read.call_args_list[1].args[0].full_url, response.url)
+            self.assertIsNone(read.call_args_list[1].args[0].get_header('Authorization'))
+            raw = (sky.OUT/'catalog.json').read_bytes()
+            physics, first, second, manual = json.loads(raw)
+            self.assertEqual(physics['name'], 'future-physics')
+            self.assertNotIn('pdf', physics)
+            self.assertEqual(first['pdf'], 'papers/Note (1).pdf')
+            self.assertEqual(first['lean'], 'src/证明.lean')
+            self.assertEqual(second['pdf'], 'B+C.PDF')
+            self.assertNotIn('lean', second)
+            self.assertNotIn('pdf', manual)
+            fetch.return_value = json.dumps({'content': base64.b64encode(raw).decode()})
+            read.reset_mock()
+            sky.main(if_pins_changed=True)
+            read.assert_not_called()
+
+    def test_no_requests_for_existing_notes_and_personal_projects(self):
+        with patch.object(sky, 'urlopen') as read:
+            sky.add_profile_files([self.project(sky.MATH, 'four-point-circles-13'),
+                                   self.project(sky.OWNER, 'future-personal')])
+            read.assert_not_called()
+
+    def test_ignore_ambiguous_offsite_cross_repo_and_unsafe_paths(self):
+        name = 'future-a'
+        links = [self.link(name, path) for path in (
+            '../a.lean', 'dir/./a.lean', '/root.lean', 'dir//a.lean', 'a%2Fb.lean',
+            '%2E%2E/a.lean', '%252E%252E/a.lean', 'a%5Cb.lean', 'src/%00a.lean',
+            'a.lean?file=b.lean', 'a.lean#x', 'file.txt', 'first.pdf', 'second.pdf')]
+        links.extend([self.link('other', 'elsewhere.lean'),
+                      self.link(name, 'other.lean', owner=sky.RESEARCH),
+                      self.link(name, 'wrong.lean', branch='dev'),
+                      self.link(name, 'offsite.lean').replace('github.com/', 'github.com.example/'),
+                      self.link(name, 'text.lean').replace('<img ', '<span ')])
+        text = f"{self.start}\n{''.join(links)}\n{self.end}"
+        project = self.project(sky.MATH, name)
+        with patch.object(sky, 'urlopen', return_value=self.response(text)):
+            sky.add_profile_files([project])
+        self.assertEqual(project, self.project(sky.MATH, name))
+
+    def test_malformed_profiles_fall_back_without_blocking_the_project(self):
+        valid = f"{self.start}\n{self.link('future-a', 'real.pdf')}\n{self.end}"
+        moved = self.response(valid)
+        moved.url = 'https://example.org/README.md'
+        for reply in (moved, self.response(valid+self.end), self.response(valid.replace(self.start, '')),
+                      self.response('text '+valid), self.response(b'\xff'+valid.encode()),
+                      self.response(valid+'\n'+'a'*(512*1024)), TimeoutError()):
+            project = self.project(sky.MATH, 'future-a')
+            with patch.object(sky, 'urlopen', side_effect=[reply]):
+                sky.add_profile_files([project])
+            self.assertNotIn('pdf', project)
 
 
 class RefreshTests(unittest.TestCase):

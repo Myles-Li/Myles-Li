@@ -12,6 +12,7 @@ from html import escape
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.error import URLError
+from urllib.parse import quote, unquote
 from urllib.request import Request, urlopen
 
 OWNER = 'Myles-Li'
@@ -283,6 +284,59 @@ def public_projects():
     return sorted(projects.values(), key=lambda p: p['pushed'], reverse=True)
 
 
+def profile_files(owner):
+    """Read the links already checked by the organization's public profile job."""
+    url = f'https://raw.githubusercontent.com/{owner}/.github/main/profile/README.md'
+    limit = 512 * 1024
+    with urlopen(Request(url, headers={'User-Agent': 'Myles-Li-profile'}), timeout=10) as reply:
+        if reply.status != 200 or reply.url != url:
+            return {}
+        body = reply.read(limit+1)
+    if len(body) > limit:
+        return {}
+    text = body.decode('utf-8-sig').replace('\r\n', '\n')
+    start, end = '<!-- projects:auto:start -->', '<!-- projects:auto:end -->'
+    if text.count(start) != 1 or text.count(end) != 1:
+        return {}
+    block = re.search(rf'^{start}\n(.*?)^{end}$', text, re.MULTILINE | re.DOTALL)
+    if not block:
+        return {}
+
+    # Match only generated image links. The atlas encodes each segment again,
+    # so keep decoded paths and reject ambiguous or noncanonical encodings.
+    links = re.compile(rf'<a href="https://github\.com/{re.escape(owner)}/([\w.-]+)/blob/main/'
+                       r'([^"\r\n]+)"><img [^<>\r\n]+></a>')
+    candidates = {}
+    for name, target in links.findall(block[1]):
+        path = unquote(target)
+        if (not re.fullmatch(r'[\w./ +()-]+', path) or quote(path, safe='/') != target
+                or any(part in ('', '.', '..') for part in path.split('/'))):
+            continue
+        kind = path.rpartition('.')[2].lower()
+        if kind in ('pdf', 'lean') and '.' in path:
+            candidates.setdefault((name, kind), set()).add(path)
+    return {key: next(iter(paths)) for key, paths in candidates.items() if len(paths) == 1}
+
+
+def add_profile_files(projects):
+    known, _ = project_keys()
+    pending = {}
+    for project in projects:
+        owner, _, name = full_name(project).partition('/')
+        if owner in ORG_TOPICS and name == project['name'] and name.lower() not in known:
+            pending.setdefault(owner, {})[name] = project
+    for owner, targets in pending.items():
+        try:
+            files = profile_files(owner)
+        except Exception as error:
+            # These optional links must never delay publication until a later run.
+            print(f'Skipping optional files for {owner} ({type(error).__name__}).')
+            continue
+        for (name, kind), path in files.items():
+            if name in targets:
+                targets[name][kind] = path
+
+
 def snapshot(names, projects):
     arrange(projects, names)
     print('Public pins in display order:', ', '.join(pin_order(projects)) or '(none)')
@@ -293,6 +347,7 @@ def snapshot(names, projects):
     counts = [cal.counts[cal.days[d]] for d in days]
     if not projects or abs((datetime.now(JST).date()-end).days) > 2:
         raise ValueError('Incomplete public data. Keeping the previous snapshot.')
+    add_profile_files(projects)
     return projects, days, counts
 
 
