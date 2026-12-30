@@ -2,11 +2,11 @@
 
 [中文](README.zh.md) · [Explore Libra](https://myles-li.github.io/Myles-Li/atlas.html)
 
-[![232 · 2026-11-05 – 2026-12-30](libra.svg)](https://myles-li.github.io/Myles-Li/atlas.html)
+[![233 · 2026-11-05 – 2026-12-30](libra.svg)](https://myles-li.github.io/Myles-Li/atlas.html)
 
 The brightest stars in Libra show my pinned projects in GitHub order. Each ray shows a day with contributions in the last eight weeks. Taller rays mean more contributions. Gold marks the first and last days to reach the peak.
 
-Stars received and primary language counts cover my public projects, excluding forks and the profile repository. The calendar comes from my public GitHub profile. Sorted by latest push, in UTC+9.
+Stars and languages cover public projects from Myles-Li and Myles-AI-Research, excluding forks and the two profile repositories. The calendar comes from my public GitHub profile. Sorted by latest push, in UTC+9.
 
 Projects by primary language  ·  Lean 19  ·  Python 14  ·  TeX 6  ·  Java 1
 

@@ -397,7 +397,7 @@ svg[lang="zh"] text:not(.title){font-family:SourceSerif,LibraCaption,'Songti SC'
 <text x="53" y="137" text-anchor="start" font-size="63" class="title" letter-spacing="13">LIBRA</text>
 <path transform="translate(277 102)" d="M-7 7L7 -7M-5 -7H7V5" fill="none" stroke="#ffcfaa" stroke-width="1.65"/>
 <text x="56" y="187" text-anchor="start" font-size="24" class="ice number" letter-spacing="0">40 个项目</text><g transform="translate(208.6 178.2) scale(1.000)"><title>收到 5 个星标</title><path class="marker" d="M0-11 3-3.8 10.6-3.3 4.6 1.8 6.5 9 0 5.1 -6.5 9 -4.6 1.8 -10.6-3.3 -3-3.8Z"/></g><text x="230.4" y="187" text-anchor="start" font-size="24" class="gold number" letter-spacing="0">5</text>
-<text x="56" y="361" text-anchor="start" font-size="21" class="ice" letter-spacing="0">近 8 周贡献 232 次</text>
+<text x="56" y="361" text-anchor="start" font-size="21" class="ice" letter-spacing="0">近 8 周贡献 233 次</text>
 <text x="944" y="361" text-anchor="end" font-size="20" class="note meta" letter-spacing="0">最长连续 8 天</text>
 <path d="M56 434H944" stroke="#384a63"/>
 <g class="day" transform="translate(56.0 430.1)"><title>2026-11-05 · 3</title>
@@ -557,8 +557,8 @@ svg[lang="zh"] text:not(.title){font-family:SourceSerif,LibraCaption,'Songti SC'
 <rect x="-1.25" width="2.5" height="14.4" fill="url(#beam)"/>
 <circle r="1.65" fill="#cbe2ff"/>
 </g>
-<g class="day" transform="translate(944.0 420.9)"><title>2026-12-30 · 10</title>
-<rect x="-1.25" width="2.5" height="13.1" fill="url(#beam)"/>
+<g class="day" transform="translate(944.0 419.6)"><title>2026-12-30 · 11</title>
+<rect x="-1.25" width="2.5" height="14.4" fill="url(#beam)"/>
 <circle r="1.65" fill="#cbe2ff"/>
 </g>
 <text x="56" y="465" text-anchor="start" font-size="18" class="meta" letter-spacing="0">11 月 5 日</text>

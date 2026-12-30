@@ -1,6 +1,7 @@
 [
   {
     "name": "attention-visibility",
+    "full_name": "Myles-Li/attention-visibility",
     "language": "Python",
     "stars": 0,
     "pushed": "2026-12-30T04:41:47Z",
@@ -10,6 +11,7 @@
   },
   {
     "name": "residual-freshness",
+    "full_name": "Myles-Li/residual-freshness",
     "language": "Lean",
     "stars": 0,
     "pushed": "2026-12-29T21:00:43Z",
@@ -19,6 +21,7 @@
   },
   {
     "name": "adam-restart-precision",
+    "full_name": "Myles-Li/adam-restart-precision",
     "language": "Lean",
     "stars": 0,
     "pushed": "2026-12-29T20:48:53Z",
@@ -28,6 +31,7 @@
   },
   {
     "name": "centered-maxrl-weights",
+    "full_name": "Myles-Li/centered-maxrl-weights",
     "language": "Python",
     "stars": 0,
     "pushed": "2026-12-29T20:24:53Z",
@@ -37,6 +41,7 @@
   },
   {
     "name": "failure-records",
+    "full_name": "Myles-Li/failure-records",
     "language": "Python",
     "stars": 0,
     "pushed": "2026-12-29T18:53:52Z",
@@ -46,6 +51,7 @@
   },
   {
     "name": "distillation-span-audit",
+    "full_name": "Myles-Li/distillation-span-audit",
     "language": "Python",
     "stars": 0,
     "pushed": "2026-12-29T18:29:18Z",
@@ -55,6 +61,7 @@
   },
   {
     "name": "grouped-moe-sign-feedback",
+    "full_name": "Myles-Li/grouped-moe-sign-feedback",
     "language": "Lean",
     "stars": 0,
     "pushed": "2026-12-29T17:06:08Z",
@@ -64,6 +71,7 @@
   },
   {
     "name": "isco-pressure-bounds",
+    "full_name": "Myles-Li/isco-pressure-bounds",
     "language": "Lean",
     "stars": 0,
     "pushed": "2026-12-27T08:04:19Z",
@@ -73,6 +81,7 @@
   },
   {
     "name": "kerr-shadow-geometry",
+    "full_name": "Myles-Li/kerr-shadow-geometry",
     "language": "Lean",
     "stars": 0,
     "pushed": "2026-12-27T08:02:10Z",
@@ -84,6 +93,7 @@
   },
   {
     "name": "puzzle-distance-complexity",
+    "full_name": "Myles-Li/puzzle-distance-complexity",
     "language": "Lean",
     "stars": 0,
     "pushed": "2026-12-26T16:51:47Z",
@@ -93,6 +103,7 @@
   },
   {
     "name": "loopover-5x5",
+    "full_name": "Myles-Li/loopover-5x5",
     "language": "Lean",
     "stars": 1,
     "pushed": "2026-12-25T15:07:27Z",
@@ -102,6 +113,7 @@
   },
   {
     "name": "loopover-nrg-4x4",
+    "full_name": "Myles-Li/loopover-nrg-4x4",
     "language": "Lean",
     "stars": 0,
     "pushed": "2026-12-23T19:39:27Z",
@@ -113,6 +125,7 @@
   },
   {
     "name": "softmax-branch-survival",
+    "full_name": "Myles-Li/softmax-branch-survival",
     "language": "Lean",
     "stars": 0,
     "pushed": "2026-12-23T17:43:30Z",
@@ -122,6 +135,7 @@
   },
   {
     "name": "matmul-4x4-rank-41",
+    "full_name": "Myles-Li/matmul-4x4-rank-41",
     "language": "Lean",
     "stars": 1,
     "pushed": "2026-12-23T09:56:26Z",
@@ -133,6 +147,7 @@
   },
   {
     "name": "unbiased-weighted-summation",
+    "full_name": "Myles-Li/unbiased-weighted-summation",
     "language": "Lean",
     "stars": 0,
     "pushed": "2026-12-23T09:55:31Z",
@@ -142,6 +157,7 @@
   },
   {
     "name": "moe-placement-regret",
+    "full_name": "Myles-Li/moe-placement-regret",
     "language": "Python",
     "stars": 0,
     "pushed": "2026-12-23T09:53:37Z",
@@ -153,6 +169,7 @@
   },
   {
     "name": "finite-label-selection",
+    "full_name": "Myles-Li/finite-label-selection",
     "language": "Lean",
     "stars": 0,
     "pushed": "2026-12-23T09:52:37Z",
@@ -162,6 +179,7 @@
   },
   {
     "name": "grpo-rollout-limits",
+    "full_name": "Myles-Li/grpo-rollout-limits",
     "language": "Lean",
     "stars": 0,
     "pushed": "2026-12-23T09:52:17Z",
@@ -171,6 +189,7 @@
   },
   {
     "name": "mf01-five-products",
+    "full_name": "Myles-Li/mf01-five-products",
     "language": "Lean",
     "stars": 0,
     "pushed": "2026-12-23T09:51:40Z",
@@ -180,6 +199,7 @@
   },
   {
     "name": "softmax-tail-mass",
+    "full_name": "Myles-Li/softmax-tail-mass",
     "language": "Lean",
     "stars": 0,
     "pushed": "2026-12-23T09:51:28Z",
@@ -189,6 +209,7 @@
   },
   {
     "name": "selective-recompute",
+    "full_name": "Myles-Li/selective-recompute",
     "language": "Python",
     "stars": 0,
     "pushed": "2026-12-23T09:51:27Z",
@@ -198,6 +219,7 @@
   },
   {
     "name": "sharded-nucleus-sampling",
+    "full_name": "Myles-Li/sharded-nucleus-sampling",
     "language": "Python",
     "stars": 0,
     "pushed": "2026-12-23T09:51:15Z",
@@ -209,6 +231,7 @@
   },
   {
     "name": "robust-permutation-composition",
+    "full_name": "Myles-Li/robust-permutation-composition",
     "language": "Python",
     "stars": 0,
     "pushed": "2026-12-23T09:50:54Z",
@@ -218,6 +241,7 @@
   },
   {
     "name": "source-count-audits",
+    "full_name": "Myles-Li/source-count-audits",
     "language": "Python",
     "stars": 0,
     "pushed": "2026-12-23T09:50:50Z",
@@ -227,6 +251,7 @@
   },
   {
     "name": "shared-softmax-kl",
+    "full_name": "Myles-Li/shared-softmax-kl",
     "language": "TeX",
     "stars": 0,
     "pushed": "2026-12-23T09:50:40Z",
@@ -236,6 +261,7 @@
   },
   {
     "name": "plan-checks",
+    "full_name": "Myles-Li/plan-checks",
     "language": "Python",
     "stars": 0,
     "pushed": "2026-12-23T09:50:18Z",
@@ -245,6 +271,7 @@
   },
   {
     "name": "lora-merge-capacity",
+    "full_name": "Myles-Li/lora-merge-capacity",
     "language": "Python",
     "stars": 0,
     "pushed": "2026-12-23T09:50:04Z",
@@ -254,6 +281,7 @@
   },
   {
     "name": "ridge-gains",
+    "full_name": "Myles-Li/ridge-gains",
     "language": "Python",
     "stars": 0,
     "pushed": "2026-12-23T09:49:39Z",
@@ -263,6 +291,7 @@
   },
   {
     "name": "bounded-training-targets",
+    "full_name": "Myles-Li/bounded-training-targets",
     "language": "TeX",
     "stars": 0,
     "pushed": "2026-12-23T09:48:52Z",
@@ -272,6 +301,7 @@
   },
   {
     "name": "adam-subspace-limits",
+    "full_name": "Myles-Li/adam-subspace-limits",
     "language": "Python",
     "stars": 0,
     "pushed": "2026-12-23T09:47:15Z",
@@ -281,6 +311,7 @@
   },
   {
     "name": "short-menu-attention",
+    "full_name": "Myles-Li/short-menu-attention",
     "language": "TeX",
     "stars": 0,
     "pushed": "2026-12-23T09:46:50Z",
@@ -290,6 +321,7 @@
   },
   {
     "name": "robust-latest-read",
+    "full_name": "Myles-Li/robust-latest-read",
     "language": "Lean",
     "stars": 0,
     "pushed": "2026-12-23T09:46:27Z",
@@ -299,6 +331,7 @@
   },
   {
     "name": "query-replay",
+    "full_name": "Myles-Li/query-replay",
     "language": "TeX",
     "stars": 0,
     "pushed": "2026-12-23T09:46:24Z",
@@ -308,6 +341,7 @@
   },
   {
     "name": "single-score-memory",
+    "full_name": "Myles-Li/single-score-memory",
     "language": "TeX",
     "stars": 0,
     "pushed": "2026-12-23T09:46:19Z",
@@ -317,6 +351,7 @@
   },
   {
     "name": "jr313-lean",
+    "full_name": "Myles-Li/jr313-lean",
     "language": "Lean",
     "stars": 1,
     "pushed": "2026-12-23T09:46:16Z",
@@ -328,6 +363,7 @@
   },
   {
     "name": "parallel-sampling-shared-choices",
+    "full_name": "Myles-Li/parallel-sampling-shared-choices",
     "language": "TeX",
     "stars": 0,
     "pushed": "2026-12-23T09:45:21Z",
@@ -337,6 +373,7 @@
   },
   {
     "name": "first-symbol-memory",
+    "full_name": "Myles-Li/first-symbol-memory",
     "language": "Lean",
     "stars": 0,
     "pushed": "2026-12-23T09:45:16Z",
@@ -346,6 +383,7 @@
   },
   {
     "name": "shared-witness-or-codes",
+    "full_name": "Myles-Li/shared-witness-or-codes",
     "language": "Python",
     "stars": 0,
     "pushed": "2026-12-23T09:45:13Z",
@@ -355,6 +393,7 @@
   },
   {
     "name": "masked-order-audit",
+    "full_name": "Myles-Li/masked-order-audit",
     "language": "Lean",
     "stars": 0,
     "pushed": "2026-12-23T09:44:24Z",
@@ -364,6 +403,7 @@
   },
   {
     "name": "Cijian",
+    "full_name": "Myles-Li/Cijian",
     "language": "Java",
     "stars": 2,
     "pushed": "2026-12-14T06:44:42Z",
