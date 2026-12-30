@@ -15,12 +15,20 @@ if(zh) {
   el('dismiss').setAttribute('aria-label','关闭项目')
 }
 const echo = el('echo'), zoom = el('zoom')
+const quality = el('quality'), qualityNote = el('quality-note')
 const clamp = (x,a,b) => Math.min(b,Math.max(a,x))
 let gl, program, scheduled = 0, running = false, last = 0
 let phase = .45, tilt = 0, angle = .177, drag = null
 let budget = matchMedia('(max-width: 840px)').matches ? 132000 : 270000
 let slow = 0, ready = false
+let liveHD = false, still = false, stillTimer = 0, fence = null, lastDraw = 0
 const uniforms = {}
+function showQuality(){
+  quality.setAttribute('aria-pressed',String(liveHD))
+  const note=liveHD ? t('Full detail · May lower frame rate','持续高清 · 帧率可能降低')
+    : t(running?'Auto · Pause for full detail':'Auto · Full detail when paused','自动画质 · 暂停时显示高清')
+  if(qualityNote.textContent!==note) qualityNote.textContent=note
+}
 function compile(kind, source) {
   const shader = gl.createShader(kind)
   gl.shaderSource(shader, '#version 300 es\nprecision highp float;\n'+source)
@@ -28,11 +36,15 @@ function compile(kind, source) {
   gl.attachShader(program,shader)
   gl.deleteShader(shader)
 }
-function fit(pixels=budget) {
+function fit(detail) {
+  const pixels = detail ? (innerWidth < 840 ? 720000 : 1960000) : budget
   const scale = Math.min(2,devicePixelRatio,Math.sqrt(pixels/(innerWidth*innerHeight)))
-  field.width = Math.max(1,Math.floor(innerWidth*scale))
-  field.height = Math.max(1,Math.floor(innerHeight*scale))
-  gl.viewport(0,0,field.width,field.height)
+  const width = Math.max(1,Math.floor(innerWidth*scale))
+  const height = Math.max(1,Math.floor(innerHeight*scale))
+  if(field.width===width && field.height===height)return
+  field.width = width
+  field.height = height
+  gl.viewport(0,0,width,height)
 }
 function paint() {
   const aspect = field.width/field.height
@@ -42,44 +54,70 @@ function paint() {
   for (const key in params) gl.uniform1f(uniforms[key],params[key])
   gl.drawArrays(gl.TRIANGLES,0,3)
 }
-// One sharper frame after an explicit pause. Never loop at still resolution.
-let stillTimer = 0, highRes = false
+// Only Auto needs a delayed full-detail frame after interaction stops.
 function sharpen(){
   clearTimeout(stillTimer)
+  if(liveHD || running || drag)return
   stillTimer=setTimeout(()=>{
-    if(!ready || running || drag || document.hidden || !document.hasFocus())return
-    fit(innerWidth < 840 ? 720000 : 1960000)
-    paint()
-    highRes=true
+    if(!ready || liveHD || running || drag)return
+    still=true
+    schedule()
   },260)
 }
+function schedule(){
+  if(!scheduled && ready && !document.hidden && document.hasFocus()) scheduled=requestAnimationFrame(tick)
+}
 function kick(){
-  if(highRes && ready){fit();highRes=false}
-  if(!scheduled && !document.hidden && ready && program) scheduled=requestAnimationFrame(tick)
+  clearTimeout(stillTimer)
+  still=false
+  schedule()
+}
+// Poll without blocking. Coalesce input while the previous HD draw is in flight.
+function gpuReady(){
+  if(!fence)return true
+  const status=gl.clientWaitSync(fence,0,0)
+  if(status===gl.TIMEOUT_EXPIRED)return false
+  gl.deleteSync(fence)
+  fence=null
+  return !gl.isContextLost()
 }
 function tick(now){
   scheduled = 0
-  if(document.hidden || !program || !ready) return
+  if(document.hidden || !document.hasFocus() || !program || !ready) return
+  const detail=liveHD || still
   const dt = now - last
-  if(running && last && dt < 48) { kick(); return }
+  if(detail ? lastDraw && now-lastDraw < 64 : running && last && dt < 48) return schedule()
+  if(!gpuReady())return schedule()
   if(running && last){
     phase = (phase+Math.min(dt,100)*.00062)%(2*Math.PI)
-    slow = dt>88 ? slow+1 : 0
-    if(slow>6 && budget>88000) {budget=Math.floor(budget*.68);fit();slow=0}
+    if(!liveHD){
+      slow = dt>88 ? slow+1 : 0
+      if(slow>6 && budget>88000) {budget=Math.floor(budget*.68);slow=0}
+    }
   }
-  last=now
+  last=lastDraw=now
+  fit(detail)
   paint()
-  if(running) kick()
-  else if(document.hasFocus()) sharpen()
+  if(detail){
+    fence=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0)
+    gl.flush()
+  }
+  if(running) schedule()
+  else if(!detail) sharpen()
 }
 function play(on) {
   running=on
+  showQuality()
   el('pause').textContent=on?t('Pause','暂停'):t('Play','继续')
   el('status').textContent=on?t('Live','实时'):t('Paused','已暂停')
   last=0
   kick()
 }
 function fallback(){
+  cancelAnimationFrame(scheduled)
+  clearTimeout(stillTimer)
+  scheduled=0
+  fence=null
   running=false
   ready=false
   program=null
@@ -116,22 +154,38 @@ el('start').onclick=async()=>{
     for(const key of ['phase','resolution','origin','tilt','angle','spin','zoom','warpStrength'])
       uniforms[key]=gl.getUniformLocation(program,key)
     ready=true
-    fit()
     field.hidden=false
-    paint()
     el('intro').hidden=el('cover').hidden=el('credit').hidden=true
     el('controls').hidden=el('hint').hidden=false
-    if(matchMedia('(pointer:coarse)').matches) el('hint').textContent=t('Drag to tilt · Use the sliders to change the view','拖动改变视角 · 滑动调节光环和缩放')
+    if(matchMedia('(pointer:coarse)').matches) el('hint').textContent=t('Drag to tilt · Slide to zoom','拖动改变视角 · 滑动缩放')
     play(!document.hidden && document.hasFocus())
   }catch(err){ console.warn(err.message); fallback() }
 }
 field.addEventListener('webglcontextlost',fallback)
-addEventListener('resize',()=>{if(program){fit();kick()}})
-document.addEventListener('visibilitychange',()=>{
-  if(document.hidden){cancelAnimationFrame(scheduled);scheduled=0}
-  else if(program){last=0;kick()}
-})
-addEventListener('blur',()=>{if(program && running) play(false)})
+addEventListener('resize',kick)
+function syncVisibility(){
+  if(!ready)return
+  if(document.hidden || !document.hasFocus()){
+    if(running && !document.hasFocus())play(false)
+    cancelAnimationFrame(scheduled)
+    scheduled=0
+    clearTimeout(stillTimer)
+  }else{
+    last=0
+    kick()
+  }
+}
+document.addEventListener('visibilitychange',syncVisibility)
+addEventListener('blur',syncVisibility)
+addEventListener('focus',syncVisibility)
+quality.onclick=()=>{
+  liveHD=!liveHD
+  slow=0
+  showQuality()
+  clearTimeout(stillTimer)
+  still=!running && !drag && !liveHD
+  schedule()
+}
 el('pause').onclick=()=>play(!running)
 el('reset').onclick=()=>{angle=.177;tilt=0;phase=.45;zoom.value=100;echo.value=67;kick()}
 echo.oninput=zoom.oninput=kick

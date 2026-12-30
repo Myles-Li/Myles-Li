@@ -1,6 +1,7 @@
 """Build a public-only, self-contained activity chart and project index."""
 import argparse
 import base64
+import gzip
 import json
 import random
 import math
@@ -26,11 +27,14 @@ DOCS = Path(__file__).resolve().parents[1]/'docs'
 
 
 def fetch(url, data=None):
-    headers = {'User-Agent': 'Myles-Li-profile'}
+    headers = {'User-Agent': 'Myles-Li-profile', 'Accept-Encoding': 'gzip'}
     if url.startswith('https://api.github.com/') and os.getenv('GH_TOKEN'):
         headers['Authorization'] = 'Bearer ' + os.environ['GH_TOKEN']
     with urlopen(Request(url, headers=headers, data=data), timeout=25) as reply:
-        return reply.read().decode()
+        body = reply.read()
+        if reply.headers.get('Content-Encoding') == 'gzip':
+            body = gzip.decompress(body)
+        return body.decode()
 
 
 class Calendar(HTMLParser):
@@ -191,12 +195,19 @@ def pin_order(projects, *, qualified=False):
     return [full_name(p) if qualified else p['name'] for p in sorted(pins, key=lambda p: p['pin'])]
 
 
-def pins_unchanged(names):
+def pins_unchanged(names, projects=None):
     # Compare with the published branch via the API, not a cached image URL.
     url = f'https://api.github.com/repos/{OWNER}/{OWNER}/contents/catalog.json?ref=orbits'
     try:
         blob = json.loads(fetch(url))
         previous = json.loads(base64.b64decode(blob['content']))
+        # Compare owner/name pairs, not counts. Transfers and replacements
+        # can leave the total unchanged. Push dates and stars wait until :57.
+        if projects is not None:
+            def membership(rows):
+                return sorted(full_name(p).lower() for p in rows)
+            if membership(previous) != membership(projects):
+                return False
         ordered = pin_order(previous, qualified=True)
         return pin_keys(previous, names, polling=True) == [n.lower() for n in ordered]
     except (URLError, TimeoutError, AttributeError, KeyError, TypeError, ValueError):
@@ -240,7 +251,9 @@ def repositories(owner):
         for r in batch:
             if r['owner']['login'].lower() != owner.lower() or r['owner']['id'] != OWNER_IDS[owner]:
                 raise ValueError(f'Unexpected repository owner for {owner}')
-            if r['private'] or r['fork'] or not r['pushed_at'] or r['name'].lower() == profile:
+            if r['private'] or r.get('visibility', 'public') != 'public' or r['fork']:
+                continue
+            if not r['pushed_at'] or r['name'].lower() == profile:
                 continue
             if not re.fullmatch('[A-Za-z0-9._-]+', r['name']) or r['name'] in ('.', '..'):
                 raise ValueError('Invalid public repository name')
@@ -270,12 +283,7 @@ def public_projects():
     return sorted(projects.values(), key=lambda p: p['pushed'], reverse=True)
 
 
-def snapshot(names=None):
-    # Fetch pins before paging through repositories so a new pin cannot be
-    # paired with a catalog fetched before the repository was created.
-    if names is None:
-        names = pinned()
-    projects = public_projects()
+def snapshot(names, projects):
     arrange(projects, names)
     print('Public pins in display order:', ', '.join(pin_order(projects)) or '(none)')
     cal = Calendar()
@@ -599,13 +607,16 @@ def index(projects, days, counts, zh):
 
 
 def main(if_pins_changed=False, ensure_hourly=False):
+    # Read pins before the listings in case a newly created project is pinned.
+    # Reuse the validated pages for a redraw instead of querying each owner twice.
     names = pinned()
-    if if_pins_changed and pins_unchanged(names):
+    projects = public_projects()
+    if if_pins_changed and pins_unchanged(names, projects):
         if not ensure_hourly or refreshed_this_hour():
-            print('Public pins and order are unchanged. Skipping the redraw.')
+            print('Public projects and pin order are unchanged. Skipping the redraw.')
             return
         print('No confirmed refresh since the latest :57 UTC. Checking all projects.')
-    projects,days,counts = snapshot(names)
+    projects,days,counts = snapshot(names, projects)
     OUT.mkdir(exist_ok=True)
     def save(name,content):
         (OUT/name).write_text(content,encoding='utf8')
@@ -623,7 +634,7 @@ def main(if_pins_changed=False, ensure_hourly=False):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--if-pins-changed', action='store_true',
-                        help='Skip rendering when the published pins still match GitHub.')
+                        help='Skip rendering when the public projects and pin order still match GitHub.')
     parser.add_argument('--ensure-hourly', action='store_true',
                         help='Also refresh if the current UTC hour starting at :57 was missed.')
     main(**vars(parser.parse_args()))

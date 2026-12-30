@@ -237,6 +237,13 @@
     "pdf": "paper/main.pdf",
     "lean": "lean/NLA/MF01/Bound224.lean"
   },
+  "four-point-circles-13": {
+    "topic": "math",
+    "en": "What is the maximum number of circles that each pass through exactly four of 13 distinct points in the plane?",
+    "zh": "在平面上放 13 个不同的点，最多能画出多少个恰好经过其中 4 个点的圆？",
+    "pdf": "manuscript/paper.pdf",
+    "lean": "real/CirclesRealProof.lean"
+  },
   "kerr-shadow-geometry": {
     "topic": "physics",
     "en": "How large can the shadow of a spinning black hole be?",

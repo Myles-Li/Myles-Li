@@ -1,6 +1,7 @@
-"""Offline checks for pin changes, day counts and layout variants."""
+"""Offline checks for public projects, pin changes, day counts and layout variants."""
 import base64
 from datetime import date, datetime, timedelta, timezone
+import gzip
 from io import BytesIO
 import json
 from pathlib import Path
@@ -49,7 +50,8 @@ class TransferTests(unittest.TestCase):
             repo(sky.OWNER, 'empty', pushed_at=None)]
         research = self.research[:1] + self.research[2:] + [
             repo(sky.RESEARCH, '.github'), repo(sky.RESEARCH, 'new-ai'),
-            repo(sky.RESEARCH, 'org-fork', fork=True), repo(sky.RESEARCH, 'internal', private=True)]
+            repo(sky.RESEARCH, 'org-fork', fork=True), repo(sky.RESEARCH, 'internal', private=True),
+            repo(sky.RESEARCH, 'internal-only', visibility='internal')]
         extras = {sky.MATH: 'new-math', sky.PHYSICS: 'new-physics'}
         rows = {sky.OWNER: personal, sky.RESEARCH: research}
         for owner, name in extras.items():
@@ -143,6 +145,65 @@ class TransferTests(unittest.TestCase):
         self.assertEqual(len(projects), len(self.notes))
         self.assertTrue(fetch.call_args_list[2].args[0].endswith('&page=2'))
 
+    def test_poll_discovers_unpinned_math_project_and_reuses_pages(self):
+        name = 'four-point-circles-13'
+        names = [sky.OWNER+'/Cijian']
+        if not any(r['name'] == name for r in self.rows[sky.MATH]):
+            self.rows[sky.MATH].append(repo(sky.MATH, name))
+        with self.listing({}):
+            previous = [p for p in sky.public_projects() if p['name'] != name]
+        sky.arrange(previous, names)
+        old = base64.b64encode(json.dumps(previous).encode()).decode()
+        pages = [json.dumps(rows) for rows in self.rows.values()]
+        pages.insert(2, json.dumps([repo(sky.MATH, f'fork-{i}', fork=True) for i in range(100)]))
+        today = datetime.now(sky.JST).date()
+        calendar = ''.join(
+            f'<td data-date="{today-timedelta(days=i)}" data-level="0" id="d{i}"></td>'
+            f'<tool-tip for="d{i}">No contributions on day {i}</tool-tip>'
+            for i in range(sky.WINDOW))
+        with TemporaryDirectory() as folder, patch.object(sky, 'OUT', Path(folder)), \
+                patch.object(sky, 'pinned', return_value=names), \
+                patch.object(sky, 'refreshed_this_hour', return_value=True) as recent, \
+                patch.object(sky, 'fetch', side_effect=pages+[json.dumps({'content': old}), calendar]) as read:
+            sky.main(if_pins_changed=True, ensure_hourly=True)
+            recent.assert_not_called()
+            self.assertEqual(read.call_count, len(pages)+2)
+            self.assertIn('/orgs/Myles-Math-Research/repos?type=public&per_page=100&page=2',
+                          read.call_args_list[3].args[0])
+            current = (sky.OUT/'catalog.json').read_bytes()
+            saved = json.loads(current)
+            self.assertEqual(len(saved), len(previous)+1)
+            self.assertIn(sky.MATH+'/'+name, [sky.full_name(p) for p in saved])
+            self.assertEqual(sky.pin_order(saved, qualified=True), names)
+            for file in ('README.md', 'README.zh.md'):
+                self.assertIn(f'https://github.com/{sky.MATH}/{name}', (sky.OUT/file).read_text(encoding='utf8'))
+            read.reset_mock()
+            read.side_effect = pages+[json.dumps({'content': base64.b64encode(current).decode()})]
+            with patch.object(sky, 'snapshot') as build:
+                sky.main(if_pins_changed=True, ensure_hourly=True)
+                build.assert_not_called()
+            recent.assert_called_once_with()
+            self.assertEqual(read.call_count, len(pages)+1)
+
+    def test_poll_rejects_partial_or_untrusted_sources_before_writing(self):
+        impostor = repo(sky.PHYSICS, 'new-project')
+        impostor['owner']['id'] += 1
+        for rows in ([], self.rows[sky.PHYSICS]+[impostor]):
+            with self.listing({sky.PHYSICS: rows}), patch.object(sky, 'pinned', return_value=[]), \
+                    patch.object(sky, 'OUT') as out, self.assertRaises(ValueError):
+                sky.main(if_pins_changed=True, ensure_hourly=True)
+            out.mkdir.assert_not_called()
+
+    def test_poll_detects_replacements_and_transfers_but_ignores_push_order(self):
+        a = dict(name='a', full_name=sky.MATH+'/a')
+        b = dict(name='b', full_name=sky.OWNER+'/b')
+        encoded = base64.b64encode(json.dumps([a, b]).encode()).decode()
+        with patch.object(sky, 'fetch', return_value=json.dumps({'content': encoded})):
+            self.assertTrue(sky.pins_unchanged([], [b, dict(a, stars=99, pushed='2026-12-30T00:00:00Z')]))
+            self.assertFalse(sky.pins_unchanged([], [a, dict(b, full_name=sky.RESEARCH+'/b')]))
+            self.assertFalse(sky.pins_unchanged([], [a, dict(name='c')]))
+            self.assertFalse(sky.pins_unchanged([], [a]))
+
     def test_mixed_pins_deduplicate_and_keep_order_across_catalog_versions(self):
         name = self.research[0]['name']
         old = f'{sky.OWNER}/{name}'
@@ -172,13 +233,20 @@ class TransferTests(unittest.TestCase):
         for token, replies in [('', [html]), ('test', [json.dumps(pins)]),
                                ('test', [json.dumps({'errors':[{}]}), html])]:
             responses = replies + [json.dumps(rows) for rows in self.rows.values()]
+            streams = []
+            for i, text in enumerate(responses):
+                body = text.encode()
+                stream = BytesIO(gzip.compress(body) if i % 2 else body)
+                stream.headers = {'Content-Encoding': 'gzip'} if i % 2 else {}
+                streams.append(stream)
             with patch.dict(sky.os.environ, {'GH_TOKEN': token}), \
-                    patch.object(sky, 'urlopen', side_effect=[BytesIO(s.encode()) for s in responses]) as send:
+                    patch.object(sky, 'urlopen', side_effect=streams) as send:
                 self.assertEqual(sky.pinned(), [pin])
                 self.assertEqual(len(sky.public_projects()), len(self.notes))
             self.assertEqual(send.call_count, len(responses))
             for call in send.call_args_list:
                 req = call.args[0]
+                self.assertEqual(req.get_header('Accept-encoding'), 'gzip')
                 expected = 'Bearer test' if token and req.host == 'api.github.com' else None
                 self.assertEqual(req.get_header('Authorization'), expected)
             self.assertEqual(send.call_args_list[0].args[0].get_method(), 'POST' if token else 'GET')
@@ -219,6 +287,7 @@ class RefreshTests(unittest.TestCase):
         days = [date(2026, 1, 1) + timedelta(days=i) for i in range(sky.WINDOW)]
         with TemporaryDirectory() as folder, patch.object(sky, 'OUT', Path(folder)), \
                 patch.object(sky, 'pinned', return_value=names), \
+                patch.object(sky, 'public_projects', return_value=projects), \
                 patch.object(sky, 'snapshot', return_value=(projects, days, [0]*sky.WINDOW)) as build, \
                 patch.object(sky, 'datetime', wraps=datetime) as clock, patch.object(sky, 'fetch') as read:
             sky.main()  # Manual or push runs always rebuild without checking history.
@@ -232,21 +301,22 @@ class RefreshTests(unittest.TestCase):
             clock.now.return_value = datetime(2026, 12, 30, 9, 2, tzinfo=timezone.utc)
             build.reset_mock()
             sky.main(if_pins_changed=True, ensure_hourly=True)
-            build.assert_called_once_with(names)
+            build.assert_called_once_with(names, projects)
             self.assertEqual({f.name: f.read_bytes() for f in sky.OUT.iterdir()}, before)
             clock.now.return_value += timedelta(minutes=5)
             sky.main(if_pins_changed=True, ensure_hourly=True)
-            build.assert_called_once_with(names)
+            build.assert_called_once_with(names, projects)
             self.assertEqual(read.call_count, 4)
 
     def test_pin_change_never_waits_for_the_hour(self):
         with patch.object(sky, 'pinned', return_value=[]), \
+                patch.object(sky, 'public_projects', return_value=[]), \
                 patch.object(sky, 'pins_unchanged', return_value=False), \
                 patch.object(sky, 'refreshed_this_hour') as history, \
                 patch.object(sky, 'snapshot', side_effect=RuntimeError('building')) as build:
             with self.assertRaisesRegex(RuntimeError, 'building'):
                 sky.main(if_pins_changed=True, ensure_hourly=True)
-            build.assert_called_once_with([])
+            build.assert_called_once_with([], [])
             history.assert_not_called()
 
 
@@ -259,7 +329,8 @@ class AtlasTests(unittest.TestCase):
             self.assertTrue(sky.pins_unchanged([b,a]))
             for pins in ([a,b], [b,c], [b], [], [b,a,c]):
                 self.assertFalse(sky.pins_unchanged(pins))
-            with patch.object(sky, 'pinned', return_value=[b,a]), patch.object(sky, 'snapshot') as build:
+            with patch.object(sky, 'pinned', return_value=[b,a]), \
+                    patch.object(sky, 'public_projects', return_value=projects), patch.object(sky, 'snapshot') as build:
                 sky.main(if_pins_changed=True)
                 build.assert_not_called()
         with patch.object(sky, 'fetch', return_value='{}'):
@@ -270,11 +341,12 @@ class AtlasTests(unittest.TestCase):
                     for name in ['a','b','c']]
         days = [date(2026,1,1) + timedelta(days=i) for i in range(sky.WINDOW)]
 
-        def build(names):
+        def build(names, projects):
             sky.arrange(projects, names)
             return projects, days, [1] * sky.WINDOW
 
         with TemporaryDirectory() as folder, patch.object(sky, 'OUT', Path(folder)), \
+                patch.object(sky, 'public_projects', return_value=projects), \
                 patch.object(sky, 'snapshot', side_effect=build), \
                 patch.object(sky, 'pins_unchanged', return_value=False):
             for order in (['a','b'], ['c','b'], ['b','c'], []):
