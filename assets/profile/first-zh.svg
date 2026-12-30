@@ -42,7 +42,7 @@ div[lang="zh"] {
   font-weight: 360;
   letter-spacing: .11px;
 }
-/* links */
+
 foreignObject > div {
   display: flex;
   align-items: center;
@@ -93,6 +93,23 @@ foreignObject > div {
   .first .long { display: none }
   .first .short { display: inline }
 }
+
+.app .shorter { display:none }
+@media(max-width:330px) {
+  .app .shorter { display:block }
+  .app .full { display:none }
+  .app span { font-size:14.5px; line-height:1.32; color:var(--body); text-wrap:balance }
+  .app i { font-style:normal; white-space:nowrap }
+}
+@media(max-width:200px) { .app span { font-size:14px; line-height:1.23 } }
+.demo { font-size:15px; color:var(--body); font-weight:500 }
+@media (max-width:94px) {
+  .demo .short { display:none }
+  .demo .tiny { display:inline }
+  .demo { font-size:15px; color:var(--ink); gap:3px; padding-right:3px }
+  .demo[lang="zh"] { font-size:16px }
+}
+@media (max-width:65px) { .demo[lang="en"] { font-size:14px } }
 </style>
 <foreignObject width="100%" height="100%">
 <div xmlns="http://www.w3.org/1999/xhtml" lang="zh" class="first"><span class="long">第一次就挑了道难度 <b>100/100</b> 的题</span><span class="short">第一题，难度 <b>100/100</b></span></div>

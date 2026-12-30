@@ -123,6 +123,9 @@ class AtlasTests(unittest.TestCase):
                 self.assertIn('6 个项目' if cn else '6 projects',cover)
                 self.assertIn('收到 15 个星标' if cn else '15 GitHub stars',cover)
                 self.assertIn('data:image/webp;base64,',cover)
+                self.assertEqual(len(root.findall('.//{*}g[@class="phone-totals"]/{*}text')), 2)
+                self.assertIn('max-width:365px',cover)
+                self.assertIn('max-width:320px',cover)
                 self.assertNotIn('<script',cover)
 
     def test_phone_totals_fit(self):

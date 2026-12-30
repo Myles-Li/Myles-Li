@@ -6,14 +6,38 @@ const assert = require('node:assert/strict')
 const pw = require('playwright-core')
 const root = join(__dirname, '..')
 const assets = []
+const projects = JSON.parse(readFileSync(join(root, 'docs/projects.json'), 'utf8'))
+const topics = ['memory', 'training', 'inference', 'verification', 'decisions']
+const research = Object.entries(projects).filter(([,item]) => topics.includes(item.topic))
+assert(research.length > 0)
 for (const lang of ['en', 'zh']) {
   const md = readFileSync(join(root, lang === 'en' ? 'README.md' : 'README.zh.md'), 'utf8')
-  const tags = [...md.matchAll(/<img[^>]*width="(\d+)" src="\.\/assets\/profile\/([a-z]+-link-(?:en|zh)\.svg)" alt="([^"]+)"/g)]
-  assert.equal(tags.length, 5)
+  const name = lang === 'en' ? 'AI-Research.md' : 'AI-Research.zh.md'
+  const index = readFileSync(join(root, name), 'utf8')
+  assert(md.includes('https://github.com/Myles-Li/Myles-Li/blob/main/' + name))
+  assert(md.includes('atlas.html' + (lang === 'en' ? '' : '?lang=zh') + '#projects'))
+  assert.equal((index.match(/<details>/g) || []).length, topics.length)
+  assert.equal((index.match(/^- /gm) || []).length, research.length)
+  for (const [repo,item] of research) {
+    const url = 'https://github.com/Myles-Li/' + repo
+    assert(index.includes(item[lang]), repo)
+    assert(index.includes('](' + url + ')'), repo)
+    for (const file of [item.pdf,item.lean]) {
+      assert(file && index.includes('](' + url + '/blob/main/' + file + ')'), repo)
+    }
+  }
+  for (const page of [md,index]) {
+    assert(!page.includes('\\n') && !page.includes('../index.html') && !page.includes('file:///'))
+    for (const [,file] of page.matchAll(/(?:src|srcset)="\.\/(assets\/[\w./-]+)/g)) {
+      assert(readFileSync(join(root, file)).length, file)
+    }
+  }
+  const tags = [...(md+'\n'+index).matchAll(/<img[^>]*width="(\d+)" src="\.\/assets\/profile\/([a-z]+-link-(?:en|zh)\.svg)" alt="([^"]+)"/g)]
+  assert.equal(tags.length, 8)
   for (const [, width, file, label] of tags) {
     const svg = readFileSync(join(root, 'assets', 'profile', file), 'utf8')
     assert(svg.includes('width="' + width + '"') && svg.includes('>' + label + '</text>'), file)
-    assets.push({file, svg, width: +width})
+    if (!assets.some(a=>a.file===file)) assets.push({file, svg, width: +width})
   }
 }
 

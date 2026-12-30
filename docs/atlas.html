@@ -61,13 +61,75 @@ svg{position:absolute;inset:0;pointer-events:none;width:100%;height:100%}
 #q{cursor:text;min-width:140px;flex:1}
 #q::placeholder{color:var(--muted)}
 #pins[aria-pressed=true]{color:var(--gold)}
+#projects{scroll-margin-top:0}
+#projectHead{position:relative;isolation:isolate;padding:40px 0 24px;text-shadow:0 1px 6px #010411}
+#projectHead:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.95;background:url(sky.webp?v=earthrise3) center 72%/100% auto no-repeat;mask-image:radial-gradient(ellipse 45% 50% at 51% 51%,black,transparent)}
+#projectHead .refs{gap:12px 20px}
+#projectHead .refs a{color:#eff6ff}
+#projectHead .refs a:hover{color:var(--gold)}
+#projectHead,.refs,.tags{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+#projectHead{justify-content:space-between;margin:32px 0 0}
+#projectHead h2{margin:0;font:400 clamp(24px,2.35vw,36px)/1.25 var(--serif)}
+#projectHead #matches{color:var(--muted);font-size:.68em;margin-left:.55em;font-variant-numeric:tabular-nums}
+#projectHead a,#material{color:var(--ice);font-size:14px}
+#projectHead a:hover,.refs a:hover,.row a:hover{color:var(--gold)}
+#material:not(:empty){margin:-8px 0 16px}
+#tools{border-block:1px solid var(--line);padding:12px 0;color:var(--ice);font-size:14px;gap:10px 22px}
+#tools>*{min-height:36px;max-width:100%}
+#query{position:relative;flex:1;display:flex;align-items:center;gap:10px;min-width:185px}
+#query svg{position:static;width:18px;height:18px;flex:none}
+#extra{display:contents}
+#extra .options{display:flex;align-items:center;gap:10px 22px;flex-wrap:wrap}
+#extra .options>*{min-height:36px}
+#extra summary{display:none}
+#q{color:#eef4ff}
+#reset{padding:3px;white-space:nowrap}
+#q{cursor:text;min-width:0;flex:1}
+#q::placeholder{color:var(--muted)}
+#pins[aria-pressed=true]{color:var(--gold)}
+#reset{color:var(--gold);font-size:14px}
 #list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:46px}
-.row{display:flex;align-items:center;gap:12px;justify-content:space-between;padding:15px 0;border-bottom:1px solid var(--line);font-size:15px}
-.row button{overflow-wrap:anywhere;text-align:left;flex:1}
-.row button span{display:inline-block;text-align:center;color:var(--gold);min-width:27px;margin-right:9px;font:italic 18px 'Times New Roman',serif}
-.row small{font-size:13px;color:var(--muted);white-space:nowrap}
-.row a{color:var(--ice);padding:0 6px}
+.row{display:flex;flex-direction:column;align-items:stretch;gap:9px;padding:22px 0 14px;border-bottom:1px solid var(--line);min-width:0;overflow-wrap:anywhere}
+.row .tags{gap:6px 16px;justify-content:space-between;color:var(--muted);font-size:13px}
+.row .tags span:first-child{color:var(--ice)}
+.row .tags b{color:var(--gold);font:italic 16px Georgia,serif;margin-right:8px}
+.row button{text-align:left;font:400 21px/1.32 var(--serif);text-wrap:pretty;letter-spacing:-.01em}
+:lang(zh) .row button{font-size:18px;line-height:1.5;letter-spacing:0}
 .row.active button{color:var(--gold)}
+.row .refs{gap:10px 16px;margin-top:auto;color:var(--ice);font-size:14px}
+.row a{display:inline-flex;align-items:center;min-height:40px}
+.row a:first-child{flex:1;min-width:0;color:var(--muted);font-size:13px}
+.row a:first-child:hover{color:var(--gold)}
+.row a:first-child:after{content:'↗';margin-left:5px}
+#list>.empty{padding:24px 0;grid-column:1/-1;color:var(--muted)}
+#projectHead a{display:inline-flex;align-items:center;min-height:36px}
+@media(max-width:550px){
+ #projectHead{gap:2px 12px;display:block;padding:24px 0 10px}
+ #projectHead:before{background-position:78% 68%;background-size:150% auto;mask-image:radial-gradient(ellipse 51% 53% at 71% 48%,black,transparent)}
+ #projectHead .refs{gap:22px}
+ #projectHead h2{font-size:26px}
+ #tools{gap:0 14px;padding:4px 0}
+ #query{flex-basis:100%;min-height:46px}
+ #extra{display:block;flex-basis:100%}
+ #extra .options{display:flex;gap:4px 12px;justify-content:space-between}
+ #extra:not([open]) .options{display:none}
+ #extra summary{display:block;list-style:none;cursor:pointer;padding:8px 0;font-size:13px}
+ #extra summary::-webkit-details-marker{display:none}
+ #extra summary:after{content:" ＋";color:var(--gold)}
+ #extra[open] summary:after{content:" −"}
+ #extra:not([open]){flex-basis:auto}
+ #extra[open] summary{padding-bottom:0}
+ #extra[open]{border-top:1px solid var(--line)}
+ #topic{flex:1;min-width:0}
+ #reset{font-size:13px}
+ #tools select,#pins{font-size:13px;min-height:40px}
+ #tools #reset{margin-left:auto}
+ #q{font-size:16px}
+ .row{padding:20px 0 10px;gap:8px}
+ .row .refs{gap:8px 12px}
+ .row button{font-size:20px}
+ :lang(zh) .row button{font-size:17px}
+}
 footer{color:var(--muted)}
 [hidden]{display:none!important}
 @media(max-width:880px){
@@ -90,11 +152,7 @@ footer{color:var(--muted)}
  .pin i{width:40px}.pin i:after{width:32px}
  .star:is(:hover,:focus-visible,[aria-pressed=true]):after{width:28px;height:28px}
  #guide,#count{font-size:16px}
- #tools{gap:12px 20px;font-size:14px}
- #q{flex-basis:100%}
- .row{gap:6px;font-size:14px}
- .row button span{min-width:17px;margin-right:6px}
- .row time{display:none}
+
 }
 #calendar{padding:18px 0 28px;border-top:1px solid var(--line);color:var(--muted);font-size:17px}
 #calendar div:first-child{display:flex;justify-content:space-between;gap:5px;flex-wrap:wrap}
@@ -118,6 +176,7 @@ footer{color:var(--muted)}
 <div><h1>LIBRA</h1><div id="count" data-cn="正在读取公开项目…">Loading public projects…</div></div>
 <div id="selection" hidden>
 <div aria-live="polite"><div id="kind"></div><a id="name"></a><p id="desc"></p></div>
+<div id="material" class="refs"></div>
 <div class="actions"><a id="repo" data-cn="打开仓库 ↗">Open repository ↗</a><button id="random" data-cn="随机选一颗星">Pick a random star</button></div>
 </div>
 </div>
@@ -136,18 +195,31 @@ footer{color:var(--muted)}
 </g><circle id="cursor" r="5" fill="#ffcca6"/>
 </svg></div>
 </section>
-<section id="tools" hidden><input id="q" type="search" placeholder="Find a project" aria-label="Find a project">
-<button id="pins" aria-pressed="false" data-cn="只看置顶">Pinned only</button>
-<select id="language" aria-label="Language"></select>
-<select id="sort" aria-label="Sort"><option value="time" data-cn="最近更新">Latest push</option><option value="stars" data-cn="星标最多">Most stars</option></select>
+<section id="projects" hidden>
+<div id="projectHead">
+  <h2><span data-cn="研究与作品">Projects</span><span id="matches" aria-live="polite"></span></h2>
+  <div class="refs"><a id="research" href="https://github.com/Myles-Li/Myles-Li/blob/main/AI-Research.md" data-cn="AI 研究目录 ↗">AI research ↗</a>
+  <a id="top" href="#hero" data-cn="星图 ↑">Star map ↑</a></div>
+</div>
+<section id="tools">
+<label id="query"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+<input id="q" type="search" placeholder="Find a question or repository" aria-label="Find a project"></label>
+<select id="topic" aria-label="Topic"></select>
+<details id="extra" open><summary data-cn="更多筛选">More filters</summary>
+<div class="options"><button id="pins" aria-pressed="false" data-cn="只看置顶">Pinned only</button>
+<select id="language" aria-label="Programming language"></select>
+<select id="sort" aria-label="Sort"><option value="time" data-cn="最近更新">Latest push</option><option value="stars" data-cn="星标最多">Most stars</option></select></div>
+</details>
+<button id="reset" hidden data-cn="清除筛选">Clear filters</button>
 </section>
 <div id="list"></div>
+</section>
 <footer><a id="notes" href="https://github.com/Myles-Li/Myles-Li/tree/main/whitehole" data-cn="星位和数据来源">Star positions &amp; data</a>
 <a href="OFL-Manrope.txt" data-cn="Manrope 字体许可">Manrope license</a>
 <a href="OFL-SourceSerif4.txt" data-cn="Source Serif 4 字体许可">Source Serif 4 license</a>
 <a href="https://github.com/Myles-Li">GitHub ↗</a></footer>
-<noscript><a href="https://github.com/Myles-Li/Myles-Li/tree/orbits">View projects on GitHub</a></noscript>
+<noscript><a href="https://github.com/Myles-Li/Myles-Li/tree/orbits">View projects on GitHub</a> · <a href="https://github.com/Myles-Li/Myles-Li/blob/main/AI-Research.md">AI research</a> · <a href="https://github.com/Myles-Li/Myles-Li/blob/main/AI-Research.zh.md">AI 研究目录</a></noscript>
 </main>
-<script src="atlas.js?v=7"></script>
+<script src="atlas.js?v=8"></script>
 </body>
 </html>

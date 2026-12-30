@@ -3,6 +3,7 @@
 Run python art/profile.py from the repository after editing the copy below.
 The illustrations use system fonts. No browser script or web fonts.
 """
+import research
 from html import escape
 from pathlib import Path
 from xml.etree import ElementTree as ET
@@ -30,9 +31,10 @@ def write_svg(name, lang, doc):
 def save(name, lang, kind, height, alt, content):
     # The image takes the width allocated by GitHub, including in the mobile app.
     # A fixed intrinsic height and no viewBox keep glyphs at CSS pixel size.
-    css = STYLE.split('/* essay */')[0]
-    if kind == 'story':
-        css = STYLE.split('/* links */')[0] + STYLE.split('/* essay */')[1]
+    common, rest = STYLE.split('/* links */')
+    links, text = rest.split('/* essay */')
+    essay, entry = text.split('/* research */')
+    css = common + {'story': essay, 'bio': essay, 'research': entry}.get(kind, links)
     doc = f"""<svg xmlns="http://www.w3.org/2000/svg" id="night" width="100%" height="{height}" role="img">
 <title>{escape(alt)}</title>
 <style>{css}</style>
@@ -94,57 +96,70 @@ def label(name, lang, href, text, width, left, advance):
     return anchor(href, src, width, text, inline)
 
 
-def story(lang):
-    if lang == 'en':
-        intro = ('I’m Myles, a second-year computer science student at Temple University, Japan Campus. '
-                 'I use Python and Java, and I’m looking for AI internships and research opportunities.')
-        idea = ('I started by asking AI for help with a matrix multiplication problem. Now I wonder which math problems '
-                'could change how we build AI. I don’t have much computing power, so '
-                'I look for ideas I can test on my laptop.')
-        work = ('I pick problems with Codex and other AI assistants. They do much of the reading, math, coding, '
-                'testing and writing. I’m still learning, so I keep asking, “How can I check this step myself?” '
-                'My notes explain how to reproduce the results and which parts of the proofs Lean has checked.')
-    else:
-        intro = ('我是 Myles，在天普大学日本校区读计算机科学，今年大二。'
-                 '平时用 Python 和 Java，正在找 AI 方向的实习和研究机会。')
-        idea = ('起初，我想看看 AI 能不能帮我解一道矩阵乘法题。现在选题时，我还会想，这道题要是解出来了，'
-                '对做 AI 的人有什么用？手头算力有限，我尤其喜欢那些几句话就能讲清楚、用笔记本就能验证的题。')
-        work = ('我和 Codex 等 AI 助手一起选题。读论文、推导、编程、测试和写作，大半靠它们。'
-                '我还在学，常追问「这一步我自己怎么验？」项目里有复现步骤，也标出了 Lean 验过的部分。')
-    lead_alt = intro + ' AI for Math ↔ Math for AI. ' + idea
-    body_alt = work + ' ' + JOKE
-    bio = intro.replace('Myles', '<strong>Myles</strong>')
-    bio = bio.replace('平时', '<br class="wide"/>平时')
-    idea = idea.replace('I can test on my laptop.', '<span class="keep">I can test on my laptop.</span>')
-    idea = idea.replace('现在选题', '<span class="together">现在选题</span>')
-    work = work.replace('怎么验？', '<span class="keep">怎么验？</span>')
-    content = f"""
-<p>{bio}</p>
-<div class="headline"><h2>AI for Math</h2>{ARCS}<h2>Math for AI</h2></div>
-<p>{idea}</p>
-<p>{work}</p>
-<div class="joke"><i>I need someone to <b>Lean</b> on.</i></div>"""
-
-    # A single column shares the space between paragraphs. Each pair is
-    # (maximum page width, image height) for the app and web layouts.
-    sizes = {
-        'en': [(349, 628), (378, 550), (414, 514), (449, 493),
-               (502, 476), (550, 456), (614, 421), (767, 357), (871, 464),
-               (1011, 413), (1140, 365), (1240, 350), (None, 305)],
-        'zh': [(349, 502), (378, 478), (414, 436), (449, 421),
-               (614, 401), (767, 329), (871, 401),
-               (1240, 329), (None, 282)]
-    }
-    alt = lead_alt + ' ' + body_alt
+def block(name, lang, kind, sizes, alt, content, href=None):
+    """GitHub's desktop sidebar leaves less space just above 768px than below."""
     lines = ['<picture>']
-    for limit, height in sizes[lang]:
-        src = save(f'story-{height}', lang, 'story', height, alt, content)
+    for limit, height in sizes:
+        src = save(f'{name}-{height}', lang, kind, height, alt, content)
         lines.append('  '+night_source(src, '100%', limit))
         if limit:
             lines.append(f'  <source media="(max-width: {limit}px)" width="100%" srcset="{src}">')
         else:
             lines.append(f'  <img width="100%" src="{src}" alt="{escape(alt)}">')
-    return '\n'.join(lines+['</picture>'])
+    picture = '\n'.join(lines+['</picture>'])
+    if href:
+        picture = f'<a href="{href}">\n{picture}\n</a>'
+    return f'<p>\n{picture}\n</p>'
+
+
+def story(lang):
+    zh = lang == 'zh'
+    if zh:
+        bio = ('我是 <strong>Myles</strong>，在天普大学日本校区<br class="tiny"/>'
+               '<span class="keep">读计算机科学，</span>今年大二。<br class="tiny"/><br class="wide"/>'
+               '平时用 Python 和 Java，<br class="tiny"/>正在找 AI 方向的实习和研究机会。')
+        idea = ('起初，我想让 AI 帮我解一道矩阵乘法题。现在我也好奇，解出哪些数学题能改变我们做 AI 的方式？'
+                '手头算力有限，我喜欢几句话能讲清、用笔记本就能验证的题。')
+        work = ('我和 Codex 等 AI 助手一起选题。它们负责大部分文献阅读、推导、编程、测试和写作。'
+                '我还在学，常追问「这一步我自己怎么验？」项目里有复现步骤，也标出了 Lean 验过的部分。')
+        bio_sizes = [(406,101), (525,84), (582,81), (767,60), (871,84), (1240,62), (None,61)]
+        note_sizes = [(340,384), (353,338), (378,322), (449,286), (529,281), (596,250),
+                      (767,233), (871,266), (1116,235), (1240,206), (None,180)]
+        phrases = ['矩阵乘法题。', '现在我也好奇，', '哪些数学题', '我们做 AI 的方式？', '手头算力有限，',
+                   '我喜欢', '几句话能讲清、', '用笔记本', '就能验证的题。', '它们负责', '文献阅读、',
+                   '常追问', '「这一步', '自己怎么验？」', '复现步骤，', '也标出了', '验过的部分。']
+    else:
+        bio = ('I’m <strong>Myles</strong>, a second-year <span class="cs-short">CS</span>'
+               '<span class="cs-long">computer science</span> student '
+               '<span class="campus">at Temple University, Japan Campus.</span> '
+               '<span class="campus">I use Python</span> and Java, and I’m looking for AI internships '
+               'and <span class="campus">research opportunities.</span>')
+        idea = ('I started by asking AI for help with a matrix multiplication problem. Now I wonder which math problems '
+                'could change how we build AI. I don’t have much computing power, so I look for ideas I can test on my laptop.')
+        work = ('I pick problems with Codex and other AI assistants. They do much of the reading, math, coding, '
+                'testing and writing. I’m still learning, so I ask, “How can I check this?” '
+                'My notes show what to run and which proof steps Lean checked.')
+        bio_sizes = [(353,141), (392,119), (510,104), (525,100), (767,81), (871,104), (1125,82), (None,57)]
+        note_sizes = [(349,423), (385,381), (415,341), (507,327), (612,285), (767,249), (815,324),
+                      (897,277), (1011,249), (1168,236), (1278,217), (None,195)]
+        phrases = ['I can test on my laptop.']
+    bio_text = ET.fromstring('<p>'+bio.replace('<span class="cs-short">CS</span>', '')+'</p>')
+    intro = block('bio', lang, 'bio', bio_sizes, ''.join(bio_text.itertext()), f'<p>{bio}</p>')
+    note = f'<p>{idea}</p>\n<p>{work}</p>'
+    for phrase in phrases:
+        note = note.replace(phrase, f'<span class="keep">{phrase}</span>')
+    note += '\n<div class="joke"><i>I need someone to <b>Lean</b> on.</i></div>'
+    body = block('note', lang, 'story', note_sizes, f'{idea} {work} {JOKE}', note)
+    label = f'{research.COUNT} 项 AI 研究' if zh else f'{research.COUNT} AI projects'
+    path = 'AI-Research.zh.md' if zh else 'AI-Research.md'
+    content = (f'<div class="headline"><b>AI for Math</b>{ARCS}<b>Math for AI</b></div>'
+               f'<div class="trail">{research.stream()}</div>'
+               f'<div class="entry">{label}<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12">'
+               f'{arrow_path(2,10)}</svg></div>')
+    sizes = [(639,82), (767,62), (975,82), (None,62)]
+    entry = block('research', lang, 'research', sizes, 'AI for Math ↔ Math for AI · '+label,
+                  content, GIT+'/Myles-Li/blob/main/'+path)
+    return '\n\n'.join((intro, entry, body))
 
 
 def profile(lang):
@@ -173,19 +188,27 @@ def profile(lang):
     app = t('Offline Japanese flashcards that float over Android apps.',
             '安卓上的悬浮日语词卡，离线可用。')
     app_name = t('Cijian · 词间','词间 · Cijian')
+    description = t(f'<span>{app}</span>', f'<span class="full">{app}</span>'
+                    '<span class="shorter"><i>安卓悬浮日语词卡，</i><i>离线可用。</i></span>')
     cijian = link('cijian',GIT+'/Cijian','app',75,78,app_name+'. '+app,
-                  f'<div><b>{app_name}</b><span>{app}</span></div>')
+                  f'<div><b>{app_name}</b>{description}</div>')
     cijian += link('demo','https://myles-li.github.io/Cijian/','demo',25,78,demo,
                    words(demo,t('47s demo','47 秒演示')) +
                    f'<span class="tiny">{t("Demo","演示")}</span>'
                    f'<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10">{arrow_path(1, 9)}</svg>')
 
-    caption = t('I’m a Libra. Open the star map to see my pins.', '我是天秤座，点开星图就能看到我的置顶项目。')
-    short = t('I’m a Libra. Tap the stars for my pins.', '我是天秤座，点开星图看我的置顶。')
+    caption = t('I’m a Libra. Open the map for pinned projects.', '我是天秤座，点开星图就能看到我的置顶项目。')
+    short = t('I’m a Libra. Tap the map for my pins.', '我是天秤座，点开星图看我的置顶。')
     explore = t('Explore all projects','查看全部项目')
     # Two targets sit together on a wide display and wrap on phones.
     legend = link('caption',pins,'legend',t('332','340'),CAPTION_HEIGHT,caption,words(caption,short))
-    legend += label('all', lang, atlas, explore, *t((154, 7, 125), (129, 12, 91)))
+    all_projects = label('all', lang, atlas+'#projects', explore, *t((154, 7, 125), (129, 12, 91)))
+    legend += all_projects
+    back = label('back', lang, t(GIT, GIT+'/Myles-Li/blob/main/README.zh.md'),
+                 t('Profile','个人主页'), *t((76, 8, 43), (94, 11, 56)))
+    other = t('./AI-Research.zh.md', './AI-Research.md')
+    research.write(lang, back+anchor(other, f'./assets/profile/lang-link-{lang}.svg',
+                                     t(59, 82), switch), all_projects)
 
     essay = story(lang)
     title = t('My first pick · Difficulty <b>100/100</b>', '第一次就挑了道难度 <b>100/100</b> 的题')

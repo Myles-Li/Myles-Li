@@ -1,0 +1,280 @@
+{
+  "residual-freshness": {
+    "topic": "memory",
+    "en": "How often can a residual mixer read its latest write?",
+    "zh": "残差网络能持续读到最新写入的信息吗？",
+    "pdf": "paper.pdf",
+    "lean": "formal/Freshness.lean"
+  },
+  "robust-latest-read": {
+    "topic": "memory",
+    "en": "Can noisy attention retrieve the latest update?",
+    "zh": "带噪声的注意力能找回最近一次更新吗？",
+    "pdf": "paper.pdf",
+    "lean": "Blocks.lean"
+  },
+  "first-symbol-memory": {
+    "topic": "memory",
+    "en": "How wide must linear memory be to keep the first symbol as reliably as possible?",
+    "zh": "线性记忆需要多宽，才能尽量可靠地记住第一个符号？",
+    "pdf": "output/pdf/first-symbol.pdf",
+    "lean": "Memory.lean"
+  },
+  "single-score-memory": {
+    "topic": "memory",
+    "en": "How many records survive a noisy memory lookup?",
+    "zh": "当查询有误差时，联想记忆还能存多少条记录？",
+    "pdf": "paper.pdf",
+    "lean": "Memory.lean"
+  },
+  "softmax-branch-survival": {
+    "topic": "memory",
+    "en": "Can softmax keep alternatives alive until a late query?",
+    "zh": "模型要到很晚才知道该选哪条路，备选还能保留多久？",
+    "pdf": "paper/paper.pdf",
+    "lean": "lean/Actual.lean"
+  },
+  "short-menu-attention": {
+    "topic": "memory",
+    "en": "Do short-list tests predict what attention misses in long texts?",
+    "zh": "短列表里总选对，到了长文还会漏掉重要段落吗？",
+    "pdf": "paper.pdf",
+    "lean": "Batches.lean"
+  },
+  "shared-softmax-kl": {
+    "topic": "memory",
+    "en": "When does splitting a softmax improve prediction?",
+    "zh": "把一个 softmax 拆成多个，什么时候能让预测更准？",
+    "pdf": "paper.pdf",
+    "lean": "Shared.lean"
+  },
+  "query-replay": {
+    "topic": "memory",
+    "en": "How much memory does one prediction need if data can be revisited?",
+    "zh": "如果能回看原始数据，做一次预测还需要记住多少信息？",
+    "pdf": "paper.pdf",
+    "lean": "Bounds.lean"
+  },
+  "jr313-lean": {
+    "topic": "training",
+    "en": "Can another neuron help even when the best error is never attained?",
+    "zh": "最优解取不到时，多一个神经元还能降低误差下界吗？",
+    "pdf": "JR313.pdf",
+    "lean": "JR313.lean"
+  },
+  "adam-restart-precision": {
+    "topic": "training",
+    "en": "Can a compressed Adam checkpoint fail several steps after restart?",
+    "zh": "压缩 Adam 检查点造成的误差，会不会到恢复训练几步后才显现？",
+    "pdf": "manuscript/paper.pdf",
+    "lean": "formal/Adam.lean"
+  },
+  "adam-subspace-limits": {
+    "topic": "training",
+    "en": "Can a change of coordinates preserve earlier predictions during Adam training?",
+    "zh": "换一套坐标，能让 Adam 训练保留旧任务的预测吗？",
+    "pdf": "paper.pdf",
+    "lean": "Limits.lean"
+  },
+  "lora-merge-capacity": {
+    "topic": "training",
+    "en": "What rank does a merged LoRA need to preserve each task?",
+    "zh": "把多个 LoRA 合并后，秩至少要多大才能兼顾各项任务？",
+    "pdf": "note.pdf",
+    "lean": "Capacity.lean"
+  },
+  "ridge-gains": {
+    "topic": "training",
+    "en": "Can partial activations rule out a new neuron?",
+    "zh": "能否只看部分激活值，就排除不值得添加的神经元？",
+    "pdf": "output/pdf/ridge-gains.pdf",
+    "lean": "lean/Ridge/Gap.lean"
+  },
+  "grpo-rollout-limits": {
+    "topic": "training",
+    "en": "How many rollouts can GRPO save without changing its mean update?",
+    "zh": "保持平均更新不变时，GRPO 最多能少生成多少条回答？",
+    "pdf": "paper.pdf",
+    "lean": "Limits.lean"
+  },
+  "centered-maxrl-weights": {
+    "topic": "training",
+    "en": "How do MaxRL weights trade bias against update noise?",
+    "zh": "生成次数固定时，怎样权衡 MaxRL 更新的偏差和噪声？",
+    "pdf": "paper/paper.pdf",
+    "lean": "formal/Centered.lean"
+  },
+  "bounded-training-targets": {
+    "topic": "training",
+    "en": "With just a few bits about the input, is the reordered output the best training target?",
+    "zh": "只给几比特输入提示，直接预测重排结果是最好的训练目标吗？",
+    "pdf": "paper.pdf",
+    "lean": "Hints.lean"
+  },
+  "sharded-nucleus-sampling": {
+    "topic": "inference",
+    "en": "How much communication does exact top-p sampling need across shards?",
+    "zh": "词表分散在多张卡上，精确采样一个词元要交换多少信息？",
+    "pdf": "output/pdf/nucleus.pdf",
+    "lean": "Core.lean"
+  },
+  "moe-placement-regret": {
+    "topic": "inference",
+    "en": "Can co-activation counts tell us where to place MoE experts?",
+    "zh": "只统计哪些专家经常一起工作，够不够安排它们的位置？",
+    "pdf": "paper.pdf",
+    "lean": "Placement.lean"
+  },
+  "grouped-moe-sign-feedback": {
+    "topic": "inference",
+    "en": "When does sign feedback make MoE routing less balanced?",
+    "zh": "按负载增减路由分数，何时反而让专家分配更失衡？",
+    "pdf": "manuscript/paper.pdf",
+    "lean": "Amplification.lean"
+  },
+  "finite-label-selection": {
+    "topic": "inference",
+    "en": "How often can a verifier reuse a proposed token given only a short label?",
+    "zh": "只看简短标签，验证器还能复用多大比例的候选词元？",
+    "pdf": "paper/output/pdf/finite-labels-en.pdf",
+    "lean": "lean/FiniteLabels.lean"
+  },
+  "parallel-sampling-shared-choices": {
+    "topic": "inference",
+    "en": "How much dependence can a shared choice preserve in parallel sampling?",
+    "zh": "并行生成多个位置时，共享的随机选择能协调多少依赖？",
+    "pdf": "paper.pdf",
+    "lean": "Choices.lean"
+  },
+  "selective-recompute": {
+    "topic": "inference",
+    "en": "Which computations can be skipped without changing the result?",
+    "zh": "输入变化后，哪些计算能安全跳过而不改变结果？",
+    "pdf": "note.pdf",
+    "lean": "Watch.lean"
+  },
+  "attention-visibility": {
+    "topic": "verification",
+    "en": "Can a few output values reveal a missing or extra attention key?",
+    "zh": "只看几个输出值，能找出注意力多看或漏看的位置吗？",
+    "pdf": "manuscript/paper.pdf",
+    "lean": "checks/Contract.lean"
+  },
+  "distillation-span-audit": {
+    "topic": "verification",
+    "en": "When tokenizers differ, does distillation compare the same span of text?",
+    "zh": "两个模型分词不同，蒸馏时比较的是同一段文字吗？",
+    "pdf": "paper/paper.pdf",
+    "lean": "lean/Alignment.lean"
+  },
+  "masked-order-audit": {
+    "topic": "verification",
+    "en": "How many fixed unmasking orders can certify an adaptive policy?",
+    "zh": "检查多少种固定填词顺序，才能约束动态选择顺序的误差？",
+    "pdf": "paper.pdf",
+    "lean": "Audit.lean"
+  },
+  "softmax-tail-mass": {
+    "topic": "verification",
+    "en": "How accurately can a few extra bytes estimate tail probability at a new temperature?",
+    "zh": "温度变了，额外几字节能把尾部总概率估得多准？",
+    "pdf": "paper.pdf",
+    "lean": "Bounds.lean"
+  },
+  "failure-records": {
+    "topic": "decisions",
+    "en": "How much failure data should an agent keep to choose its first move after a skill upgrade?",
+    "zh": "学会新技能后要选对第一步，智能体事先得保留多少失败信息？",
+    "pdf": "manuscript/paper.pdf",
+    "lean": "formal/Proofs.lean"
+  },
+  "plan-checks": {
+    "topic": "decisions",
+    "en": "Can serial trials reveal the shortest parallel schedule?",
+    "zh": "只看串行试验，怎样找出可以并行的最短计划？",
+    "pdf": "paper.pdf",
+    "lean": "Proof.lean"
+  },
+  "source-count-audits": {
+    "topic": "decisions",
+    "en": "How many noisy links must be checked to count distinct sources?",
+    "zh": "记录间的关联有错，最少复核多少对才能估计来源数量？",
+    "pdf": "paper.pdf",
+    "lean": "proof/Anchor.lean"
+  },
+  "shared-witness-or-codes": {
+    "topic": "decisions",
+    "en": "If first names and surnames match separately, do the lists share a full name?",
+    "zh": "两张名单里的姓和名分别都对得上，怎样判断有没有相同的全名？",
+    "pdf": "paper.pdf",
+    "lean": "Pairing.lean"
+  },
+  "robust-permutation-composition": {
+    "topic": "decisions",
+    "en": "Can noisy results from short sequences of shuffles teach a model to perform longer ones?",
+    "zh": "只看到有错的短序列结果，能学会执行更长的重排指令吗？",
+    "pdf": "paper.pdf",
+    "lean": "Core.lean"
+  },
+  "unbiased-weighted-summation": {
+    "topic": "decisions",
+    "en": "Can adaptive sampling make an unbiased estimate of a weighted mean more accurate?",
+    "zh": "根据前几次回答选择下一项，能让加权平均的无偏估计更准吗？",
+    "pdf": "paper.pdf",
+    "lean": "Proof.lean"
+  },
+  "matmul-4x4-rank-41": {
+    "topic": "math",
+    "en": "How many bilinear products does 4×4 matrix multiplication require over the rationals or the complex numbers?",
+    "zh": "在有理数或复数上，两个 4×4 矩阵相乘至少需要多少次双线性乘法？",
+    "pdf": "rank-41.pdf",
+    "lean": "lean/Lower41.lean"
+  },
+  "mf01-five-products": {
+    "topic": "math",
+    "en": "With five products, how flat can a polynomial be at both endpoints?",
+    "zh": "只允许五次乘法，多项式在两个端点能有多平坦？",
+    "pdf": "paper/main.pdf",
+    "lean": "lean/NLA/MF01/Bound224.lean"
+  },
+  "kerr-shadow-geometry": {
+    "topic": "physics",
+    "en": "How large can the shadow of a spinning black hole be?",
+    "zh": "旋转黑洞的影子有多大？",
+    "pdf": "manuscript/paper.pdf",
+    "lean": "lean/Kerr.lean"
+  },
+  "isco-pressure-bounds": {
+    "topic": "physics",
+    "en": "How does pressure constrain the innermost stable circular orbit?",
+    "zh": "周围物质的压力怎样影响最内稳定圆轨道的半径界？",
+    "pdf": "manuscript/paper.pdf",
+    "lean": "proof/Boundary.lean"
+  },
+  "loopover-nrg-4x4": {
+    "topic": "puzzles",
+    "en": "How many moves solve the hardest 4×4 no-regrip Loopover board?",
+    "zh": "4×4 Loopover 不换手，最难的局面需要多少步？",
+    "pdf": "manuscript/paper.pdf",
+    "lean": "verification/Conclusion.lean"
+  },
+  "loopover-5x5": {
+    "topic": "puzzles",
+    "en": "Why does a 5×5 Loopover transpose take exactly 27 slides?",
+    "zh": "把 5×5 Loopover 棋盘转置，为什么恰好需要 27 步？",
+    "pdf": "manuscript/paper.pdf",
+    "lean": "verification/Products.lean"
+  },
+  "puzzle-distance-complexity": {
+    "topic": "puzzles",
+    "en": "How hard is proving that a puzzle solution is shortest?",
+    "zh": "找到一种解法与证明它最短，难度差多少？",
+    "pdf": "paper-grid/paper.pdf",
+    "lean": "slider/GridRealOpt.lean"
+  },
+  "Cijian": {
+    "topic": "apps",
+    "en": "Cijian · Learn Japanese with Chinese definitions and floating flashcards on Android.",
+    "zh": "词间 · 用中文释义学日语，支持安卓悬浮词卡。"
+  }
+}

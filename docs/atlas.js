@@ -12,32 +12,99 @@ if(zh){
   el('whitehole').href='./?lang=zh'
   el('notes').href='https://github.com/Myles-Li/Myles-Li/blob/main/whitehole/README.zh.md'
   el('lang').textContent='English'
-  el('q').placeholder='搜索项目'
-  for(const [key,text] of Object.entries({q:'搜索项目',language:'主要语言',sort:'排序',map:'天秤座星图'}))
+  el('research').href='https://github.com/Myles-Li/Myles-Li/blob/main/AI-Research.zh.md'
+  el('q').placeholder='搜索问题或仓库名'
+  for(const [key,text] of Object.entries({topic:'研究方向',q:'搜索问题或仓库名',language:'主要语言',sort:'排序',map:'天秤座星图'}))
     el(key).setAttribute('aria-label',text)
 }
 let all=[],shown=[],current,deck=[]
 const points=new Map()
 const create=tag=>document.createElement(tag)
-function choose(p){
-  if(!p)return
-  current=p
-  el('selection').hidden=false
-  el('name').textContent=p.name
-  el('repo').href=el('name').href=url(p)
-  el('kind').textContent=[p.pin?p.star+t(' Librae',' 星')+' · '+t('Pin ','置顶 ')+p.pin:t('Project','项目'),p.language,'☆ '+p.stars,p.pushed.slice(0,10)].join('    ·    ')
-  el('desc').textContent=p.description
-  for(const [entry,point] of points)point.setAttribute('aria-pressed',String(entry===p))
-  for(const row of el('list').children)row.classList.toggle('active',row.dataset.name===p.name)
-  const pins=el('pins').getAttribute('aria-pressed')==='true'
+// The live catalog defines membership and star positions. The local index adds
+// questions and reading links only. An unlisted new repo stays discoverable.
+const topics={
+  memory:t('Architecture & memory','模型架构与记忆'),
+  training:t('Training & updates','训练与参数更新'),
+  inference:t('Inference & deployment','推理与部署'),
+  verification:t('Verification & distillation','核验与蒸馏'),
+  decisions:t('Information & decisions','信息与决策'),
+  math:t('Mathematics','数学'), physics:t('Physics','理论物理'),
+  puzzles:t('Puzzles','组合谜题'), apps:t('Apps','应用')
+}
+const aiTopics=new Set(['memory','training','inference','verification','decisions'])
+const question=p=>p[zh?'zh':'en']||p.description||p.name
+const matches=(p,topic)=>!topic||(topic==='ai'?aiTopics.has(p.topic):p.topic===topic)
+let browsing=location.hash==='#projects'
+function addFiles(container,p){
+  for(const [key,label] of [['pdf','PDF'],['lean','Lean']]){
+    if(!p[key])continue
+    const file=create('a')
+    file.href=url(p)+'/blob/main/'+p[key].split('/').map(encodeURIComponent).join('/')
+    file.textContent=label
+    file.setAttribute('aria-label',p.name+' · '+label)
+    container.append(file)
+  }
+}
+
+function addRow(p){
+  const row=create('article'),tags=create('div'),subject=create('span'),facts=create('span')
+  row.className='row'
+  row.dataset.name=p.name
+  tags.className='tags'
+  if(p.star){
+    const pin=create('b')
+    pin.textContent=p.star
+    subject.append(pin)
+  }
+  subject.append(topics[p.topic]||t('Project','项目'))
+  facts.textContent=[p.language,p.stars?'☆ '+p.stars:null,p.pushed.slice(0,10)].filter(Boolean).join('  ·  ')
+  tags.append(subject,facts)
+  const pick=create('button')
+  pick.textContent=question(p)
+  pick.onclick=()=>{
+    browsing=false
+    choose(p)
+    el('name').focus({preventScroll:true})
+    el('hero').scrollIntoView({block:'start'})
+  }
+  const bar=create('div'),repo=create('a')
+  bar.className='refs'
+  repo.href=url(p)
+  repo.textContent=p.name
+  bar.append(repo)
+  addFiles(bar,p)
+  row.append(tags,pick,bar)
+  el('list').append(row)
+}
+
+function reflect(){
   function address(cn){
     const query=new URLSearchParams()
     if(cn)query.set('lang','zh')
-    if(pins)query.set('pins','1')
-    return (query.size?'?'+query:'')+'#'+p.name
+    if(el('pins').getAttribute('aria-pressed')==='true')query.set('pins','1')
+    if(el('topic').value)query.set('topic',el('topic').value)
+    if(el('language').value)query.set('language',el('language').value)
+    if(el('sort').value==='stars')query.set('sort','stars')
+    // A visitor's search text stays in the page.
+    const hash=browsing?'#projects':current?'#'+current.name:''
+    return (query.size?'?'+query:'')+hash
   }
   history.replaceState(null,'',location.pathname+address(zh))
   el('lang').href='atlas.html'+address(!zh)
+}
+function choose(p){
+  current=p
+  if(!p){reflect();return}
+  el('selection').hidden=false
+  el('name').textContent=p.name
+  el('repo').href=el('name').href=url(p)
+  el('kind').textContent=[p.pin?p.star+t(' Librae',' 星')+' · '+t('Pin ','置顶 ')+p.pin:topics[p.topic]||t('Project','项目'),p.language,'☆ '+p.stars,p.pushed.slice(0,10)].join('    ·    ')
+  el('desc').textContent=question(p)
+  el('material').replaceChildren()
+  addFiles(el('material'),p)
+  for(const [entry,point] of points)point.setAttribute('aria-pressed',String(entry===p))
+  for(const row of el('list').children)row.classList.toggle('active',row.dataset.name===p.name)
+  reflect()
 }
 function plot(){
   for(const p of all){
@@ -56,7 +123,7 @@ function plot(){
       if([3,5,6].includes(p.pin))label.className='west'
       node.append(create('i'),label)
     }
-    node.onclick=()=>choose(p)
+    node.onclick=()=>{browsing=false;choose(p)}
     points.set(p,node)
     el('map').append(node)
   }
@@ -69,8 +136,11 @@ function update(){
   const q=el('q').value.toLowerCase().trim()
   const lang=el('language').value
   const onlyPins=el('pins').getAttribute('aria-pressed')==='true'
-  shown=all.filter(p=>(!onlyPins||p.pin)&&(!lang||p.language===lang)&&
-    (p.name+' '+p.description).toLowerCase().includes(q))
+  const topic=el('topic').value
+  shown=all.filter(p=>(!onlyPins||p.pin)&&(!lang||p.language===lang)&&matches(p,topic)&&
+    [p.name,p.description,p.zh,p.en,topics[p.topic]].join(' ').toLowerCase().includes(q))
+  el('matches').textContent=shown.length
+  el('reset').hidden=!(topic||onlyPins||lang||q||el('sort').value==='stars')
   if(el('sort').value==='stars')shown.sort((a,b)=>b.stars-a.stars)
   else if(onlyPins)shown.sort((a,b)=>a.pin-b.pin)
   deck=[]
@@ -79,25 +149,16 @@ function update(){
     node.classList.toggle('dim',node.disabled)
   }
   el('list').replaceChildren()
-  for(const p of shown){
-    const row=create('div'),pick=create('button'),mark=create('span'),meta=create('small'),go=create('a'),time=create('time')
-    row.className='row'
-    row.dataset.name=p.name
-    mark.textContent=p.star||'·'
-    pick.append(mark,p.name)
-    pick.onclick=()=>{choose(p);el('name').focus({preventScroll:true});el('hero').scrollIntoView({block:'start'})}
-    time.textContent=' · '+p.pushed.slice(0,10)
-    meta.append(p.language+'  ☆ '+p.stars,time)
-    go.href=url(p)
-    go.setAttribute('aria-label',p.name+' GitHub')
-    go.textContent='↗'
-    row.append(pick,meta,go)
-    el('list').append(row)
-  }
+  shown.forEach(addRow)
   el('selection').hidden=!shown.length
   el('random').hidden=shown.length<2
-  if(!shown.length)el('list').textContent=onlyPins && !all.some(p=>p.pin)
-    ? t('No pinned projects','暂无置顶项目') : t('No matching projects','没有匹配项目')
+  if(!shown.length){
+    const note=create('div')
+    note.className='empty'
+    note.textContent=onlyPins && !all.some(p=>p.pin)
+      ? t('No pinned projects','暂无置顶项目') : t('No matching projects','没有匹配项目')
+    el('list').append(note)
+  }
   const stars=shown.reduce((s,p)=>s+p.stars,0)
   const section=onlyPins?t(' pinned project',' 个置顶项目'):t(' public project',' 个公开项目')
   const projects=document.createElement('span')
@@ -108,26 +169,70 @@ function update(){
   choose(shown.includes(current)?current:shown[0])
 }
 el('random').onclick=()=>{
+  browsing=false
   if(!deck.length)deck=shown.filter(p=>p!==current)
   choose(deck.splice(Math.floor(Math.random()*deck.length),1)[0])
+}
+function reset(){
+  el('pins').setAttribute('aria-pressed','false')
+  el('q').value=el('topic').value=el('language').value=''
+  el('sort').value='time'
+  update()
+}
+el('reset').onclick=reset
+el('top').onclick=e=>{
+  e.preventDefault()
+  browsing=false
+  reflect()
+  el('hero').scrollIntoView({block:'start'})
 }
 el('pins').onclick=()=>{
   el('pins').setAttribute('aria-pressed',String(el('pins').getAttribute('aria-pressed')!=='true'))
   update()
 }
-el('sort').onchange=el('language').onchange=el('q').oninput=update
-async function load(){
-  const res=await fetch('https://raw.githubusercontent.com/Myles-Li/Myles-Li/orbits/catalog.json',{signal:AbortSignal.timeout(9000)})
+el('tools').addEventListener('focusin',()=>{browsing=true})
+el('sort').onchange=el('topic').onchange=el('language').onchange=el('q').oninput=update
+async function readJSON(path,ms){
+  const res=await fetch(path,{signal:AbortSignal.timeout(ms)})
   if(!res.ok)throw Error()
-  all=(await res.json()).filter(p=>/^[\w.-]+$/.test(p.name)&&!['.','..'].includes(p.name)&&Number.isFinite(p.x)&&Number.isFinite(p.y))
+  return res.json()
+}
+async function load(){
+  const [catalog,local]=await Promise.all([
+    readJSON('https://raw.githubusercontent.com/Myles-Li/Myles-Li/orbits/catalog.json',9000),
+    readJSON('./projects.json',3500).catch(()=>({}))
+  ])
+  all=catalog.filter(p=>/^[\w.-]+$/.test(p.name)&&!['.','..'].includes(p.name)&&Number.isFinite(p.x)&&Number.isFinite(p.y))
   if(!all.length)throw Error()
+  for(const p of all){
+    const note=Object.hasOwn(local,p.name)?local[p.name]:null
+    if(note)for(const key of ['topic','en','zh','pdf','lean'])p[key]=note[key]
+  }
   el('language').add(new Option(t('All languages','全部语言'),''))
   for(const lang of [...new Set(all.map(p=>p.language))].sort())el('language').add(new Option(lang+' · '+all.filter(p=>p.language===lang).length,lang))
+  el('topic').add(new Option(t('All topics','全部方向'),''))
+  for(const [id,name] of Object.entries({ai:t('AI research','AI 研究'),...topics})){
+    const count=all.filter(p=>matches(p,id)).length
+    if(count)el('topic').add(new Option(name+' · '+count,id))
+  }
+  el('topic').hidden=el('topic').length===1
   if(params.get('pins')==='1')el('pins').setAttribute('aria-pressed','true')
+  for(const id of ['topic','language','sort']){
+    const value=params.get(id)
+    if(value && [...el(id).options].some(o=>o.value===value))el(id).value=value
+  }
   current=all.find(p=>p.name===location.hash.slice(1))
   plot()
   update()
-  el('tools').hidden=false
+  el('projects').hidden=false
+  const mobile=matchMedia('(max-width:550px)')
+  const filters=()=>{
+    el('extra').open=!mobile.matches||el('pins').getAttribute('aria-pressed')==='true'||
+      el('sort').value==='stars'||el('language').value!==''
+  }
+  filters()
+  mobile.addEventListener('change',filters)
+  if(browsing)el('projects').scrollIntoView({block:'start'})
 }
 load().catch(()=>{
   el('count').textContent=t('Could not load the sky.','星图暂时无法加载。')
@@ -135,6 +240,9 @@ load().catch(()=>{
   a.href=el('index').href
   a.textContent=t('Open the project index on GitHub ↗','在 GitHub 查看项目表 ↗')
   el('guide').replaceChildren(a)
+  el('projects').hidden=false
+  el('tools').hidden=true
+  el('list').replaceChildren(a.cloneNode(true))
 })
 
 async function calendar(){

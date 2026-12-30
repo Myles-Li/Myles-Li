@@ -367,7 +367,13 @@ def horizon(projects, zh=False):
            title,
            '<path transform="translate(422 176)" d="M-12 12L12 -12M-10 -12H12V10" '
            'fill="none" stroke="#ffcfaa" stroke-width="3"/>',
-           totals(78, 289, count, stars, zh, 38, available=350)]
+           # Enlarge the existing two values on narrow screens without
+           # duplicating the star count or the accessible label.
+           '<style>.phone-totals{transform-origin:78px 289px}'
+           '@media(max-width:365px){.phone-totals{transform:translateY(7px) scale(1.21)}}'
+           '@media(max-width:320px){.phone-totals{transform:translateY(7px) scale(1.30)}}'
+           '</style><g class="phone-totals">',
+           totals(78, 289, count, stars, zh, 38, available=350), '</g>']
     # Project the same six J2000 positions as the wide view, above the limb.
     xy = [(round(705+(x-320)*1.19,1),round(184+(y-150)*1.19,1))
           for x,y in map(coordinates, LIBRA)]

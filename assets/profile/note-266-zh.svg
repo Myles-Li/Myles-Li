@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="night" width="100%" height="266" role="img">
+<title>起初，我想让 AI 帮我解一道矩阵乘法题。现在我也好奇，解出哪些数学题能改变我们做 AI 的方式？手头算力有限，我喜欢几句话能讲清、用笔记本就能验证的题。 我和 Codex 等 AI 助手一起选题。它们负责大部分文献阅读、推导、编程、测试和写作。我还在学，常追问「这一步我自己怎么验？」项目里有复现步骤，也标出了 Lean 验过的部分。 I need someone to Lean on.</title>
+<style>:root {
+  --ink: #1f2328;
+  --body: #273342;
+  --soft: #4a5a70;
+  --ice: #185d99;
+  --warm: #9e4d25;
+  --line: #bac7d3;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #f0f6fc;
+    --body: #e1e7ee;
+    --soft: #b4c2d2;
+    --ice: #a2d2ff;
+    --warm: #ffc49f;
+    --line: #303c49;
+  }
+}
+/* #night is selected by the page if the SVG cannot inherit its theme. */
+:root:target {
+  --ink: #f0f6fc;
+  --body: #e1e7ee;
+  --soft: #b4c2d2;
+  --ice: #a2d2ff;
+  --warm: #ffc49f;
+  --line: #303c49;
+}
+* { box-sizing: border-box }
+foreignObject > div {
+  width: 100%;
+  height: 100%;
+  color: var(--ink);
+  font: 400 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", "PingFang SC", "Microsoft YaHei UI", "Noto Sans CJK SC", Helvetica, Arial, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+div[lang="zh"] {
+  line-break: strict;
+  word-break: normal;
+  font-family: "Segoe UI", "PingFang SC", "Noto Sans SC", "Noto Sans CJK SC", "Microsoft YaHei UI", sans-serif;
+  font-weight: 360;
+  letter-spacing: .11px;
+}
+
+.keep { white-space: nowrap }
+br.wide, br.tiny, .cs-short { display: none }
+@media (min-width: 584px) { br.wide { display: block } }
+@media (min-width: 266px) and (max-width: 315px) { br.tiny { display: block } }
+@media (max-width:760px) { .cs-short { display:inline } .cs-long { display:none } }
+@media (min-width:317px) and (max-width:425px) { .campus { white-space:nowrap } }
+.story, .bio {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: var(--body);
+  font-size: 17px;
+  line-height: 1.54;
+  padding-bottom: 1px;
+}
+.bio { justify-content:center }
+p { margin:0; text-wrap:pretty; flex:none }
+strong, b { color: var(--ink); font-weight: 600 }
+.joke { font-size: 16px; color: var(--soft); flex:none }
+.joke b { color: var(--body); font-weight: 500 }
+.joke::before { content: "⊢"; margin-right: .5em; color: var(--warm) }
+div[lang="zh"] { line-height:1.67; text-autospace:no-autospace }
+@media (max-width: 613px) {
+  .story[lang="en"], .bio[lang="en"] { font-size:16px }
+}
+@media (max-width: 600px) {
+  .story { justify-content:flex-start }
+  .story::before,.story::after { content:''; flex:.55 1 0 }
+  .story::after { flex-grow:1.05 }
+  .story>p { flex:1 0 auto }
+  .story>p+p,.story>.joke { margin-top:8px }
+}
+@media (max-width:565px) {
+  div[lang="zh"] { font-size:16px; line-height:1.68 }
+  .joke { font-size:15px }
+}
+@media (max-width:347px) {
+  .story[lang="en"], .bio[lang="en"] { font-size:15.5px; line-height:1.46 }
+  div[lang="zh"] { font-size:15.5px; line-height:1.55 }
+}
+@media (min-width:280px) and (max-width:347px) and (min-height:380px) {
+  .story[lang="en"] { line-height:1.59 }
+}
+@media (min-width:423px) and (max-width:445px) and (max-height:300px) {
+  .story[lang="en"] { line-height:1.46 }
+}
+@media (min-width:805px) and (max-height:200px) {
+  .story[lang="en"] { line-height:1.5 }
+}
+</style>
+<foreignObject width="100%" height="100%">
+<div xmlns="http://www.w3.org/1999/xhtml" lang="zh" class="story"><p>起初，我想让 AI 帮我解一道<span class="keep">矩阵乘法题。</span><span class="keep">现在我也好奇，</span>解出<span class="keep">哪些数学题</span>能改变<span class="keep">我们做 AI 的方式？</span><span class="keep">手头算力有限，</span><span class="keep">我喜欢</span><span class="keep">几句话能讲清、</span><span class="keep">用笔记本</span><span class="keep">就能验证的题。</span></p>
+<p>我和 Codex 等 AI 助手一起选题。<span class="keep">它们负责</span>大部分<span class="keep">文献阅读、</span>推导、编程、测试和写作。我还在学，<span class="keep">常追问</span><span class="keep">「这一步</span>我<span class="keep">自己怎么验？」</span>项目里有<span class="keep">复现步骤，</span><span class="keep">也标出了</span> Lean <span class="keep">验过的部分。</span></p>
+<div class="joke"><i>I need someone to <b>Lean</b> on.</i></div></div>
+</foreignObject>
+</svg>
