@@ -1,6 +1,7 @@
 """Offline checks for pin changes, day counts and layout variants."""
 import base64
 from datetime import date, timedelta
+from io import BytesIO
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -8,6 +9,128 @@ import unittest
 from unittest.mock import patch
 from xml.etree import ElementTree
 import observatory as sky
+
+
+def repo(owner, name, **overrides):
+    owner_id = {'Myles-Li': 138879978, 'Myles-AI-Research': 375469250}[owner]
+    record = dict(id=int.from_bytes(name.lower().encode(), 'big'), name=name,
+                  owner={'login': owner, 'id': owner_id}, private=False, fork=False,
+                  language='Lean', stargazers_count=1, description=None,
+                  pushed_at='2026-01-01T04:00:00Z')
+    return {**record, **overrides}
+
+
+class TransferTests(unittest.TestCase):
+    def setUp(self):
+        notes = json.loads((sky.DOCS/'projects.json').read_text(encoding='utf8'))
+        self.personal = []
+        self.research = []
+        for name, note in notes.items():
+            if note['topic'] in {'memory', 'training', 'inference', 'verification', 'decisions'}:
+                self.research.append(repo(sky.RESEARCH, name))
+            else:
+                self.personal.append(repo(sky.OWNER, name))
+
+    def test_transfer_union_uses_public_projects_and_qualified_links(self):
+        first, second = (r['name'] for r in self.research[:2])
+        # One transfer appears on both lists, another is still personal.
+        personal = self.personal + [repo(sky.OWNER, first, stargazers_count=99),
+            repo(sky.OWNER, second), repo(sky.OWNER, 'new-project'), repo(sky.OWNER, sky.OWNER),
+            repo(sky.OWNER, 'fork', fork=True), repo(sky.OWNER, 'private', private=True),
+            repo(sky.OWNER, 'empty', pushed_at=None)]
+        research = self.research[:1] + self.research[2:] + [
+            repo(sky.RESEARCH, '.github'), repo(sky.RESEARCH, 'new-ai'),
+            repo(sky.RESEARCH, 'org-fork', fork=True), repo(sky.RESEARCH, 'internal', private=True)]
+        with patch.object(sky, 'fetch', side_effect=[json.dumps(personal), json.dumps(research)]) as fetch:
+            projects = sky.public_projects()
+        self.assertEqual(fetch.call_count, 2)
+        self.assertIn('/users/Myles-Li/repos?type=owner', fetch.call_args_list[0].args[0])
+        self.assertIn('/orgs/Myles-AI-Research/repos?type=public', fetch.call_args_list[1].args[0])
+        self.assertEqual({p['name'] for p in projects},
+                         {r['name'] for r in self.personal+self.research} | {'new-project', 'new-ai'})
+        self.assertEqual(len(projects), len(self.personal)+len(self.research)+2)
+        self.assertEqual(sum(p['stars'] for p in projects), len(projects))
+        sky.arrange(projects, [sky.RESEARCH+'/new-ai', sky.OWNER+'/new-project'])
+        self.assertEqual(sky.pin_order(projects), ['new-ai', 'new-project'])
+        for zh in (False, True):
+            index = sky.index(projects, [date(2026, 1, 1)], [1], zh)
+            self.assertIn(f'[{first}](https://github.com/{sky.RESEARCH}/{first})', index)
+            self.assertIn(f'[{second}](https://github.com/{sky.OWNER}/{second})', index)
+            self.assertIn('[Cijian](https://github.com/Myles-Li/Cijian)', index)
+            self.assertIn('[new-ai](https://github.com/Myles-AI-Research/new-ai)', index)
+
+    def test_owner_ids_and_same_name_collisions(self):
+        for owner in [sky.OWNER, sky.RESEARCH]:
+            wrong = repo(owner, 'wrong')
+            wrong['owner']['id'] = 123
+            rows = [self.personal+[wrong], self.research] if owner == sky.OWNER else [self.personal, self.research+[wrong]]
+            with patch.object(sky, 'fetch', side_effect=list(map(json.dumps, rows))):
+                with self.assertRaisesRegex(ValueError, 'Unexpected repository owner'):
+                    sky.public_projects()
+        clash = repo(sky.RESEARCH, 'cijian', id=123)
+        with patch.object(sky, 'fetch', side_effect=[json.dumps(self.personal), json.dumps(self.research+[clash])]):
+            with self.assertRaisesRegex(ValueError, 'Different repositories'):
+                sky.public_projects()
+
+    def test_incomplete_transfer_aborts_before_writing(self):
+        for personal, research in [(self.personal, []), (self.personal, self.research[1:]),
+                                   ([], self.research), (self.personal, {'message':'unavailable'})]:
+            with patch.object(sky, 'fetch', side_effect=[json.dumps(personal), json.dumps(research)]), \
+                    patch.object(sky, 'pinned', return_value=[]), patch.object(sky, 'OUT') as out:
+                with self.assertRaises(ValueError):
+                    sky.main()
+                out.mkdir.assert_not_called()
+        with patch.object(sky, 'fetch', side_effect=[json.dumps(self.personal), sky.URLError('offline')]):
+            with self.assertRaises(sky.URLError):
+                sky.public_projects()
+
+    def test_public_list_paginates_before_filtering(self):
+        skipped = [repo(sky.RESEARCH, 'fork-'+str(i), fork=True) for i in range(100)]
+        pages = [json.dumps(rows) for rows in (self.personal, skipped, self.research)]
+        with patch.object(sky, 'fetch', side_effect=pages) as fetch:
+            projects = sky.public_projects()
+        self.assertEqual(len(projects), len(self.personal)+len(self.research))
+        self.assertTrue(fetch.call_args_list[-1].args[0].endswith('&page=2'))
+
+    def test_mixed_pins_deduplicate_and_keep_order_across_catalog_versions(self):
+        name = self.research[0]['name']
+        old = f'{sky.OWNER}/{name}'
+        new = f'{sky.RESEARCH}/{name}'
+        app = f'{sky.OWNER}/Cijian'
+        projects = [dict(name='Cijian'), dict(name=name, full_name=new)]
+        sky.arrange(projects, ['other/'+name, old, app, new])
+        self.assertEqual(sky.pin_order(projects), [name, 'Cijian'])
+        self.assertEqual(sky.pin_order(projects, qualified=True), [new, app])
+        encoded = base64.b64encode(json.dumps(projects).encode()).decode()
+        with patch.object(sky, 'fetch', return_value=json.dumps({'content': encoded})):
+            self.assertTrue(sky.pins_unchanged([new.lower(), app]))
+            self.assertTrue(sky.pins_unchanged([old, new, app, 'someone/other', sky.RESEARCH+'/.github']))
+            self.assertFalse(sky.pins_unchanged([app, new]))
+        projects[1].pop('full_name')
+        encoded = base64.b64encode(json.dumps(projects).encode()).decode()
+        with patch.object(sky, 'fetch', return_value=json.dumps({'content': encoded})):
+            self.assertTrue(sky.pins_unchanged([old, app]))
+            self.assertFalse(sky.pins_unchanged([new, app]))
+        sky.arrange(projects, [new, app])
+        self.assertEqual(sky.pin_order(projects), [name, 'Cijian'])
+
+    def test_offline_actions_and_anonymous_requests(self):
+        pin = sky.RESEARCH+'/'+self.research[0]['name']
+        pins = {'data': {'user': {'pinnedItems': {'nodes': [{'nameWithOwner': pin}]}}}}
+        html = f'<h2>Pinned</h2><li class="pinned-item-list-item"><a href="/{pin}">project</a></li>'
+        for token, replies in [('', [html]), ('test', [json.dumps(pins)]),
+                               ('test', [json.dumps({'errors':[{}]}), html])]:
+            responses = replies + [json.dumps(self.personal), json.dumps(self.research)]
+            with patch.dict(sky.os.environ, {'GH_TOKEN': token}), \
+                    patch.object(sky, 'urlopen', side_effect=[BytesIO(s.encode()) for s in responses]) as send:
+                self.assertEqual(sky.pinned(), [pin])
+                self.assertEqual(len(sky.public_projects()), len(self.personal)+len(self.research))
+            self.assertEqual(send.call_count, len(responses))
+            for call in send.call_args_list:
+                req = call.args[0]
+                expected = 'Bearer test' if token and req.host == 'api.github.com' else None
+                self.assertEqual(req.get_header('Authorization'), expected)
+            self.assertEqual(send.call_args_list[0].args[0].get_method(), 'POST' if token else 'GET')
 
 
 class AtlasTests(unittest.TestCase):

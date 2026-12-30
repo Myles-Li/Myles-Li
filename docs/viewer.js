@@ -166,6 +166,14 @@ addEventListener('keydown',e=>{
   e.preventDefault()
   kick()
 })
+function url(p){
+  const name=p?.name
+  if(typeof name!=='string'||!/^[\w.-]+$/.test(name)||name==='.'||name==='..')return null
+  // Before the organization was added, every catalog entry was personal.
+  const path=p.full_name===undefined?'Myles-Li/'+name:p.full_name
+  if(path!=='Myles-Li/'+name&&path!=='Myles-AI-Research/'+name)return null
+  return 'https://github.com/'+path
+}
 let catalog=[], remaining=[]
 function closeProject(){
   el('project').hidden=true
@@ -181,18 +189,18 @@ el('shuffle').onclick=async()=>{
     try{
       const res=await fetch('https://raw.githubusercontent.com/Myles-Li/Myles-Li/orbits/catalog.json',{signal:AbortSignal.timeout(4800)})
       if(!res.ok)throw Error()
-      catalog=(await res.json()).filter(r=>/^[\w.-]+$/.test(r.name)).filter(r=>r.name!=='.'&&r.name!=='..')
+      catalog=(await res.json()).filter(url)
       if(!catalog.length)throw Error()
     }catch{
-      catalog=[{name:'Cijian',language:'Java',description:'Floating flashcards for Android.'},
-        {name:'first-symbol-memory',language:'Lean',description:'How long can a model remember its first input?'}]
+      catalog=[{name:'Cijian',full_name:'Myles-Li/Cijian',language:'Java',description:'Floating flashcards for Android.'},
+        {name:'first-symbol-memory',full_name:'Myles-AI-Research/first-symbol-memory',language:'Lean',description:'How long can a model remember its first input?'}]
     }
   }
   if(!remaining.length)remaining=catalog.slice()
   const p=remaining.splice(Math.floor(Math.random()*remaining.length),1)[0]
   el('kind').textContent=t('Project · ','项目 · ')+p.language
   el('repo').textContent=p.name
-  el('repo').href='https://github.com/Myles-Li/'+p.name
+  el('repo').href=url(p)
   el('about').textContent=p.description
   el('intro').inert=true
   el('project').hidden=false

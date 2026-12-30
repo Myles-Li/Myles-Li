@@ -14,6 +14,9 @@ from urllib.error import URLError
 from urllib.request import Request, urlopen
 
 OWNER = 'Myles-Li'
+RESEARCH = 'Myles-AI-Research'
+OWNER_IDS = {OWNER: 138879978, RESEARCH: 375469250}
+AI_TOPICS = {'memory', 'training', 'inference', 'verification', 'decisions'}
 JST = timezone(timedelta(hours=9))
 OUT = Path('observatory')
 DOCS = Path(__file__).resolve().parents[1]/'docs'
@@ -113,14 +116,50 @@ def coordinates(star):
     return round(x, 1), round(150-(dec+18.75)*12, 1)
 
 
+def full_name(project):
+    # Catalogs published before the transfer only stored the short name.
+    return project.get('full_name') or f"{OWNER}/{project['name']}"
+
+
+def project_keys():
+    # Short names are also the stable project keys and atlas URL fragments.
+    notes = json.loads((DOCS/'projects.json').read_text(encoding='utf8'))
+    required = {name.lower() for name in notes}
+    research = {name.lower() for name, note in notes.items() if note['topic'] in AI_TOPICS}
+    if not research or len(required) != len(notes):
+        raise ValueError('Incomplete or ambiguous project list')
+    return required, research
+
+
+def pin_keys(projects, names, *, polling=False):
+    # During a transfer, profile pins and REST listings can briefly disagree.
+    # A new organization pin must still trigger a refresh of an old catalog.
+    personal, org = OWNER.lower(), RESEARCH.lower()
+    moved = {p['name'].lower() for p in projects if full_name(p).lower().startswith(org+'/')}
+    _, research = project_keys()
+    ordered = {}
+    for qualified in names:
+        owner, _, key = qualified.lower().partition('/')
+        if owner == org and key != '.github':
+            if key in research and key not in moved and not polling:
+                owner = personal
+        elif owner == personal and key != personal:
+            if key in moved:
+                owner = org
+        else:
+            continue
+        ordered[f'{owner}/{key}'] = None
+    return list(ordered)[:6]
+
+
 def arrange(projects, names):
     # A previously pinned project may now be an ordinary star, or move slots.
     for project in projects:
         project.pop('pin', None)
         project.pop('star', None)
-    by_name = {f"{OWNER}/{p['name']}".lower(): p for p in projects}
+    by_name = {full_name(p).lower(): p for p in projects}
     coords = list(map(coordinates, LIBRA))
-    assigned = [by_name[n.lower()] for n in names if n.lower() in by_name][:6]
+    assigned = [by_name[key] for key in pin_keys(projects, names) if key in by_name]
     for i, p in enumerate(assigned):
         p.update(pin=i+1, star=LIBRA[i][0], x=coords[i][0], y=coords[i][1])
     # Scatter the other repositories deterministically. Keep the constellation legible.
@@ -140,10 +179,10 @@ def arrange(projects, names):
         coords.append(point)
 
 
-def pin_order(projects):
+def pin_order(projects, *, qualified=False):
     # The catalog itself is sorted by push date, not by the profile's order.
     pins = (p for p in projects if 'pin' in p)
-    return [p['name'] for p in sorted(pins, key=lambda p: p['pin'])]
+    return [full_name(p) if qualified else p['name'] for p in sorted(pins, key=lambda p: p['pin'])]
 
 
 def pins_unchanged(names):
@@ -152,11 +191,52 @@ def pins_unchanged(names):
     try:
         blob = json.loads(fetch(url))
         previous = json.loads(base64.b64decode(blob['content']))
-        ordered = [f'{OWNER}/{name}' for name in pin_order(previous)]
+        ordered = pin_order(previous, qualified=True)
     except (URLError, TimeoutError, KeyError, TypeError, ValueError):
         # A first run, unavailable index or a new format needs a full refresh.
         return False
-    return names == ordered
+    return pin_keys(previous, names, polling=True) == [n.lower() for n in ordered]
+
+
+def repositories(owner, endpoint):
+    for page in range(1, 101):
+        batch = json.loads(fetch(f'https://api.github.com/{endpoint}&per_page=100&page={page}'))
+        if not isinstance(batch, list):
+            raise ValueError(f'Invalid repository listing for {owner}')
+        for r in batch:
+            if r['owner']['login'].lower() != owner.lower() or r['owner']['id'] != OWNER_IDS[owner]:
+                raise ValueError(f'Unexpected repository owner for {owner}')
+            if (r['private'] or r['fork'] or not r['pushed_at']
+                    or (owner == OWNER and r['name'].lower() == OWNER.lower())
+                    or (owner == RESEARCH and r['name'].lower() == '.github')):
+                continue
+            if not re.fullmatch('[A-Za-z0-9._-]+', r['name']) or r['name'] in ('.', '..'):
+                raise ValueError('Invalid public repository name')
+            yield r
+        if len(batch) < 100:
+            return
+    raise ValueError(f'Incomplete repository listing for {owner}')
+
+
+def public_projects():
+    # The manifest is a completeness check, not a limit on new repositories.
+    required, _ = project_keys()
+    projects, ids = {}, {}
+    for owner, endpoint in [(OWNER, f'users/{OWNER}/repos?type=owner'),
+                            (RESEARCH, f'orgs/{RESEARCH}/repos?type=public')]:
+        for r in repositories(owner, endpoint):
+            key = r['name'].lower()
+            if key in ids and ids[key] != r['id']:
+                raise ValueError(f'Different repositories share the atlas key {key}')
+            ids[key] = r['id']
+            # If both listings include a transfer, prefer the new owner.
+            projects[key] = dict(name=r['name'], full_name=f"{owner}/{r['name']}",
+                                 language=r['language'] or 'Other', stars=r['stargazers_count'],
+                                 pushed=r['pushed_at'], description=r['description'] or '')
+    missing = required - projects.keys()
+    if missing:
+        raise ValueError('Keeping the previous snapshot. Missing public projects: ' + ', '.join(sorted(missing)))
+    return sorted(projects.values(), key=lambda p: p['pushed'], reverse=True)
 
 
 def snapshot(names=None):
@@ -164,20 +244,7 @@ def snapshot(names=None):
     # paired with a catalog fetched before the repository was created.
     if names is None:
         names = pinned()
-    projects = []
-    for page in range(1, 101):
-        batch = json.loads(fetch(f'https://api.github.com/users/{OWNER}/repos?type=owner&per_page=100&page={page}'))
-        for r in batch:
-            if (r['private'] or r['fork'] or r['name'].lower() == OWNER.lower()
-                    or r['owner']['login'] != OWNER or not r['pushed_at']):
-                continue
-            assert re.fullmatch('[A-Za-z0-9._-]+', r['name'])
-            projects.append(dict(name=r['name'], language=r['language'] or 'Other',
-                                 stars=r['stargazers_count'], pushed=r['pushed_at'],
-                                 description=r['description'] or ''))
-        if len(batch) < 100:
-            break
-    projects.sort(key=lambda x: x['pushed'], reverse=True)
+    projects = public_projects()
     arrange(projects, names)
     print('Public pins in display order:', ', '.join(pin_order(projects)) or '(none)')
     cal = Calendar()
@@ -479,8 +546,8 @@ def index(projects, days, counts, zh):
              f'[![{sum(counts)} · {days[0]} – {days[-1]}]({ill})]({link})','',
              t('The brightest stars in Libra show my pinned projects in GitHub order. Each ray shows a day with contributions in the last eight weeks. Taller rays mean more contributions. Gold marks the first and last days to reach the peak.',
                '天秤座的亮星按 GitHub 置顶顺序分配。下方每条光线代表近八周内有贡献的一天，越高代表贡献越多。金色标出贡献数达到峰值的首日和末日。'),'',
-             t('Stars received and primary language counts cover my public projects, excluding forks and the profile repository. The calendar comes from my public GitHub profile. Sorted by latest push, in UTC+9.',
-               '星标和主要语言按公开项目统计，排除 fork 和主页仓库。贡献数据取自 GitHub 公开日历。项目按最近推送时间排列，时区为 UTC+9。'),'',
+             t(f'Stars and languages cover public projects from {OWNER} and {RESEARCH}, excluding forks and the two profile repositories. The calendar comes from my public GitHub profile. Sorted by latest push, in UTC+9.',
+               f'星标和主要语言统计涵盖 {OWNER} 和 {RESEARCH} 的公开项目，排除 fork 和两个主页仓库。贡献数据取自 GitHub 公开日历。项目按最近推送时间排列，时区为 UTC+9。'),'',
              t('| Project | Pin | Stars | Primary language | Last push |','| 项目 | 置顶星位 | 星标 | 主要语言 | 最近推送 |'),
              '| --- | --- | ---: | --- | --- |']
     totals = {}
@@ -491,7 +558,7 @@ def index(projects, days, counts, zh):
     for p in projects:
         name = p['name']
         stamp = datetime.fromisoformat(p['pushed']).astimezone(JST)
-        lines.append(f"| [{name}](https://github.com/{OWNER}/{name}) | {p.get('star','')} | {p['stars']} | {p['language']} | {stamp:%Y-%m-%d %H:%M} |")
+        lines.append(f"| [{name}](https://github.com/{full_name(p)}) | {p.get('star','')} | {p['stars']} | {p['language']} | {stamp:%Y-%m-%d %H:%M} |")
     return '\n'.join(lines)+'\n'
 
 

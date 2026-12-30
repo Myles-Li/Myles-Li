@@ -3,7 +3,14 @@ const el=id=>document.getElementById(id)
 const params=new URLSearchParams(location.search)
 const zh=params.get('lang')==='zh'
 const t=(en,cn)=>zh?cn:en
-const url=p=>'https://github.com/Myles-Li/'+p.name
+function url(p){
+  const name=p?.name
+  if(typeof name!=='string'||!/^[\w.-]+$/.test(name)||name==='.'||name==='..')return null
+  // Before the organization was added, every catalog entry was personal.
+  const path=p.full_name===undefined?'Myles-Li/'+name:p.full_name
+  if(path!=='Myles-Li/'+name&&path!=='Myles-AI-Research/'+name)return null
+  return 'https://github.com/'+path
+}
 if(zh){
   document.documentElement.lang='zh-CN'
   document.title='天秤座 · Myles'
@@ -37,9 +44,11 @@ const matches=(p,topic)=>!topic||(topic==='ai'?aiTopics.has(p.topic):p.topic===t
 let browsing=location.hash==='#projects'
 function addFiles(container,p){
   for(const [key,label] of [['pdf','PDF'],['lean','Lean']]){
-    if(!p[key])continue
+    if(typeof p[key]!=='string')continue
+    const parts=p[key].split('/')
+    if(parts.some(part=>!part||part==='.'||part==='..'))continue
     const file=create('a')
-    file.href=url(p)+'/blob/main/'+p[key].split('/').map(encodeURIComponent).join('/')
+    file.href=url(p)+'/blob/main/'+parts.map(encodeURIComponent).join('/')
     file.textContent=label
     file.setAttribute('aria-label',p.name+' · '+label)
     container.append(file)
@@ -202,7 +211,7 @@ async function load(){
     readJSON('https://raw.githubusercontent.com/Myles-Li/Myles-Li/orbits/catalog.json',9000),
     readJSON('./projects.json',3500).catch(()=>({}))
   ])
-  all=catalog.filter(p=>/^[\w.-]+$/.test(p.name)&&!['.','..'].includes(p.name)&&Number.isFinite(p.x)&&Number.isFinite(p.y))
+  all=catalog.filter(p=>url(p)&&Number.isFinite(p.x)&&Number.isFinite(p.y))
   if(!all.length)throw Error()
   for(const p of all){
     const note=Object.hasOwn(local,p.name)?local[p.name]:null
