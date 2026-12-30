@@ -29,7 +29,7 @@
 </p>
 
 <p>
-<a href="https://github.com/Myles-Li/Myles-Li/blob/main/AI-Research.zh.md">
+<a href="https://github.com/Myles-AI-Research/.github/blob/main/profile/README.zh.md">
 <picture>
   <source media="(prefers-color-scheme: dark) and (max-width: 639px)" width="100%" srcset="./assets/profile/research-82-zh.svg#night">
   <source media="(max-width: 639px)" width="100%" srcset="./assets/profile/research-82-zh.svg">

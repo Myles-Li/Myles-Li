@@ -151,14 +151,14 @@ def story(lang):
     note += '\n<div class="joke"><i>I need someone to <b>Lean</b> on.</i></div>'
     body = block('note', lang, 'story', note_sizes, f'{idea} {work} {JOKE}', note)
     label = f'{research.COUNT} 项 AI 研究' if zh else f'{research.COUNT} AI projects'
-    path = 'AI-Research.zh.md' if zh else 'AI-Research.md'
+    destination = research.GIT + ('/.github/blob/main/profile/README.zh.md' if zh else '')
     content = (f'<div class="headline"><b>AI for Math</b>{ARCS}<b>Math for AI</b></div>'
                f'<div class="trail">{research.stream()}</div>'
                f'<div class="entry">{label}<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12">'
                f'{arrow_path(2,10)}</svg></div>')
     sizes = [(639,82), (767,62), (975,82), (None,62)]
     entry = block('research', lang, 'research', sizes, 'AI for Math ↔ Math for AI · '+label,
-                  content, GIT+'/Myles-Li/blob/main/'+path)
+                  content, destination)
     return '\n\n'.join((intro, entry, body))
 
 

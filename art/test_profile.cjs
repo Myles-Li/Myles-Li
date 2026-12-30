@@ -14,12 +14,14 @@ for (const lang of ['en', 'zh']) {
   const md = readFileSync(join(root, lang === 'en' ? 'README.md' : 'README.zh.md'), 'utf8')
   const name = lang === 'en' ? 'AI-Research.md' : 'AI-Research.zh.md'
   const index = readFileSync(join(root, name), 'utf8')
-  assert(md.includes('https://github.com/Myles-Li/Myles-Li/blob/main/' + name))
+  const organization = 'https://github.com/Myles-AI-Research'
+  const destination = lang === 'en' ? organization : organization + '/.github/blob/main/profile/README.zh.md'
+  assert(md.includes('<a href="' + destination + '">'))
   assert(md.includes('atlas.html' + (lang === 'en' ? '' : '?lang=zh') + '#projects'))
   assert.equal((index.match(/<details>/g) || []).length, topics.length)
   assert.equal((index.match(/^- /gm) || []).length, research.length)
   for (const [repo,item] of research) {
-    const url = 'https://github.com/Myles-Li/' + repo
+    const url = organization + '/' + repo
     assert(index.includes(item[lang]), repo)
     assert(index.includes('](' + url + ')'), repo)
     for (const file of [item.pdf,item.lean]) {

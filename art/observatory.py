@@ -542,7 +542,10 @@ def index(projects, days, counts, zh):
     other = '[English](README.md)' if zh else '[中文](README.zh.md)'
     ill = 'libra-zh.svg' if zh else 'libra.svg'
     link = f'https://myles-li.github.io/Myles-Li/atlas.html{lang}'
-    lines = ['# Myles · '+t('Project atlas','项目星图'),'',other+' · ['+t('Explore Libra','探索天秤座')+f']({link})','',
+    research = f'https://github.com/{RESEARCH}' + ('/.github/blob/main/profile/README.zh.md' if zh else '')
+    nav = (other+' · ['+t('Explore Libra','探索天秤座')+f']({link})'
+           +' · ['+t('AI research','AI 研究')+f']({research})')
+    lines = ['# Myles · '+t('Project atlas','项目星图'),'',nav,'',
              f'[![{sum(counts)} · {days[0]} – {days[-1]}]({ill})]({link})','',
              t('The brightest stars in Libra show my pinned projects in GitHub order. Each ray shows a day with contributions in the last eight weeks. Taller rays mean more contributions. Gold marks the first and last days to reach the peak.',
                '天秤座的亮星按 GitHub 置顶顺序分配。下方每条光线代表近八周内有贡献的一天，越高代表贡献越多。金色标出贡献数达到峰值的首日和末日。'),'',

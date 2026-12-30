@@ -31,7 +31,7 @@
 </p>
 
 <p>
-<a href="https://github.com/Myles-Li/Myles-Li/blob/main/AI-Research.md">
+<a href="https://github.com/Myles-AI-Research">
 <picture>
   <source media="(prefers-color-scheme: dark) and (max-width: 639px)" width="100%" srcset="./assets/profile/research-82-en.svg#night">
   <source media="(max-width: 639px)" width="100%" srcset="./assets/profile/research-82-en.svg">

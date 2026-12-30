@@ -12,7 +12,7 @@ from urllib.parse import quote
 from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parents[1]
-GIT = 'https://github.com/Myles-Li'
+GIT = 'https://github.com/Myles-AI-Research'
 TOPICS = {
     'memory': ('Model architecture and memory', '模型架构与记忆'),
     'training': ('Training and parameter updates', '训练与参数更新'),
