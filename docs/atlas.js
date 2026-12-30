@@ -49,6 +49,16 @@ const topics={
   puzzles:t('Puzzles','组合谜题'), apps:t('Apps','应用')
 }
 const aiTopics=new Set(['ai','memory','training','inference','verification','decisions'])
+// Personal fields keep their GitHub topic as a stable filter and search key.
+const fields=new Map()
+const validField=id=>typeof id==='string'&&id.length<=50&&/^field-[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/.test(id)
+// Optional translations only. Any valid slug can become a new filter.
+const fieldZh={
+  economics:'经济学',linguistics:'语言学',chemistry:'化学','computer-science':'计算机科学',
+  philosophy:'哲学',astronomy:'天文学',history:'历史学',biology:'生物学',
+  psychology:'心理学',sociology:'社会学',geography:'地理学',geology:'地质学',
+  statistics:'统计学',engineering:'工程学',medicine:'医学','political-science':'政治学'
+}
 const question=p=>p[zh?'zh':'en']||p.description||p.name
 const matches=(p,topic)=>!topic||p.topic===topic||
   (topic==='ai'&&aiTopics.has(p.topic))||(topic==='math'&&p.topic==='puzzles')
@@ -158,7 +168,8 @@ function update(){
   const onlyPins=el('pins').getAttribute('aria-pressed')==='true'
   const topic=el('topic').value
   shown=all.filter(p=>(!onlyPins||p.pin)&&(!lang||p.language===lang)&&matches(p,topic)&&
-    [p.name,p.description,p.zh,p.en,topics[p.topic]].join(' ').toLowerCase().includes(q))
+    [p.name,p.description,p.zh,p.en,topics[p.topic],fields.get(p.topic)?.search]
+      .join(' ').toLowerCase().includes(q))
   el('matches').textContent=shown.length
   el('reset').hidden=!(topic||onlyPins||lang||q||el('sort').value==='stars')
   if(el('sort').value==='stars')shown.sort((a,b)=>b.stars-a.stars)
@@ -227,7 +238,17 @@ async function load(){
   for(const p of all){
     const note=Object.hasOwn(local,p.name)?local[p.name]:null
     if(note)for(const key of ['topic','en','zh','pdf','lean'])p[key]=note[key]
-    else if(!p.topic&&p.full_name)p.topic=researchTopics[p.full_name.split('/')[0]]
+    else if(p.full_name==='Myles-Li/'+p.name&&validField(p.topic)){
+      const slug=p.topic.slice(6)
+      const en=slug.replaceAll('-',' ').replace(/\b[a-z]/g,c=>c.toUpperCase())
+      const cn=Object.hasOwn(fieldZh,slug)?fieldZh[slug]:''
+      fields.set(p.topic,{label:t(en,cn||en),search:[p.topic,en,cn].join(' ')})
+    }else if(typeof p.topic!=='string'||!Object.hasOwn(topics,p.topic)){
+      p.topic=researchTopics[p.full_name?.split('/')[0]]
+    }
+  }
+  for(const id of [...fields.keys()].sort()){
+    topics[id]=fields.get(id).label
   }
   el('language').add(new Option(t('All languages','全部语言'),''))
   for(const lang of [...new Set(all.map(p=>p.language))].sort())el('language').add(new Option(lang+' · '+all.filter(p=>p.language===lang).length,lang))

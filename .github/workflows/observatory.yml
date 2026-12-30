@@ -10,6 +10,9 @@ on:
     paths:
       - 'art/observatory.py'
       - 'art/test_observatory.py'
+      - 'art/atlas_review.py'
+      - 'art/test_atlas_review.py'
+      - 'docs/atlas.js'
       - 'docs/projects.json'
       - 'docs/sky.webp'
       - 'art/horizon.webp'
@@ -51,7 +54,9 @@ jobs:
           if [ -s observatory/catalog.json ]; then echo 'built=true' >> "$GITHUB_OUTPUT"; fi
       - name: Test pin mapping and chart layouts
         if: steps.refresh.outputs.built == 'true'
-        run: python3 art/test_observatory.py
+        run: |
+          python3 -B art/test_observatory.py
+          python3 -B art/test_atlas_review.py
       - name: Publish only the generated files on the orbits branch
         if: steps.refresh.outputs.built == 'true'
         shell: bash
@@ -77,3 +82,24 @@ jobs:
           fi
           commit=$(git commit-tree "$tree" "${parent[@]}" -m 'Update public activity and project index')
           git push origin "$commit:refs/heads/orbits"
+      - name: Check atlas coverage and public directory reviews every 28 days
+        if: steps.refresh.outputs.built == 'true' && github.ref == 'refs/heads/main'
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! python3 -B art/atlas_review.py; then
+            echo "::warning::Atlas review incomplete. The next full refresh will retry."
+            exit 0
+          fi
+          report=art/atlas-review.json
+          [[ -f $report && ! -L $report && ! -L art ]] || exit 1
+          git add -- "$report"
+          if git diff --cached --quiet -- "$report"; then
+            exit 0
+          else
+            [[ $? == 1 ]] || exit 1
+          fi
+          git -c user.name='github-actions[bot]' \
+              -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit --only -m 'Check project coverage across the public atlas and research directories' -- "$report"
+          git push origin HEAD:refs/heads/main

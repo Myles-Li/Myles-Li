@@ -32,7 +32,7 @@ h1{font:300 clamp(44px,4.5vw,72px)/1.1 'Segoe UI Light','Helvetica Neue',Manrope
 #count{font-size:17px;color:var(--muted);display:flex;flex-wrap:wrap;gap:3px clamp(24px,3vw,46px)}
 #count span+span{color:var(--gold)}
 #selection{margin-top:42px;min-height:230px}
-#kind{color:var(--gold);font-size:14px;letter-spacing:.025em}
+#kind{overflow-wrap:anywhere;color:var(--gold);font-size:14px;letter-spacing:.025em}
 #name{font-style:italic;font-size:clamp(25px,2.12vw,34px);line-height:1.21;display:block;margin-top:10px;overflow-wrap:anywhere;font-weight:400}
 #desc{font-size:16px;color:#c6d3e4;max-width:48ch;overflow-wrap:anywhere;margin:14px 0 20px}
 .actions{gap:24px;font-size:14px;color:var(--ice)}
@@ -120,7 +120,7 @@ svg{position:absolute;inset:0;pointer-events:none;width:100%;height:100%}
  #extra:not([open]){flex-basis:auto}
  #extra[open] summary{padding-bottom:0}
  #extra[open]{border-top:1px solid var(--line)}
- #topic{flex:1;min-width:0}
+ #topic{flex:1 0 100%;min-width:0}
  #reset{font-size:13px}
  #tools select,#pins{font-size:13px;min-height:40px}
  #tools #reset{margin-left:auto}
@@ -222,6 +222,6 @@ footer{color:var(--muted)}
 <a href="https://github.com/Myles-Li">GitHub ↗</a></footer>
 <noscript><a href="https://github.com/Myles-Li/Myles-Li/tree/orbits">View projects on GitHub</a> · <a href="https://github.com/Myles-AI-Research">AI research</a> · <a href="https://github.com/Myles-AI-Research/.github/blob/main/profile/README.zh.md">AI 研究目录</a> · <a href="https://github.com/Myles-Math-Research">Math</a> · <a href="https://github.com/Myles-Physics-Research">Physics</a></noscript>
 </main>
-<script src="atlas.js?v=13"></script>
+<script src="atlas.js?v=14"></script>
 </body>
 </html>

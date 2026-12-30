@@ -202,11 +202,11 @@ def pins_unchanged(names, projects=None):
     try:
         blob = json.loads(fetch(url))
         previous = json.loads(base64.b64decode(blob['content']))
-        # Compare owner/name pairs, not counts. Transfers and replacements
-        # can leave the total unchanged. Push dates and stars wait until :57.
+        # Transfers, replacements and field edits can leave the count unchanged.
+        # Push dates and stars wait until :57.
         if projects is not None:
             def membership(rows):
-                return sorted(full_name(p).lower() for p in rows)
+                return sorted((full_name(p).lower(), p.get('topic')) for p in rows)
             if membership(previous) != membership(projects):
                 return False
         ordered = pin_order(previous, qualified=True)
@@ -264,6 +264,18 @@ def repositories(owner):
     raise ValueError(f'Incomplete repository listing for {owner}')
 
 
+def personal_field(topics):
+    """Use one explicit field- topic from the public repository listing."""
+    if not isinstance(topics, list) or len(topics) > 20 or not all(isinstance(t, str) for t in topics):
+        return None
+    fields = [t for t in topics if t.strip().lower().startswith('field-')]
+    if len(fields) != 1 or len(fields[0]) > 50:
+        return None
+    if re.fullmatch(r'field-[a-z][a-z0-9]*(?:-[a-z0-9]+)*', fields[0]):
+        return fields[0]
+    return None
+
+
 def public_projects():
     # The manifest is a completeness check, not a limit on new repositories.
     required, _ = project_keys()
@@ -278,6 +290,10 @@ def public_projects():
             projects[key] = dict(name=r['name'], full_name=f"{owner}/{r['name']}",
                                  language=r['language'] or 'Other', stars=r['stargazers_count'],
                                  pushed=r['pushed_at'], description=r['description'] or '')
+            if owner == OWNER and key not in required:
+                field = personal_field(r.get('topics'))
+                if field:
+                    projects[key]['topic'] = field
     missing = required - projects.keys()
     if missing:
         raise ValueError('Keeping the previous snapshot. Missing public projects: ' + ', '.join(sorted(missing)))

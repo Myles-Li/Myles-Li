@@ -49,6 +49,42 @@ class TransferTests(unittest.TestCase):
         return patch.object(sky, 'fetch', side_effect=[json.dumps(overrides.get(owner, rows))
                                                        for owner, rows in self.rows.items()])
 
+    def test_one_explicit_field_only_for_unregistered_personal_repositories(self):
+        tags = ['python', 'field-economics']
+        personal = [dict(r, topics=tags) for r in self.personal] + [
+            repo(sky.OWNER, 'market', topics=tags),
+            repo(sky.OWNER, 'soil', topics=['field-earth-science']),
+            repo(sky.OWNER, 'misc', topics=['economics']),
+            repo(sky.OWNER, 'untagged')]
+        math = self.rows[sky.MATH] + [repo(sky.MATH, 'another', topics=tags)]
+        with self.listing({sky.OWNER: personal, sky.MATH: math}) as read:
+            projects = sky.public_projects()
+        self.assertEqual(read.call_count, 4)
+        self.assertEqual(len(projects), len(self.notes)+5)
+        self.assertEqual({p['name']: p['topic'] for p in projects if 'topic' in p},
+                         {'market': 'field-economics', 'soil': 'field-earth-science'})
+        self.assertFalse(any('topics' in p for p in projects))
+
+    def test_invalid_or_ambiguous_field_topics_are_ignored(self):
+        field = 'field-economics'
+        for tags in (None, field, {}, [field, None], [field, 'field-art'], [field, field],
+                     [field, 'field-'], ['FIELD-economics'], ['field-a--b'], ['field-art-'],
+                     ['field-123'], ['field-<tag>'], ['field-a/b'], ['field-x\n'],
+                     ['field-'+'a'*45], [field]+['topic']*20):
+            with self.subTest(tags=tags):
+                self.assertIsNone(sky.personal_field(tags))
+        self.assertEqual(sky.personal_field(['field-'+'a'*44]), 'field-'+'a'*44)
+
+    def test_field_changes_are_detected_before_the_hourly_refresh(self):
+        project = {'name': 'market', 'full_name': sky.OWNER+'/market'}
+        tagged = dict(project, topic='field-economics')
+        renamed = dict(project, topic='field-earth-science')
+        for before, after in ((project, tagged), (tagged, renamed), (tagged, project),
+                              (project, project), (tagged, tagged)):
+            encoded = base64.b64encode(json.dumps([before]).encode()).decode()
+            with patch.object(sky, 'fetch', return_value=json.dumps({'content': encoded})):
+                self.assertEqual(sky.pins_unchanged([], [after]), before == after)
+
     def test_transfer_union_uses_public_projects_and_qualified_links(self):
         first, second = (r['name'] for r in self.research[:2])
         # One transfer appears on both lists, another is still personal.
