@@ -8,10 +8,11 @@
 
 星标和主要语言统计涵盖个人账号及 AI、数学、物理三个组织的公开项目，排除 fork 和主页仓库。贡献数据取自 GitHub 公开日历。项目按最近推送时间排列，时区为 UTC+9。
 
-按主要语言统计项目数  ·  Lean 20  ·  Python 14  ·  TeX 6  ·  Java 1
+按主要语言统计项目数  ·  Lean 21  ·  Python 14  ·  TeX 6  ·  Java 1
 
 | 项目 | 置顶星位 | 星标 | 主要语言 | 最近推送 |
 | --- | --- | ---: | --- | --- |
+| [bipartite-crossings-minus-two-edges](https://github.com/Myles-Math-Research/bipartite-crossings-minus-two-edges) |  | 0 | Lean | 2026-12-31 01:59 |
 | [four-point-circles-13](https://github.com/Myles-Math-Research/four-point-circles-13) |  | 0 | Lean | 2026-12-30 20:11 |
 | [lora-merge-capacity](https://github.com/Myles-AI-Research/lora-merge-capacity) |  | 0 | Python | 2026-12-30 19:27 |
 | [first-symbol-memory](https://github.com/Myles-AI-Research/first-symbol-memory) |  | 0 | Lean | 2026-12-30 19:27 |

@@ -8,10 +8,11 @@ The brightest stars in Libra show my pinned projects in GitHub order. Each ray s
 
 Stars and languages cover my public projects across my personal account and the AI, mathematics and physics organizations. Forks and profile repositories are excluded. Contributions come from my public GitHub calendar. Projects are sorted by latest push, in UTC+9.
 
-Projects by primary language  ·  Lean 20  ·  Python 14  ·  TeX 6  ·  Java 1
+Projects by primary language  ·  Lean 21  ·  Python 14  ·  TeX 6  ·  Java 1
 
 | Project | Pin | Stars | Primary language | Last push |
 | --- | --- | ---: | --- | --- |
+| [bipartite-crossings-minus-two-edges](https://github.com/Myles-Math-Research/bipartite-crossings-minus-two-edges) |  | 0 | Lean | 2026-12-31 01:59 |
 | [four-point-circles-13](https://github.com/Myles-Math-Research/four-point-circles-13) |  | 0 | Lean | 2026-12-30 20:11 |
 | [lora-merge-capacity](https://github.com/Myles-AI-Research/lora-merge-capacity) |  | 0 | Python | 2026-12-30 19:27 |
 | [first-symbol-memory](https://github.com/Myles-AI-Research/first-symbol-memory) |  | 0 | Lean | 2026-12-30 19:27 |

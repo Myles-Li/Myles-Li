@@ -1,5 +1,17 @@
 [
   {
+    "name": "bipartite-crossings-minus-two-edges",
+    "full_name": "Myles-Math-Research/bipartite-crossings-minus-two-edges",
+    "language": "Lean",
+    "stars": 0,
+    "pushed": "2026-12-30T16:59:03Z",
+    "description": "Exact crossing and independent odd crossing numbers of odd-by-odd complete bipartite graphs minus two independent edges. Includes a Lean 4 proof for polygonal drawings.",
+    "x": 62,
+    "y": 192,
+    "pdf": "manuscript/paper.pdf",
+    "lean": "M2.lean"
+  },
+  {
     "name": "four-point-circles-13",
     "full_name": "Myles-Math-Research/four-point-circles-13",
     "language": "Lean",
@@ -66,8 +78,8 @@
     "stars": 0,
     "pushed": "2026-12-30T10:26:57Z",
     "description": "Sharp capacity bounds for additive associative memory with noisy queries, Lean proofs and reproducible edit tests.",
-    "x": 293,
-    "y": 192
+    "x": 387,
+    "y": 27
   },
   {
     "name": "query-replay",
@@ -168,8 +180,8 @@
     "stars": 0,
     "pushed": "2026-12-30T10:25:54Z",
     "description": "When does splitting a softmax help? Forward KL, moment criteria, Gaussian critical windows, Lean proofs and calibration experiments on SmolLM2 and Qwen2.5.",
-    "x": 62,
-    "y": 177
+    "x": 122,
+    "y": 233
   },
   {
     "name": "kerr-shadow-geometry",
@@ -202,8 +214,8 @@
     "stars": 0,
     "pushed": "2026-12-30T10:15:02Z",
     "description": "How much can previous answers help when estimating a weighted mean? Minimax bounds for unbiased adaptive and fixed sampling under a hard query budget, with Lean proofs and exact certificates.",
-    "x": 113,
-    "y": 228
+    "x": 31,
+    "y": 150
   },
   {
     "name": "shared-witness-or-codes",
@@ -222,8 +234,8 @@
     "stars": 0,
     "pushed": "2026-12-30T10:14:23Z",
     "description": "Balanced endpoint queries for learning permutation compositions under adversarial label noise, with sample bounds, partial Lean proofs and reproducible tests.",
-    "x": 41,
-    "y": 224
+    "x": 292,
+    "y": 197
   },
   {
     "name": "plan-checks",
