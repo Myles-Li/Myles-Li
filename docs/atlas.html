@@ -65,7 +65,7 @@ svg{position:absolute;inset:0;pointer-events:none;width:100%;height:100%}
 #projectHead{position:relative;isolation:isolate;padding:40px 0 24px;text-shadow:0 1px 6px #010411}
 #projectHead:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.95;background:url(sky.webp?v=earthrise3) center 72%/100% auto no-repeat;mask-image:radial-gradient(ellipse 45% 50% at 51% 51%,black,transparent)}
 #projectHead .refs{gap:12px 20px}
-#projectHead .refs a{color:#eff6ff}
+#projectHead .refs a{color:#eff6ff;white-space:nowrap}
 #projectHead .refs a:hover{color:var(--gold)}
 #projectHead,.refs,.tags{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
 #projectHead{justify-content:space-between;margin:32px 0 0}
@@ -106,7 +106,7 @@ svg{position:absolute;inset:0;pointer-events:none;width:100%;height:100%}
 @media(max-width:550px){
  #projectHead{gap:2px 12px;display:block;padding:24px 0 10px}
  #projectHead:before{background-position:78% 68%;background-size:150% auto;mask-image:radial-gradient(ellipse 51% 53% at 71% 48%,black,transparent)}
- #projectHead .refs{gap:22px}
+ #projectHead .refs{gap:0 12px}
  #projectHead h2{font-size:26px}
  #tools{gap:0 14px;padding:4px 0}
  #query{flex-basis:100%;min-height:46px}
@@ -198,7 +198,9 @@ footer{color:var(--muted)}
 <section id="projects" hidden>
 <div id="projectHead">
   <h2><span data-cn="研究与作品">Projects</span><span id="matches" aria-live="polite"></span></h2>
-  <div class="refs"><a id="research" href="https://github.com/Myles-AI-Research" data-cn="AI 研究目录 ↗">AI research ↗</a>
+  <div class="refs"><a id="research" href="https://github.com/Myles-AI-Research">AI ↗</a>
+  <a href="https://github.com/Myles-Math-Research" data-cn="数学 ↗">Math ↗</a>
+  <a href="https://github.com/Myles-Physics-Research" data-cn="物理 ↗">Physics ↗</a>
   <a id="top" href="#hero" data-cn="星图 ↑">Star map ↑</a></div>
 </div>
 <section id="tools">
@@ -218,8 +220,8 @@ footer{color:var(--muted)}
 <a href="OFL-Manrope.txt" data-cn="Manrope 字体许可">Manrope license</a>
 <a href="OFL-SourceSerif4.txt" data-cn="Source Serif 4 字体许可">Source Serif 4 license</a>
 <a href="https://github.com/Myles-Li">GitHub ↗</a></footer>
-<noscript><a href="https://github.com/Myles-Li/Myles-Li/tree/orbits">View projects on GitHub</a> · <a href="https://github.com/Myles-AI-Research">AI research</a> · <a href="https://github.com/Myles-AI-Research/.github/blob/main/profile/README.zh.md">AI 研究目录</a></noscript>
+<noscript><a href="https://github.com/Myles-Li/Myles-Li/tree/orbits">View projects on GitHub</a> · <a href="https://github.com/Myles-AI-Research">AI research</a> · <a href="https://github.com/Myles-AI-Research/.github/blob/main/profile/README.zh.md">AI 研究目录</a> · <a href="https://github.com/Myles-Math-Research">Math</a> · <a href="https://github.com/Myles-Physics-Research">Physics</a></noscript>
 </main>
-<script src="atlas.js?v=10"></script>
+<script src="atlas.js?v=12"></script>
 </body>
 </html>

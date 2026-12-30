@@ -12,9 +12,8 @@ import observatory as sky
 
 
 def repo(owner, name, **overrides):
-    owner_id = {'Myles-Li': 138879978, 'Myles-AI-Research': 375469250}[owner]
     record = dict(id=int.from_bytes(name.lower().encode(), 'big'), name=name,
-                  owner={'login': owner, 'id': owner_id}, private=False, fork=False,
+                  owner={'login': owner, 'id': sky.OWNER_IDS[owner]}, private=False, fork=False,
                   language='Lean', stargazers_count=1, description=None,
                   pushed_at='2026-01-01T04:00:00Z')
     return {**record, **overrides}
@@ -22,14 +21,24 @@ def repo(owner, name, **overrides):
 
 class TransferTests(unittest.TestCase):
     def setUp(self):
-        notes = json.loads((sky.DOCS/'projects.json').read_text(encoding='utf8'))
-        self.personal = []
-        self.research = []
-        for name, note in notes.items():
+        self.notes = json.loads((sky.DOCS/'projects.json').read_text(encoding='utf8'))
+        self.rows = {owner: [] for owner in (sky.OWNER, sky.RESEARCH, sky.MATH, sky.PHYSICS)}
+        for name, note in self.notes.items():
             if note['topic'] in {'memory', 'training', 'inference', 'verification', 'decisions'}:
-                self.research.append(repo(sky.RESEARCH, name))
+                owner = sky.RESEARCH
+            elif note['topic'] in {'math', 'puzzles'}:
+                owner = sky.MATH
+            elif note['topic'] == 'physics':
+                owner = sky.PHYSICS
             else:
-                self.personal.append(repo(sky.OWNER, name))
+                owner = sky.OWNER
+            self.rows[owner].append(repo(owner, name))
+        self.personal = self.rows[sky.OWNER]
+        self.research = self.rows[sky.RESEARCH]
+
+    def listing(self, overrides):
+        return patch.object(sky, 'fetch', side_effect=[json.dumps(overrides.get(owner, rows))
+                                                       for owner, rows in self.rows.items()])
 
     def test_transfer_union_uses_public_projects_and_qualified_links(self):
         first, second = (r['name'] for r in self.research[:2])
@@ -41,41 +50,82 @@ class TransferTests(unittest.TestCase):
         research = self.research[:1] + self.research[2:] + [
             repo(sky.RESEARCH, '.github'), repo(sky.RESEARCH, 'new-ai'),
             repo(sky.RESEARCH, 'org-fork', fork=True), repo(sky.RESEARCH, 'internal', private=True)]
-        with patch.object(sky, 'fetch', side_effect=[json.dumps(personal), json.dumps(research)]) as fetch:
+        extras = {sky.MATH: 'new-math', sky.PHYSICS: 'new-physics'}
+        rows = {sky.OWNER: personal, sky.RESEARCH: research}
+        for owner, name in extras.items():
+            rows[owner] = self.rows[owner] + [repo(owner, '.github'), repo(owner, name)]
+        with self.listing(rows) as fetch:
             projects = sky.public_projects()
-        self.assertEqual(fetch.call_count, 2)
+        self.assertEqual(fetch.call_count, 4)
         self.assertIn('/users/Myles-Li/repos?type=owner', fetch.call_args_list[0].args[0])
-        self.assertIn('/orgs/Myles-AI-Research/repos?type=public', fetch.call_args_list[1].args[0])
-        self.assertEqual({p['name'] for p in projects},
-                         {r['name'] for r in self.personal+self.research} | {'new-project', 'new-ai'})
-        self.assertEqual(len(projects), len(self.personal)+len(self.research)+2)
+        for i, org in enumerate(['Myles-AI-Research', 'Myles-Math-Research', 'Myles-Physics-Research'], 1):
+            self.assertIn(f'/orgs/{org}/repos?type=public', fetch.call_args_list[i].args[0])
+        additions = ['new-ai', 'new-project', 'new-physics', 'new-math']
+        self.assertEqual({p['name'] for p in projects}, set(self.notes) | set(additions))
+        self.assertEqual(len(projects), len(self.notes)+len(additions))
         self.assertEqual(sum(p['stars'] for p in projects), len(projects))
-        sky.arrange(projects, [sky.RESEARCH+'/new-ai', sky.OWNER+'/new-project'])
-        self.assertEqual(sky.pin_order(projects), ['new-ai', 'new-project'])
+        sky.arrange(projects, [sky.RESEARCH+'/new-ai', sky.OWNER+'/new-project',
+                               sky.PHYSICS+'/new-physics', sky.MATH+'/new-math'])
+        self.assertEqual(sky.pin_order(projects), additions)
         for zh in (False, True):
             index = sky.index(projects, [date(2026, 1, 1)], [1], zh)
             self.assertIn(f'[{first}](https://github.com/{sky.RESEARCH}/{first})', index)
             self.assertIn(f'[{second}](https://github.com/{sky.OWNER}/{second})', index)
             self.assertIn('[Cijian](https://github.com/Myles-Li/Cijian)', index)
             self.assertIn('[new-ai](https://github.com/Myles-AI-Research/new-ai)', index)
+            for owner, name in extras.items():
+                self.assertIn(f'[{name}](https://github.com/{owner}/{name})', index)
+            suffix = '/.github/blob/main/profile/README.zh.md' if zh else ''
+            for org in ('Myles-AI-Research', 'Myles-Math-Research', 'Myles-Physics-Research'):
+                self.assertIn(f'](https://github.com/{org}{suffix})', index)
+
+    def test_incremental_math_physics_transfer_preserves_pins(self):
+        moved = self.rows[sky.MATH]+self.rows[sky.PHYSICS]
+        names = ['kerr-shadow-geometry', 'loopover-nrg-4x4', 'Cijian',
+                 'matmul-4x4-rank-41', 'jr313-lean', 'isco-pressure-bounds']
+        targets = {r['name']: owner for owner, rows in self.rows.items() for r in rows}
+        for count in range(len(moved)+1):
+            pending = {r['name'] for r in moved[count:]}
+            rows = {owner: [r for r in records if r['name'] not in pending]
+                    for owner, records in self.rows.items()}
+            rows[sky.OWNER].extend(repo(sky.OWNER, name) for name in pending)
+            if count:
+                rows[sky.OWNER].append(repo(sky.OWNER, moved[count-1]['name']))
+            with self.subTest(moved=count), self.listing(rows):
+                projects = sky.public_projects()
+                self.assertEqual(len(projects), len(self.notes))
+                self.assertEqual({p['name'] for p in projects}, set(self.notes))
+                expected = [(sky.OWNER if name in pending else targets[name])+'/'+name for name in names]
+                for pins in [[targets[name]+'/'+name for name in names], [sky.OWNER+'/'+name for name in names]]:
+                    sky.arrange(projects, pins)
+                    self.assertEqual(sky.pin_order(projects, qualified=True), expected)
+                encoded = base64.b64encode(json.dumps(projects).encode()).decode()
+                with patch.object(sky, 'fetch', return_value=json.dumps({'content': encoded})):
+                    self.assertTrue(sky.pins_unchanged(expected))
+                    self.assertFalse(sky.pins_unchanged(expected[::-1]))
+                    after = [targets[name]+'/'+name for name in names]
+                    self.assertEqual(sky.pins_unchanged(after), after == expected)
 
     def test_owner_ids_and_same_name_collisions(self):
-        for owner in [sky.OWNER, sky.RESEARCH]:
+        self.assertEqual(sky.OWNER_IDS, {'Myles-Li': 138879978, 'Myles-AI-Research': 375469250,
+                                        'Myles-Math-Research': 375486153, 'Myles-Physics-Research': 375486184})
+        for owner, rows in self.rows.items():
             wrong = repo(owner, 'wrong')
             wrong['owner']['id'] = 123
-            rows = [self.personal+[wrong], self.research] if owner == sky.OWNER else [self.personal, self.research+[wrong]]
-            with patch.object(sky, 'fetch', side_effect=list(map(json.dumps, rows))):
+            with self.listing({owner: rows+[wrong]}):
                 with self.assertRaisesRegex(ValueError, 'Unexpected repository owner'):
                     sky.public_projects()
-        clash = repo(sky.RESEARCH, 'cijian', id=123)
-        with patch.object(sky, 'fetch', side_effect=[json.dumps(self.personal), json.dumps(self.research+[clash])]):
-            with self.assertRaisesRegex(ValueError, 'Different repositories'):
-                sky.public_projects()
+        for owner, name in [(sky.RESEARCH, 'cijian'), (sky.PHYSICS, 'LOOPOVER-NRG-4X4')]:
+            clash = repo(owner, name, id=123)
+            with self.listing({owner: self.rows[owner]+[clash]}):
+                with self.assertRaisesRegex(ValueError, 'Different repositories'):
+                    sky.public_projects()
 
     def test_incomplete_transfer_aborts_before_writing(self):
-        for personal, research in [(self.personal, []), (self.personal, self.research[1:]),
-                                   ([], self.research), (self.personal, {'message':'unavailable'})]:
-            with patch.object(sky, 'fetch', side_effect=[json.dumps(personal), json.dumps(research)]), \
+        cases = [{owner: records[1:]} for owner, records in self.rows.items()]
+        cases.extend([{sky.MATH: []}, {sky.PHYSICS: []}, {sky.RESEARCH: {'message': 'unavailable'}}])
+        for missing in cases:
+            with self.listing(missing), \
                     patch.object(sky, 'pinned', return_value=[]), patch.object(sky, 'OUT') as out:
                 with self.assertRaises(ValueError):
                     sky.main()
@@ -86,11 +136,12 @@ class TransferTests(unittest.TestCase):
 
     def test_public_list_paginates_before_filtering(self):
         skipped = [repo(sky.RESEARCH, 'fork-'+str(i), fork=True) for i in range(100)]
-        pages = [json.dumps(rows) for rows in (self.personal, skipped, self.research)]
+        pages = [json.dumps(rows) for rows in self.rows.values()]
+        pages.insert(1, json.dumps(skipped))
         with patch.object(sky, 'fetch', side_effect=pages) as fetch:
             projects = sky.public_projects()
-        self.assertEqual(len(projects), len(self.personal)+len(self.research))
-        self.assertTrue(fetch.call_args_list[-1].args[0].endswith('&page=2'))
+        self.assertEqual(len(projects), len(self.notes))
+        self.assertTrue(fetch.call_args_list[2].args[0].endswith('&page=2'))
 
     def test_mixed_pins_deduplicate_and_keep_order_across_catalog_versions(self):
         name = self.research[0]['name']
@@ -120,11 +171,11 @@ class TransferTests(unittest.TestCase):
         html = f'<h2>Pinned</h2><li class="pinned-item-list-item"><a href="/{pin}">project</a></li>'
         for token, replies in [('', [html]), ('test', [json.dumps(pins)]),
                                ('test', [json.dumps({'errors':[{}]}), html])]:
-            responses = replies + [json.dumps(self.personal), json.dumps(self.research)]
+            responses = replies + [json.dumps(rows) for rows in self.rows.values()]
             with patch.dict(sky.os.environ, {'GH_TOKEN': token}), \
                     patch.object(sky, 'urlopen', side_effect=[BytesIO(s.encode()) for s in responses]) as send:
                 self.assertEqual(sky.pinned(), [pin])
-                self.assertEqual(len(sky.public_projects()), len(self.personal)+len(self.research))
+                self.assertEqual(len(sky.public_projects()), len(self.notes))
             self.assertEqual(send.call_count, len(responses))
             for call in send.call_args_list:
                 req = call.args[0]

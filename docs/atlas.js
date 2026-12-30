@@ -3,12 +3,18 @@ const el=id=>document.getElementById(id)
 const params=new URLSearchParams(location.search)
 const zh=params.get('lang')==='zh'
 const t=(en,cn)=>zh?cn:en
+const researchTopics={
+  'Myles-AI-Research':'ai',
+  'Myles-Math-Research':'math',
+  'Myles-Physics-Research':'physics'
+}
+const owners=['Myles-Li',...Object.keys(researchTopics)]
 function url(p){
   const name=p?.name
   if(typeof name!=='string'||!/^[\w.-]+$/.test(name)||name==='.'||name==='..')return null
   // Before the organization was added, every catalog entry was personal.
   const path=p.full_name===undefined?'Myles-Li/'+name:p.full_name
-  if(path!=='Myles-Li/'+name&&path!=='Myles-AI-Research/'+name)return null
+  if(!owners.some(owner=>path===owner+'/'+name))return null
   return 'https://github.com/'+path
 }
 if(zh){
@@ -27,9 +33,10 @@ if(zh){
 let all=[],shown=[],current,deck=[]
 const points=new Map()
 const create=tag=>document.createElement(tag)
-// The live catalog defines membership and star positions. The local index adds
-// questions and reading links only. An unlisted new repo stays discoverable.
+// The catalog defines membership and positions. Local notes refine the broad
+// research topic with a specific subject, a question and reading links.
 const topics={
+  ai:t('AI research','AI 研究'),
   memory:t('Architecture & memory','模型架构与记忆'),
   training:t('Training & updates','训练与参数更新'),
   inference:t('Inference & deployment','推理与部署'),
@@ -38,9 +45,10 @@ const topics={
   math:t('Mathematics','数学'), physics:t('Physics','理论物理'),
   puzzles:t('Puzzles','组合谜题'), apps:t('Apps','应用')
 }
-const aiTopics=new Set(['memory','training','inference','verification','decisions'])
+const aiTopics=new Set(['ai','memory','training','inference','verification','decisions'])
 const question=p=>p[zh?'zh':'en']||p.description||p.name
-const matches=(p,topic)=>!topic||(topic==='ai'?aiTopics.has(p.topic):p.topic===topic)
+const matches=(p,topic)=>!topic||p.topic===topic||
+  (topic==='ai'&&aiTopics.has(p.topic))||(topic==='math'&&p.topic==='puzzles')
 let browsing=location.hash==='#projects'
 function addFiles(container,p){
   for(const [key,label] of [['pdf','PDF'],['lean','Lean']]){
@@ -216,13 +224,15 @@ async function load(){
   for(const p of all){
     const note=Object.hasOwn(local,p.name)?local[p.name]:null
     if(note)for(const key of ['topic','en','zh','pdf','lean'])p[key]=note[key]
+    else if(!p.topic&&p.full_name)p.topic=researchTopics[p.full_name.split('/')[0]]
   }
   el('language').add(new Option(t('All languages','全部语言'),''))
   for(const lang of [...new Set(all.map(p=>p.language))].sort())el('language').add(new Option(lang+' · '+all.filter(p=>p.language===lang).length,lang))
   el('topic').add(new Option(t('All topics','全部方向'),''))
-  for(const [id,name] of Object.entries({ai:t('AI research','AI 研究'),...topics})){
+  for(const [id,name] of Object.entries(topics)){
     const count=all.filter(p=>matches(p,id)).length
-    if(count)el('topic').add(new Option(name+' · '+count,id))
+    const label=id==='math'?t('Math & puzzles','数学与谜题'):name
+    if(count)el('topic').add(new Option(label+' · '+count,id))
   }
   el('topic').hidden=el('topic').length===1
   if(params.get('pins')==='1')el('pins').setAttribute('aria-pressed','true')

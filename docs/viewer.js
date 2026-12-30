@@ -166,12 +166,13 @@ addEventListener('keydown',e=>{
   e.preventDefault()
   kick()
 })
+const owners=['Myles-Li','Myles-AI-Research','Myles-Math-Research','Myles-Physics-Research']
 function url(p){
   const name=p?.name
   if(typeof name!=='string'||!/^[\w.-]+$/.test(name)||name==='.'||name==='..')return null
   // Before the organization was added, every catalog entry was personal.
   const path=p.full_name===undefined?'Myles-Li/'+name:p.full_name
-  if(path!=='Myles-Li/'+name&&path!=='Myles-AI-Research/'+name)return null
+  if(!owners.some(owner=>path===owner+'/'+name))return null
   return 'https://github.com/'+path
 }
 let catalog=[], remaining=[]

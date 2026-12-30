@@ -15,8 +15,11 @@ from urllib.request import Request, urlopen
 
 OWNER = 'Myles-Li'
 RESEARCH = 'Myles-AI-Research'
-OWNER_IDS = {OWNER: 138879978, RESEARCH: 375469250}
+MATH = 'Myles-Math-Research'
+PHYSICS = 'Myles-Physics-Research'
+OWNER_IDS = {OWNER: 138879978, RESEARCH: 375469250, MATH: 375486153, PHYSICS: 375486184}
 AI_TOPICS = {'memory', 'training', 'inference', 'verification', 'decisions'}
+ORG_TOPICS = {RESEARCH: AI_TOPICS, MATH: {'math', 'puzzles'}, PHYSICS: {'physics'}}
 JST = timezone(timedelta(hours=9))
 OUT = Path('observatory')
 DOCS = Path(__file__).resolve().parents[1]/'docs'
@@ -125,27 +128,30 @@ def project_keys():
     # Short names are also the stable project keys and atlas URL fragments.
     notes = json.loads((DOCS/'projects.json').read_text(encoding='utf8'))
     required = {name.lower() for name in notes}
-    research = {name.lower() for name, note in notes.items() if note['topic'] in AI_TOPICS}
-    if not research or len(required) != len(notes):
+    targets = {topic: owner.lower() for owner, topics in ORG_TOPICS.items() for topic in topics}
+    destinations = {name.lower(): targets[note['topic']] for name, note in notes.items()
+                    if note['topic'] in targets}
+    if not destinations or len(required) != len(notes):
         raise ValueError('Incomplete or ambiguous project list')
-    return required, research
+    return required, destinations
 
 
 def pin_keys(projects, names, *, polling=False):
     # During a transfer, profile pins and REST listings can briefly disagree.
     # A new organization pin must still trigger a refresh of an old catalog.
-    personal, org = OWNER.lower(), RESEARCH.lower()
-    moved = {p['name'].lower() for p in projects if full_name(p).lower().startswith(org+'/')}
-    _, research = project_keys()
+    personal = OWNER.lower()
+    orgs = {org.lower() for org in ORG_TOPICS}
+    current = {p['name'].lower(): full_name(p).lower().partition('/')[0] for p in projects}
+    _, destinations = project_keys()
     ordered = {}
     for qualified in names:
         owner, _, key = qualified.lower().partition('/')
-        if owner == org and key != '.github':
-            if key in research and key not in moved and not polling:
+        if owner in orgs and key != '.github':
+            if not polling and current.get(key) == personal and destinations.get(key) == owner:
                 owner = personal
         elif owner == personal and key != personal:
-            if key in moved:
-                owner = org
+            if current.get(key) in orgs:
+                owner = current[key]
         else:
             continue
         ordered[f'{owner}/{key}'] = None
@@ -192,13 +198,15 @@ def pins_unchanged(names):
         blob = json.loads(fetch(url))
         previous = json.loads(base64.b64decode(blob['content']))
         ordered = pin_order(previous, qualified=True)
-    except (URLError, TimeoutError, KeyError, TypeError, ValueError):
+        return pin_keys(previous, names, polling=True) == [n.lower() for n in ordered]
+    except (URLError, TimeoutError, AttributeError, KeyError, TypeError, ValueError):
         # A first run, unavailable index or a new format needs a full refresh.
         return False
-    return pin_keys(previous, names, polling=True) == [n.lower() for n in ordered]
 
 
-def repositories(owner, endpoint):
+def repositories(owner):
+    endpoint = f'users/{owner}/repos?type=owner' if owner == OWNER else f'orgs/{owner}/repos?type=public'
+    profile = OWNER.lower() if owner == OWNER else '.github'
     for page in range(1, 101):
         batch = json.loads(fetch(f'https://api.github.com/{endpoint}&per_page=100&page={page}'))
         if not isinstance(batch, list):
@@ -206,9 +214,7 @@ def repositories(owner, endpoint):
         for r in batch:
             if r['owner']['login'].lower() != owner.lower() or r['owner']['id'] != OWNER_IDS[owner]:
                 raise ValueError(f'Unexpected repository owner for {owner}')
-            if (r['private'] or r['fork'] or not r['pushed_at']
-                    or (owner == OWNER and r['name'].lower() == OWNER.lower())
-                    or (owner == RESEARCH and r['name'].lower() == '.github')):
+            if r['private'] or r['fork'] or not r['pushed_at'] or r['name'].lower() == profile:
                 continue
             if not re.fullmatch('[A-Za-z0-9._-]+', r['name']) or r['name'] in ('.', '..'):
                 raise ValueError('Invalid public repository name')
@@ -222,9 +228,8 @@ def public_projects():
     # The manifest is a completeness check, not a limit on new repositories.
     required, _ = project_keys()
     projects, ids = {}, {}
-    for owner, endpoint in [(OWNER, f'users/{OWNER}/repos?type=owner'),
-                            (RESEARCH, f'orgs/{RESEARCH}/repos?type=public')]:
-        for r in repositories(owner, endpoint):
+    for owner in (OWNER, *ORG_TOPICS):
+        for r in repositories(owner):
             key = r['name'].lower()
             if key in ids and ids[key] != r['id']:
                 raise ValueError(f'Different repositories share the atlas key {key}')
@@ -542,15 +547,17 @@ def index(projects, days, counts, zh):
     other = '[English](README.md)' if zh else '[中文](README.zh.md)'
     ill = 'libra-zh.svg' if zh else 'libra.svg'
     link = f'https://myles-li.github.io/Myles-Li/atlas.html{lang}'
-    research = f'https://github.com/{RESEARCH}' + ('/.github/blob/main/profile/README.zh.md' if zh else '')
-    nav = (other+' · ['+t('Explore Libra','探索天秤座')+f']({link})'
-           +' · ['+t('AI research','AI 研究')+f']({research})')
-    lines = ['# Myles · '+t('Project atlas','项目星图'),'',nav,'',
+    profile = '/.github/blob/main/profile/README.zh.md' if zh else ''
+    nav = [other, '['+t('Explore Libra','探索天秤座')+f']({link})']
+    for org, title in [(RESEARCH, t('AI research','AI 研究')),
+                       (MATH, t('Mathematics & puzzles','数学与组合谜题')), (PHYSICS, t('Physics','理论物理'))]:
+        nav.append(f'[{title}](https://github.com/{org}{profile})')
+    lines = ['# Myles · '+t('Project atlas','项目星图'),'',' · '.join(nav),'',
              f'[![{sum(counts)} · {days[0]} – {days[-1]}]({ill})]({link})','',
              t('The brightest stars in Libra show my pinned projects in GitHub order. Each ray shows a day with contributions in the last eight weeks. Taller rays mean more contributions. Gold marks the first and last days to reach the peak.',
                '天秤座的亮星按 GitHub 置顶顺序分配。下方每条光线代表近八周内有贡献的一天，越高代表贡献越多。金色标出贡献数达到峰值的首日和末日。'),'',
-             t(f'Stars and languages cover public projects from {OWNER} and {RESEARCH}, excluding forks and the two profile repositories. The calendar comes from my public GitHub profile. Sorted by latest push, in UTC+9.',
-               f'星标和主要语言统计涵盖 {OWNER} 和 {RESEARCH} 的公开项目，排除 fork 和两个主页仓库。贡献数据取自 GitHub 公开日历。项目按最近推送时间排列，时区为 UTC+9。'),'',
+             t('Stars and languages cover my public projects across my personal account and the AI, mathematics and physics organizations. Forks and profile repositories are excluded. Contributions come from my public GitHub calendar. Projects are sorted by latest push, in UTC+9.',
+               '星标和主要语言统计涵盖个人账号及 AI、数学、物理三个组织的公开项目，排除 fork 和主页仓库。贡献数据取自 GitHub 公开日历。项目按最近推送时间排列，时区为 UTC+9。'),'',
              t('| Project | Pin | Stars | Primary language | Last push |','| 项目 | 置顶星位 | 星标 | 主要语言 | 最近推送 |'),
              '| --- | --- | ---: | --- | --- |']
     totals = {}
