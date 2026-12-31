@@ -6,7 +6,8 @@ const t=(en,cn)=>zh?cn:en
 const researchTopics={
   'Myles-AI-Research':'ai',
   'Myles-Math-Research':'math',
-  'Myles-Physics-Research':'physics'
+  'Myles-Physics-Research':'physics',
+  'Myles-CS-Research':'cs'
 }
 const owners=['Myles-Li',...Object.keys(researchTopics)]
 function url(p){
@@ -46,7 +47,7 @@ const topics={
   verification:t('Verification & distillation','核验与蒸馏'),
   decisions:t('Information & decisions','信息与决策'),
   math:t('Mathematics','数学'), physics:t('Physics','理论物理'),
-  puzzles:t('Puzzles','组合谜题'), apps:t('Apps','应用')
+  cs:t('Computer science','计算机科学'), puzzles:t('Puzzles','组合谜题'), apps:t('Apps','应用')
 }
 const aiTopics=new Set(['ai','memory','training','inference','verification','decisions'])
 // Personal fields keep their GitHub topic as a stable filter and search key.

@@ -32,6 +32,12 @@ class ReviewTests(TestCase):
             self.assertTrue(review.refresh(out, report, today, lookup))
             old = report.read_bytes()
             self.assertEqual(json.loads(old)["atlas_projects"], 1)
+            previous = json.loads(old)
+            del previous["directories"][review.sky.CS]
+            report.write_text(json.dumps(previous), encoding="utf8")
+            self.assertTrue(review.due(report, today))
+            self.assertTrue(review.refresh(out, report, today, lookup))
+            self.assertEqual(report.read_bytes(), old)
             for days in [0, 10, 27]:
                 self.assertFalse(review.refresh(out, report, today + timedelta(days=days),
                                                 Mock(side_effect=AssertionError)))

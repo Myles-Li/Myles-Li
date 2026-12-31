@@ -106,8 +106,9 @@ svg{position:absolute;inset:0;pointer-events:none;width:100%;height:100%}
 @media(max-width:550px){
  #projectHead{gap:2px 12px;display:block;padding:24px 0 10px}
  #projectHead:before{background-position:78% 68%;background-size:150% auto;mask-image:radial-gradient(ellipse 51% 53% at 71% 48%,black,transparent)}
- #projectHead .refs{gap:0 12px}
- #projectHead h2{font-size:26px}
+ #projectHead .refs{gap:0 clamp(14px,5vw,24px)}
+ #projectHead h2{font-size:26px;padding-right:78px}
+ #projectHead #top{position:absolute;right:0;top:22px}
  #tools{gap:0 14px;padding:4px 0}
  #query{flex-basis:100%;min-height:46px}
  #extra{display:block;flex-basis:100%}
@@ -201,6 +202,7 @@ footer{color:var(--muted)}
   <div class="refs"><a id="research" href="https://github.com/Myles-AI-Research">AI ↗</a>
   <a href="https://github.com/Myles-Math-Research" data-cn="数学 ↗">Math ↗</a>
   <a href="https://github.com/Myles-Physics-Research" data-cn="物理 ↗">Physics ↗</a>
+  <a href="https://github.com/Myles-CS-Research" data-cn="计算机 ↗">CS ↗</a>
   <a id="top" href="#hero" data-cn="星图 ↑">Star map ↑</a></div>
 </div>
 <section id="tools">
@@ -220,8 +222,8 @@ footer{color:var(--muted)}
 <a href="OFL-Manrope.txt" data-cn="Manrope 字体许可">Manrope license</a>
 <a href="OFL-SourceSerif4.txt" data-cn="Source Serif 4 字体许可">Source Serif 4 license</a>
 <a href="https://github.com/Myles-Li">GitHub ↗</a></footer>
-<noscript><a href="https://github.com/Myles-Li/Myles-Li/tree/orbits">View projects on GitHub</a> · <a href="https://github.com/Myles-AI-Research">AI research</a> · <a href="https://github.com/Myles-AI-Research/.github/blob/main/profile/README.zh.md">AI 研究目录</a> · <a href="https://github.com/Myles-Math-Research">Math</a> · <a href="https://github.com/Myles-Physics-Research">Physics</a></noscript>
+<noscript><a href="https://github.com/Myles-Li/Myles-Li/tree/orbits">View projects on GitHub</a> · <a href="https://github.com/Myles-AI-Research">AI research</a> · <a href="https://github.com/Myles-AI-Research/.github/blob/main/profile/README.zh.md">AI 研究目录</a> · <a href="https://github.com/Myles-Math-Research">Math</a> · <a href="https://github.com/Myles-Physics-Research">Physics</a> · <a href="https://github.com/Myles-CS-Research">Computer science</a></noscript>
 </main>
-<script src="atlas.js?v=14"></script>
+<script src="atlas.js?v=15"></script>
 </body>
 </html>

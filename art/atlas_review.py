@@ -1,4 +1,4 @@
-"""Check the generated atlas and the three public directory inventories together."""
+"""Check the generated atlas and the public directory inventories together."""
 
 from collections import Counter
 from datetime import date, datetime, timedelta, timezone
@@ -20,7 +20,8 @@ def due(path, today):
     try:
         previous = json.loads(path.read_text(encoding="utf8"))
         last = date.fromisoformat(previous["checked_on"])
-        return previous["version"] != 1 or last > today or today >= last + INTERVAL
+        return (previous["version"] != 1 or set(previous["directories"]) != set(sky.ORG_TOPICS)
+                or last > today or today >= last + INTERVAL)
     except (FileNotFoundError, KeyError, ValueError, TypeError):
         return True
 

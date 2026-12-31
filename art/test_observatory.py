@@ -31,7 +31,7 @@ def contribution_calendar():
 class TransferTests(unittest.TestCase):
     def setUp(self):
         self.notes = json.loads((sky.DOCS/'projects.json').read_text(encoding='utf8'))
-        self.rows = {owner: [] for owner in (sky.OWNER, sky.RESEARCH, sky.MATH, sky.PHYSICS)}
+        self.rows = {owner: [] for owner in (sky.OWNER, *sky.ORG_TOPICS)}
         for name, note in self.notes.items():
             if note['topic'] in {'memory', 'training', 'inference', 'verification', 'decisions'}:
                 owner = sky.RESEARCH
@@ -59,7 +59,7 @@ class TransferTests(unittest.TestCase):
         math = self.rows[sky.MATH] + [repo(sky.MATH, 'another', topics=tags)]
         with self.listing({sky.OWNER: personal, sky.MATH: math}) as read:
             projects = sky.public_projects()
-        self.assertEqual(read.call_count, 4)
+        self.assertEqual(read.call_count, len(self.rows))
         self.assertEqual(len(projects), len(self.notes)+5)
         self.assertEqual({p['name']: p['topic'] for p in projects if 'topic' in p},
                          {'market': 'field-economics', 'soil': 'field-earth-science'})
@@ -96,22 +96,23 @@ class TransferTests(unittest.TestCase):
             repo(sky.RESEARCH, '.github'), repo(sky.RESEARCH, 'new-ai'),
             repo(sky.RESEARCH, 'org-fork', fork=True), repo(sky.RESEARCH, 'internal', private=True),
             repo(sky.RESEARCH, 'internal-only', visibility='internal')]
-        extras = {sky.MATH: 'new-math', sky.PHYSICS: 'new-physics'}
+        extras = {sky.MATH: 'new-math', sky.PHYSICS: 'new-physics', sky.CS: 'new-cs'}
         rows = {sky.OWNER: personal, sky.RESEARCH: research}
         for owner, name in extras.items():
             rows[owner] = self.rows[owner] + [repo(owner, '.github'), repo(owner, name)]
+        rows[sky.CS].append(repo(sky.CS, 'disabled', disabled=True))
         with self.listing(rows) as fetch:
             projects = sky.public_projects()
-        self.assertEqual(fetch.call_count, 4)
+        self.assertEqual(fetch.call_count, len(self.rows))
         self.assertIn('/users/Myles-Li/repos?type=owner', fetch.call_args_list[0].args[0])
-        for i, org in enumerate(['Myles-AI-Research', 'Myles-Math-Research', 'Myles-Physics-Research'], 1):
+        for i, org in enumerate(sky.ORG_TOPICS, 1):
             self.assertIn(f'/orgs/{org}/repos?type=public', fetch.call_args_list[i].args[0])
-        additions = ['new-ai', 'new-project', 'new-physics', 'new-math']
+        additions = ['new-ai', 'new-project', 'new-physics', 'new-math', 'new-cs']
         self.assertEqual({p['name'] for p in projects}, set(self.notes) | set(additions))
         self.assertEqual(len(projects), len(self.notes)+len(additions))
         self.assertEqual(sum(p['stars'] for p in projects), len(projects))
         sky.arrange(projects, [sky.RESEARCH+'/new-ai', sky.OWNER+'/new-project',
-                               sky.PHYSICS+'/new-physics', sky.MATH+'/new-math'])
+                               sky.PHYSICS+'/new-physics', sky.MATH+'/new-math', sky.CS+'/new-cs'])
         self.assertEqual(sky.pin_order(projects), additions)
         for zh in (False, True):
             index = sky.index(projects, [date(2026, 1, 1)], [1], zh)
@@ -122,7 +123,7 @@ class TransferTests(unittest.TestCase):
             for owner, name in extras.items():
                 self.assertIn(f'[{name}](https://github.com/{owner}/{name})', index)
             suffix = '/.github/blob/main/profile/README.zh.md' if zh else ''
-            for org in ('Myles-AI-Research', 'Myles-Math-Research', 'Myles-Physics-Research'):
+            for org in sky.ORG_TOPICS:
                 self.assertIn(f'](https://github.com/{org}{suffix})', index)
 
     def test_incremental_math_physics_transfer_preserves_pins(self):
@@ -154,7 +155,8 @@ class TransferTests(unittest.TestCase):
 
     def test_owner_ids_and_same_name_collisions(self):
         self.assertEqual(sky.OWNER_IDS, {'Myles-Li': 138879978, 'Myles-AI-Research': 375469250,
-                                        'Myles-Math-Research': 375486153, 'Myles-Physics-Research': 375486184})
+                                        'Myles-Math-Research': 375486153, 'Myles-Physics-Research': 375486184,
+                                        'Myles-CS-Research': 376101999})
         for owner, rows in self.rows.items():
             wrong = repo(owner, 'wrong')
             wrong['owner']['id'] = 123
@@ -168,7 +170,7 @@ class TransferTests(unittest.TestCase):
                     sky.public_projects()
 
     def test_incomplete_transfer_aborts_before_writing(self):
-        cases = [{owner: records[1:]} for owner, records in self.rows.items()]
+        cases = [{owner: records[1:]} for owner, records in self.rows.items() if records]
         cases.extend([{sky.MATH: []}, {sky.PHYSICS: []}, {sky.RESEARCH: {'message': 'unavailable'}}])
         for missing in cases:
             with self.listing(missing), \
@@ -312,6 +314,27 @@ class ProfileFileTests(unittest.TestCase):
         reply.status = 200
         reply.url = f'https://raw.githubusercontent.com/{owner}/.github/main/profile/README.md'
         return reply
+
+    def test_computer_science_links_use_the_cs_directory(self):
+        project = self.project(sky.CS, 'future-algorithm')
+        links = ''.join(self.link(project['name'], path, sky.CS)
+                        for path in ('paper/paper.pdf', 'lean/Check.lean'))
+        base = f'https://github.com/{sky.CS}/future-algorithm'
+        def card(title, suffix):
+            link = f'<a href="{base}{suffix}"><img src="open.svg"></a>'
+            result = self.response(f'{self.start}\n{title}<br>\n{link}{links}\n{self.end}', sky.CS)
+            if suffix:
+                result.url = result.url.replace('README.md', 'README.zh.md')
+            return result
+        en = card('Time &amp; space', '')
+        zh = card('时间与空间', '/blob/main/README.zh.md')
+        with patch.object(sky, 'urlopen', side_effect=[en, zh]) as read:
+            sky.add_profile_files([project])
+        self.assertEqual([call.args[0].full_url for call in read.call_args_list], [en.url, zh.url])
+        self.assertEqual(project['en'], 'Time & space')
+        self.assertEqual(project['zh'], '时间与空间')
+        self.assertEqual(project['pdf'], 'paper/paper.pdf')
+        self.assertEqual(project['lean'], 'lean/Check.lean')
 
     def test_files_reach_catalog_once_per_org_only_when_redrawing(self):
         projects = [self.project(sky.PHYSICS, 'future-physics'), self.project(sky.MATH, 'future-a'),

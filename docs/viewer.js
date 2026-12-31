@@ -220,7 +220,7 @@ addEventListener('keydown',e=>{
   e.preventDefault()
   kick()
 })
-const owners=['Myles-Li','Myles-AI-Research','Myles-Math-Research','Myles-Physics-Research']
+const owners=['Myles-Li','Myles-AI-Research','Myles-Math-Research','Myles-Physics-Research','Myles-CS-Research']
 function url(p){
   const name=p?.name
   if(typeof name!=='string'||!/^[\w.-]+$/.test(name)||name==='.'||name==='..')return null
@@ -256,7 +256,7 @@ el('shuffle').onclick=async()=>{
   el('kind').textContent=t('Project · ','项目 · ')+p.language
   el('repo').textContent=p.name
   el('repo').href=url(p)
-  el('about').textContent=p.description
+  el('about').textContent=t(p.en,p.zh)||p.description
   el('intro').inert=true
   el('project').hidden=false
   el('project').scrollTop=0

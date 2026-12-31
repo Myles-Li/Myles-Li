@@ -8,7 +8,7 @@ import math
 import os
 import re
 from datetime import date, datetime, timedelta, timezone
-from html import escape
+from html import escape, unescape
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.error import URLError
@@ -19,9 +19,10 @@ OWNER = 'Myles-Li'
 RESEARCH = 'Myles-AI-Research'
 MATH = 'Myles-Math-Research'
 PHYSICS = 'Myles-Physics-Research'
-OWNER_IDS = {OWNER: 138879978, RESEARCH: 375469250, MATH: 375486153, PHYSICS: 375486184}
+CS = 'Myles-CS-Research'
+OWNER_IDS = {OWNER: 138879978, RESEARCH: 375469250, MATH: 375486153, PHYSICS: 375486184, CS: 376101999}
 AI_TOPICS = {'memory', 'training', 'inference', 'verification', 'decisions'}
-ORG_TOPICS = {RESEARCH: AI_TOPICS, MATH: {'math', 'puzzles'}, PHYSICS: {'physics'}}
+ORG_TOPICS = {RESEARCH: AI_TOPICS, MATH: {'math', 'puzzles'}, PHYSICS: {'physics'}, CS: {'cs'}}
 JST = timezone(timedelta(hours=9))
 OUT = Path('observatory')
 DOCS = Path(__file__).resolve().parents[1]/'docs'
@@ -254,7 +255,7 @@ def repositories(owner):
                 raise ValueError(f'Unexpected repository owner for {owner}')
             if r['private'] or r.get('visibility', 'public') != 'public' or r['fork']:
                 continue
-            if not r['pushed_at'] or r['name'].lower() == profile:
+            if not r['pushed_at'] or r['name'].lower() == profile or r.get('disabled'):
                 continue
             if not re.fullmatch('[A-Za-z0-9._-]+', r['name']) or r['name'] in ('.', '..'):
                 raise ValueError('Invalid public repository name')
@@ -316,9 +317,10 @@ def profile_blocks(text):
     return blocks if None in seen else []
 
 
-def profile_files(owner):
-    """Read the links already checked by the organization's public profile job."""
-    url = f'https://raw.githubusercontent.com/{owner}/.github/main/profile/README.md'
+def profile_files(owner, lang='en'):
+    """Read titles and verified file links from a generated public directory."""
+    filename = 'README.zh.md' if lang == 'zh' else 'README.md'
+    url = f'https://raw.githubusercontent.com/{owner}/.github/main/profile/{filename}'
     limit = 512 * 1024
     with urlopen(Request(url, headers={'User-Agent': 'Myles-Li-profile'}), timeout=10) as reply:
         if reply.status != 200 or reply.url != url:
@@ -334,7 +336,19 @@ def profile_files(owner):
     links = re.compile(rf'<a href="https://github\.com/{re.escape(owner)}/([\w.-]+)/blob/main/'
                        r'([^"\r\n]+)"><img [^<>\r\n]+></a>')
     candidates = {}
-    for name, target in links.findall('\n'.join(blocks)):
+    body = '\n'.join(blocks)
+    if owner == CS:
+        # The CS cards put a plain heading immediately above the project button.
+        # Accept only that row from the matching organization. Ignore manual text.
+        cards = re.compile(rf'^([^<>\r\n]{{1,220}})<br>\n<a href="https://github\.com/{re.escape(owner)}/'
+                           r'([\w.-]+)(?:/blob/main/README\.zh\.md)?"><img ', re.MULTILINE)
+        for label, name in cards.findall(body):
+            title = unescape(label.split('&ensp;·&ensp;')[-1]).strip()
+            if title and title.isprintable() and not any(c in title for c in '<>'):
+                candidates.setdefault((name, lang), set()).add(title)
+    if lang == 'zh':
+        return {key: next(iter(values)) for key, values in candidates.items() if len(values) == 1}
+    for name, target in links.findall(body):
         path = unquote(target)
         if (not re.fullmatch(r'[\w./ +()-]+', path) or quote(path, safe='/') != target
                 or any(part in ('', '.', '..') for part in path.split('/'))):
@@ -353,15 +367,17 @@ def add_profile_files(projects):
         if owner in ORG_TOPICS and name == project['name'] and name.lower() not in known:
             pending.setdefault(owner, {})[name] = project
     for owner, targets in pending.items():
-        try:
-            files = profile_files(owner)
-        except Exception as error:
-            # These optional links must never delay publication until a later run.
-            print(f'Skipping optional files for {owner} ({type(error).__name__}).')
-            continue
-        for (name, kind), path in files.items():
-            if name in targets:
-                targets[name][kind] = path
+        languages = ('en', 'zh') if owner == CS else ('en',)
+        for lang in languages:
+            try:
+                metadata = profile_files(owner, lang)
+            except Exception as error:
+                # A missing translation must not hide a project or its verified files.
+                print(f'Skipping optional {lang} metadata for {owner} ({type(error).__name__}).')
+                continue
+            for (name, kind), value in metadata.items():
+                if name in targets:
+                    targets[name][kind] = value
 
 
 def snapshot(names, projects):
@@ -666,14 +682,15 @@ def index(projects, days, counts, zh):
     profile = '/.github/blob/main/profile/README.zh.md' if zh else ''
     nav = [other, '['+t('Explore Libra','探索天秤座')+f']({link})']
     for org, title in [(RESEARCH, t('AI research','AI 研究')),
-                       (MATH, t('Mathematics & puzzles','数学与组合谜题')), (PHYSICS, t('Physics','理论物理'))]:
+                       (MATH, t('Mathematics & puzzles','数学与组合谜题')), (PHYSICS, t('Physics','理论物理')),
+                       (CS, t('Computer science','计算机科学'))]:
         nav.append(f'[{title}](https://github.com/{org}{profile})')
     lines = ['# Myles · '+t('Project atlas','项目星图'),'',' · '.join(nav),'',
              f'[![{sum(counts)} · {days[0]} – {days[-1]}]({ill})]({link})','',
              t('The brightest stars in Libra show my pinned projects in GitHub order. Each ray shows a day with contributions in the last eight weeks. Taller rays mean more contributions. Gold marks the first and last days to reach the peak.',
                '天秤座的亮星按 GitHub 置顶顺序分配。下方每条光线代表近八周内有贡献的一天，越高代表贡献越多。金色标出贡献数达到峰值的首日和末日。'),'',
-             t('Stars and languages cover my public projects across my personal account and the AI, mathematics and physics organizations. Forks and profile repositories are excluded. Contributions come from my public GitHub calendar. Projects are sorted by latest push, in UTC+9.',
-               '星标和主要语言统计涵盖个人账号及 AI、数学、物理三个组织的公开项目，排除 fork 和主页仓库。贡献数据取自 GitHub 公开日历。项目按最近推送时间排列，时区为 UTC+9。'),'',
+             t('Stars and languages cover public projects on my personal account and in my research organizations. Forks and profile repositories are excluded. Contributions come from my public GitHub calendar. Projects are sorted by latest push, in UTC+9.',
+               '星标和主要语言统计涵盖个人账号与各研究组织的公开项目，排除 fork 和主页仓库。贡献数据取自 GitHub 公开日历。项目按最近推送时间排列，时区为 UTC+9。'),'',
              t('| Project | Pin | Stars | Primary language | Last push |','| 项目 | 置顶星位 | 星标 | 主要语言 | 最近推送 |'),
              '| --- | --- | ---: | --- | --- |']
     totals = {}

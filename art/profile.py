@@ -164,27 +164,41 @@ def story(lang):
 
 
 def field_links(lang):
-    """Direct links to each subject, fitting a narrow profile README."""
+    """Leave room for four separate links on phones without shrinking the text."""
     zh = lang == 'zh'
     suffix = '/.github/blob/main/profile/README.zh.md' if zh else ''
-    fields = [('AI', 'AI', 65, 14),
-              ('Math', '数学' if zh else 'Math', 82, 30 if zh else 34),
-              ('Physics', '物理' if zh else 'Physics', 82 if zh else 106, 30 if zh else 49)]
+    fields = [('AI', 'AI', 14),
+              ('Math', '数学' if zh else 'Math', 30 if zh else 34),
+              ('Physics', '物理' if zh else 'Physics', 30 if zh else 49),
+              ('CS', '计算机' if zh else 'CS', 45 if zh else 18)]
     links = []
-    for org, text, width, advance in fields:
+    for org, text, advance in fields:
         mark = b64encode((ART/'field-icons'/f'{org}.png').read_bytes()).decode('ascii')
         alt = f'{text}研究项目' if zh else f'{text} research'
+        if org == 'CS':
+            alt = '计算机科学研究项目' if zh else 'Computer science research'
         url = f'https://github.com/Myles-{org}-Research'+suffix
-        doc = f"""<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="night" lang="{lang}" width="{width}" height="40" viewBox="0 0 {width} 40" role="img">
+        sources = []
+        # The compact version is also the fallback for apps that ignore media queries.
+        for wide in (True, False):
+            left = 11 if wide else 3
+            width = advance + 30 + 2*left
+            doc = f"""<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="night" lang="{lang}" width="{width}" height="40" viewBox="0 0 {width} 40" role="img">
 <title>{alt}</title>
 <style>{THEME}{LABELS}</style>
-<defs><clipPath id="bounds"><rect x="10" y="9" width="22" height="22" rx="5"/></clipPath></defs>
-<image x="10" y="9" width="22" height="22" clip-path="url(#bounds)" xlink:href="data:image/png;base64,{mark}"/>
-<text x="39" y="25.3" font-size="15" textLength="{advance}" lengthAdjust="spacingAndGlyphs">{text}</text>
+<defs><clipPath id="bounds"><rect x="{left}" y="9" width="22" height="22" rx="5"/></clipPath></defs>
+<image x="{left}" y="9" width="22" height="22" clip-path="url(#bounds)" xlink:href="data:image/png;base64,{mark}"/>
+<text x="{left+27}" y="25.3" font-size="15" textLength="{advance}" lengthAdjust="spacingAndGlyphs">{text}</text>
 </svg>
 """
-        src = write_svg('field-'+org.lower(), lang, doc)
-        links.append(anchor(url, src, width, alt))
+            src = write_svg('field-'+org.lower()+('-wide' if wide else ''), lang, doc)
+            if wide:
+                sources.extend([
+                    f'<source media="(min-width: 420px) and (prefers-color-scheme: dark)" width="{width}" srcset="{src}#night">',
+                    f'<source media="(min-width: 420px)" width="{width}" srcset="{src}">'])
+            else:
+                sources.extend([night_source(src, width), f'<img width="{width}" src="{src}" alt="{alt}">'])
+        links.append(f'<a href="{url}"><picture>{"".join(sources)}</picture></a>')
     return ''.join(links)
 
 

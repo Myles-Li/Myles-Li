@@ -44,8 +44,8 @@ for (const lang of ['en', 'zh']) {
       assert(readFileSync(join(root, file)).length, file)
     }
   }
-  let fieldWidth = 0
-  for (const name of ['AI','Math','Physics']) {
+  let fieldWidth = 0, wideWidth = 0
+  for (const name of ['AI','Math','Physics','CS']) {
     const dst = destination.replace('Myles-AI-', 'Myles-' + name + '-')
     const src = 'field-' + name.toLowerCase() + '-' + lang + '.svg'
     const icon = readFileSync(join(root, 'art', 'field-icons', name + '.png')).toString('base64')
@@ -56,8 +56,15 @@ for (const lang of ['en', 'zh']) {
     fieldWidth += width
     const link = md.split('<a href="' + dst + '">').map(x=>x.split('</a>')[0]).find(x=>x.includes(src))
     assert(link && link.includes(src+'#night') && link.includes('width="'+width+'" src="./assets/profile/'+src+'"'))
+    const wide = src.replace('-'+lang+'.svg', '-wide-'+lang+'.svg')
+    const desktop = readFileSync(join(root, 'assets','profile',wide),'utf8')
+    const longer = Number(desktop.match(/width="([0-9]+)"/)[1])
+    assert(desktop.includes('data:image/png;base64,'+icon))
+    assert(link.includes(wide+'#night') && link.includes('width="'+longer+'" srcset="./assets/profile/'+wide+'"'))
+    assets.push({file:wide, svg:desktop, width:longer})
+    wideWidth += longer
   }
-  assert(fieldWidth <= 268)
+  assert(fieldWidth <= 268 && wideWidth > fieldWidth && wideWidth <= 340)
   const tags = [...(md+'\n'+index).matchAll(/<img[^>]*width="(\d+)" src="\.\/assets\/profile\/([a-z]+-link-(?:en|zh)\.svg)" alt="([^"]+)"/g)]
   assert.equal(tags.length, 8)
   for (const [, width, file, label] of tags) {
@@ -90,12 +97,13 @@ async function test(engine) {
             const pixels = ctx.getImageData(0, 0, w, h).data
             if (file.startsWith('field-')) {
               // A decoded SVG can still lose its nested icon or clip the first letter.
+              const labelStart = file.includes('-wide-') ? 38 : 30
               let iconPixels = 0, glyphs = 0, left = w, right = -1
               for (let y=0; y<h; y++) {
                 for (let x=0; x<w; x++) {
                   const k = 4*(y*w+x)
                   if (pixels[k+3] < 64) continue
-                  if (x < 35*scale) iconPixels++
+                  if (x < (labelStart-3)*scale) iconPixels++
                   else {
                     glyphs++
                     left = Math.min(left, x)
@@ -104,7 +112,7 @@ async function test(engine) {
                 }
               }
               ++tested
-              if (iconPixels < 360*scale*scale || glyphs < 15*scale*scale || left < 36*scale || w-right < 3*scale) {
+              if (iconPixels < 360*scale*scale || glyphs < 15*scale*scale || left < (labelStart-2)*scale || w-right < 3*scale) {
                 failures.push({file, font, scale, iconPixels, glyphs, left, right, w})
               }
               continue
