@@ -2,16 +2,24 @@
 
 [中文](README.zh.md) · [Explore Libra](https://myles-li.github.io/Myles-Li/atlas.html) · [AI research](https://github.com/Myles-AI-Research) · [Mathematics & puzzles](https://github.com/Myles-Math-Research) · [Physics](https://github.com/Myles-Physics-Research)
 
-[![270 · 2026-11-06 – 2026-12-31](libra.svg)](https://myles-li.github.io/Myles-Li/atlas.html)
+[![280 · 2026-11-06 – 2026-12-31](libra.svg)](https://myles-li.github.io/Myles-Li/atlas.html)
 
 The brightest stars in Libra show my pinned projects in GitHub order. Each ray shows a day with contributions in the last eight weeks. Taller rays mean more contributions. Gold marks the first and last days to reach the peak.
 
 Stars and languages cover my public projects across my personal account and the AI, mathematics and physics organizations. Forks and profile repositories are excluded. Contributions come from my public GitHub calendar. Projects are sorted by latest push, in UTC+9.
 
-Projects by primary language  ·  Lean 21  ·  Python 14  ·  TeX 6  ·  Java 1
+Projects by primary language  ·  Lean 27  ·  Python 14  ·  TeX 7  ·  Java 1
 
 | Project | Pin | Stars | Primary language | Last push |
 | --- | --- | ---: | --- | --- |
+| [weak-epsilon-nets](https://github.com/Myles-Math-Research/weak-epsilon-nets) |  | 0 | Lean | 2026-12-31 16:32 |
+| [rational-distance-space-curves](https://github.com/Myles-Math-Research/rational-distance-space-curves) |  | 0 | Lean | 2026-12-31 16:28 |
+| [individual-degree-sum-product](https://github.com/Myles-Math-Research/individual-degree-sum-product) |  | 0 | Lean | 2026-12-31 15:45 |
+| [cycle-clique-multiplicity](https://github.com/Myles-Math-Research/cycle-clique-multiplicity) |  | 0 | Lean | 2026-12-31 14:24 |
+| [cycle-clique-critical](https://github.com/Myles-Math-Research/cycle-clique-critical) |  | 0 | Lean | 2026-12-31 13:39 |
+| [convex-lattice-rectangles](https://github.com/Myles-Math-Research/convex-lattice-rectangles) |  | 0 | TeX | 2026-12-31 13:34 |
+| [bipartite-crossings-minus-three-edges](https://github.com/Myles-Math-Research/bipartite-crossings-minus-three-edges) |  | 0 | Lean | 2026-12-31 12:09 |
+| [centered-maxrl-weights](https://github.com/Myles-AI-Research/centered-maxrl-weights) |  | 0 | Python | 2026-12-31 11:27 |
 | [bipartite-crossings-minus-two-edges](https://github.com/Myles-Math-Research/bipartite-crossings-minus-two-edges) |  | 0 | Lean | 2026-12-31 01:59 |
 | [four-point-circles-13](https://github.com/Myles-Math-Research/four-point-circles-13) |  | 0 | Lean | 2026-12-30 20:11 |
 | [lora-merge-capacity](https://github.com/Myles-AI-Research/lora-merge-capacity) |  | 0 | Python | 2026-12-30 19:27 |
@@ -40,7 +48,6 @@ Projects by primary language  ·  Lean 21  ·  Python 14  ·  TeX 6  ·  Java 1
 | [moe-placement-regret](https://github.com/Myles-AI-Research/moe-placement-regret) | υ | 0 | Python | 2026-12-30 19:14 |
 | [jr313-lean](https://github.com/Myles-AI-Research/jr313-lean) | γ | 1 | Lean | 2026-12-30 19:13 |
 | [attention-visibility](https://github.com/Myles-AI-Research/attention-visibility) |  | 0 | Python | 2026-12-30 19:13 |
-| [centered-maxrl-weights](https://github.com/Myles-AI-Research/centered-maxrl-weights) |  | 0 | Python | 2026-12-30 19:13 |
 | [bounded-training-targets](https://github.com/Myles-AI-Research/bounded-training-targets) |  | 0 | TeX | 2026-12-30 19:13 |
 | [adam-subspace-limits](https://github.com/Myles-AI-Research/adam-subspace-limits) |  | 0 | Python | 2026-12-30 19:12 |
 | [residual-freshness](https://github.com/Myles-AI-Research/residual-freshness) |  | 0 | Lean | 2026-12-30 06:00 |

@@ -1,5 +1,98 @@
 [
   {
+    "name": "weak-epsilon-nets",
+    "full_name": "Myles-Math-Research/weak-epsilon-nets",
+    "language": "Lean",
+    "stars": 0,
+    "pushed": "2026-12-31T07:32:46Z",
+    "description": "Quadratic lower bounds for weak epsilon-nets in six dimensions and improvements in higher dimensions",
+    "x": 292,
+    "y": 26,
+    "pdf": "paper/paper.pdf",
+    "lean": "lean/Audit.lean"
+  },
+  {
+    "name": "rational-distance-space-curves",
+    "full_name": "Myles-Math-Research/rational-distance-space-curves",
+    "language": "Lean",
+    "stars": 0,
+    "pushed": "2026-12-31T07:28:40Z",
+    "description": "Rational distances on nonplanar space curves. A degree-five and degree-nine classification with explicit models and partial Lean verification.",
+    "x": 111,
+    "y": 87,
+    "pdf": "manuscript/paper.pdf",
+    "lean": "lean/Acceptance.lean"
+  },
+  {
+    "name": "individual-degree-sum-product",
+    "full_name": "Myles-Math-Research/individual-degree-sum-product",
+    "language": "Lean",
+    "stars": 0,
+    "pushed": "2026-12-31T06:45:15Z",
+    "description": "Sum-product growth for algebraic numbers of individually bounded degree, with sharp bounds on low-degree subsets of real counterexamples and Lean 4 proofs of the transfers.",
+    "x": 610,
+    "y": 132,
+    "pdf": "manuscript/paper.pdf"
+  },
+  {
+    "name": "cycle-clique-multiplicity",
+    "full_name": "Myles-Math-Research/cycle-clique-multiplicity",
+    "language": "Lean",
+    "stars": 0,
+    "pushed": "2026-12-31T05:24:14Z",
+    "description": "Threshold Ramsey multiplicity for cycles versus cliques, with a sharp factorial lower bound and partial Lean verification.",
+    "x": 570,
+    "y": 226,
+    "pdf": "manuscript/paper.pdf",
+    "lean": "lean/CycleClique.lean"
+  },
+  {
+    "name": "cycle-clique-critical",
+    "full_name": "Myles-Math-Research/cycle-clique-critical",
+    "language": "Lean",
+    "stars": 0,
+    "pushed": "2026-12-31T04:39:39Z",
+    "description": "Classifying cycle–clique Ramsey critical colorings up to isomorphism, with sharp stability thresholds, exact counts and Lean proofs.",
+    "x": 83,
+    "y": 262,
+    "pdf": "manuscript/paper.pdf",
+    "lean": "lean/Acceptance.lean"
+  },
+  {
+    "name": "convex-lattice-rectangles",
+    "full_name": "Myles-Math-Research/convex-lattice-rectangles",
+    "language": "TeX",
+    "stars": 0,
+    "pushed": "2026-12-31T04:34:03Z",
+    "description": "Discrete geometry of rectangles in convex lattice sets. Near-maximizers approach a disk, with a smaller shape correction determined by lattice directions.",
+    "x": 145,
+    "y": 25,
+    "pdf": "manuscript/paper.pdf",
+    "lean": "lean/Rectangles.lean"
+  },
+  {
+    "name": "bipartite-crossings-minus-three-edges",
+    "full_name": "Myles-Math-Research/bipartite-crossings-minus-three-edges",
+    "language": "Lean",
+    "stars": 0,
+    "pushed": "2026-12-31T03:09:16Z",
+    "description": "Exact crossing numbers for odd-by-odd complete bipartite graphs after three independent edge deletions, with Lean proofs for polygonal drawings.",
+    "x": 479,
+    "y": 77,
+    "pdf": "manuscript/paper.pdf",
+    "lean": "M3.lean"
+  },
+  {
+    "name": "centered-maxrl-weights",
+    "full_name": "Myles-AI-Research/centered-maxrl-weights",
+    "language": "Python",
+    "stars": 0,
+    "pushed": "2026-12-31T02:27:57Z",
+    "description": "Centered MaxRL with fixed rollouts. Minimax bias and update noise, exact certificates, Lean proofs, and a paired Qwen2.5-1.5B-Instruct study of Pass@8 on GSM8K.",
+    "x": 69,
+    "y": 36
+  },
+  {
     "name": "bipartite-crossings-minus-two-edges",
     "full_name": "Myles-Math-Research/bipartite-crossings-minus-two-edges",
     "language": "Lean",
@@ -28,8 +121,8 @@
     "stars": 0,
     "pushed": "2026-12-30T10:27:08Z",
     "description": "Static LoRA merging under per-task error limits. Sharp rank bounds, decision guarantees for additive classifiers, CPU certificates and partial Lean 4 proofs.",
-    "x": 604,
-    "y": 125
+    "x": 373,
+    "y": 71
   },
   {
     "name": "first-symbol-memory",
@@ -48,8 +141,8 @@
     "stars": 0,
     "pushed": "2026-12-30T10:27:03Z",
     "description": "How many fixed unmasking orders certify every adaptive policy? Sharp forward KL bounds for binary masked generation, with Python examples and partial Lean proofs.",
-    "x": 494,
-    "y": 120
+    "x": 218,
+    "y": 226
   },
   {
     "name": "softmax-tail-mass",
@@ -68,8 +161,8 @@
     "stars": 0,
     "pushed": "2026-12-30T10:27:01Z",
     "description": "Minimax pair-audit bounds for counting sources from noisy links, with Lean proofs of the adaptive testing reduction and reproducible text experiments.",
-    "x": 261,
-    "y": 43
+    "x": 611,
+    "y": 263
   },
   {
     "name": "single-score-memory",
@@ -88,8 +181,8 @@
     "stars": 0,
     "pushed": "2026-12-30T10:26:57Z",
     "description": "Memory bounds for one Gaussian prediction with adaptive access to raw examples. Includes Lean 4 lemmas and reproducible CPU experiments.",
-    "x": 472,
-    "y": 53
+    "x": 421,
+    "y": 218
   },
   {
     "name": "sharded-nucleus-sampling",
@@ -120,8 +213,8 @@
     "stars": 0,
     "pushed": "2026-12-30T10:26:50Z",
     "description": "Sharp capacity bounds for one- and two-round softmax retrieval under bounded logits and adversarial output noise, with Lean proofs and CPU experiments.",
-    "x": 328,
-    "y": 160
+    "x": 182,
+    "y": 96
   },
   {
     "name": "short-menu-attention",
@@ -130,8 +223,8 @@
     "stars": 0,
     "pushed": "2026-12-30T10:26:49Z",
     "description": "Sharp bounds for top-k coverage in finite Luce mixtures from short-menu tests, with Lean proofs and CPU replays.",
-    "x": 136,
-    "y": 277
+    "x": 522,
+    "y": 84
   },
   {
     "name": "mf01-five-products",
@@ -140,8 +233,8 @@
     "stars": 0,
     "pushed": "2026-12-30T10:26:46Z",
     "description": "Five-product Hermite contact for MF-01. Preprint, exact certificates and partial Lean 4 proofs. Formalization contributions welcome.",
-    "x": 582,
-    "y": 267
+    "x": 613,
+    "y": 183
   },
   {
     "name": "ridge-gains",
@@ -150,8 +243,8 @@
     "stars": 0,
     "pushed": "2026-12-30T10:26:45Z",
     "description": "Ridge gains from partial ReLU activations. Lean 4 proofs of the linear gap and safe screening rule, with a manuscript and reproducible experiments.",
-    "x": 428,
-    "y": 229
+    "x": 436,
+    "y": 170
   },
   {
     "name": "selective-recompute",
@@ -160,8 +253,8 @@
     "stars": 0,
     "pushed": "2026-12-30T10:26:43Z",
     "description": "Exact selective recomputation in recurrent models with changing addresses, Lean proofs, demand-driven vector evaluation and CPU benchmarks.",
-    "x": 364,
-    "y": 85
+    "x": 445,
+    "y": 25
   },
   {
     "name": "finite-label-selection",
@@ -180,8 +273,8 @@
     "stars": 0,
     "pushed": "2026-12-30T10:25:54Z",
     "description": "When does splitting a softmax help? Forward KL, moment criteria, Gaussian critical windows, Lean proofs and calibration experiments on SmolLM2 and Qwen2.5.",
-    "x": 122,
-    "y": 233
+    "x": 474,
+    "y": 149
   },
   {
     "name": "kerr-shadow-geometry",
@@ -224,8 +317,8 @@
     "stars": 0,
     "pushed": "2026-12-30T10:14:44Z",
     "description": "Pairing information in set intersection with exact marginals. Noisy OR summaries, Lean 4 proofs and closed-list retrieval experiments.",
-    "x": 551,
-    "y": 121
+    "x": 329,
+    "y": 91
   },
   {
     "name": "robust-permutation-composition",
@@ -234,8 +327,8 @@
     "stars": 0,
     "pushed": "2026-12-30T10:14:23Z",
     "description": "Balanced endpoint queries for learning permutation compositions under adversarial label noise, with sample bounds, partial Lean proofs and reproducible tests.",
-    "x": 292,
-    "y": 197
+    "x": 180,
+    "y": 256
   },
   {
     "name": "plan-checks",
@@ -244,8 +337,8 @@
     "stars": 0,
     "pushed": "2026-12-30T10:14:09Z",
     "description": "Query complexity of learning shortest parallel schedules from batched serial trials, with Lean proofs and reproducible simulations.",
-    "x": 151,
-    "y": 70
+    "x": 320,
+    "y": 150
   },
   {
     "name": "parallel-sampling-shared-choices",
@@ -254,8 +347,8 @@
     "stars": 0,
     "pushed": "2026-12-30T10:14:06Z",
     "description": "Sharp forward KL bounds for adaptive parallel sampling with finite shared mixtures and local random bits.",
-    "x": 537,
-    "y": 75
+    "x": 533,
+    "y": 133
   },
   {
     "name": "moe-placement-regret",
@@ -290,16 +383,6 @@
     "description": "Locate missing or extra attention keys from low-precision outputs, with Lean proofs, packed-image tests and numerical counterexamples.",
     "x": 537,
     "y": 192
-  },
-  {
-    "name": "centered-maxrl-weights",
-    "full_name": "Myles-AI-Research/centered-maxrl-weights",
-    "language": "Python",
-    "stars": 0,
-    "pushed": "2026-12-30T10:13:34Z",
-    "description": "Minimax bias and update noise for centered MaxRL with fixed rollouts. Exact certificates, Lean proofs and matched policy-gradient experiments.",
-    "x": 69,
-    "y": 36
   },
   {
     "name": "bounded-training-targets",
@@ -388,8 +471,8 @@
     "stars": 0,
     "pushed": "2026-12-26T16:51:47Z",
     "description": "Sliding tiles and Loopover: shortest solutions, optimality and worst-case distance. Bilingual preprints and Lean proofs.",
-    "x": 207,
-    "y": 246
+    "x": 292,
+    "y": 206
   },
   {
     "name": "loopover-5x5",
@@ -398,8 +481,8 @@
     "stars": 1,
     "pushed": "2026-12-25T15:07:27Z",
     "description": "The 5×5 Loopover transpose takes 27 unit slides. A computer-assisted lower bound on the diameter, with a preprint, Lean 4 proofs and two C++ searches.",
-    "x": 70,
-    "y": 265
+    "x": 133,
+    "y": 259
   },
   {
     "name": "softmax-branch-survival",
@@ -408,8 +491,8 @@
     "stars": 0,
     "pushed": "2026-12-23T17:43:30Z",
     "description": "Sharp worst-case thresholds for retaining alternatives with Softmax, Lean proofs, and reproducible tests of late queries in two Transformers.",
-    "x": 599,
-    "y": 188
+    "x": 432,
+    "y": 69
   },
   {
     "name": "matmul-4x4-rank-41",
