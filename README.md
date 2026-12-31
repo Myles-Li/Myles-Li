@@ -2,7 +2,7 @@
 
 [中文](README.zh.md) · [Explore Libra](https://myles-li.github.io/Myles-Li/atlas.html) · [AI research](https://github.com/Myles-AI-Research) · [Mathematics & puzzles](https://github.com/Myles-Math-Research) · [Physics](https://github.com/Myles-Physics-Research)
 
-[![272 · 2026-11-05 – 2026-12-30](libra.svg)](https://myles-li.github.io/Myles-Li/atlas.html)
+[![270 · 2026-11-06 – 2026-12-31](libra.svg)](https://myles-li.github.io/Myles-Li/atlas.html)
 
 The brightest stars in Libra show my pinned projects in GitHub order. Each ray shows a day with contributions in the last eight weeks. Taller rays mean more contributions. Gold marks the first and last days to reach the peak.
 
