@@ -1,30 +1,36 @@
 {
-  "atlas_projects": 41,
+  "atlas_projects": 70,
   "atlas_projects_by_owner": {
-    "Myles-AI-Research": 32,
+    "Myles-AI-Research": 33,
+    "Myles-CS-Research": 2,
     "Myles-Li": 1,
-    "Myles-Math-Research": 6,
-    "Myles-Physics-Research": 2
+    "Myles-Math-Research": 26,
+    "Myles-Physics-Research": 8
   },
-  "checked_on": "2026-12-30",
+  "checked_on": "2026-12-31",
   "directories": {
     "Myles-AI-Research": {
-      "directory_checked_on": "2026-12-30",
-      "projects_at_last_inventory": 32,
+      "directory_checked_on": "2026-12-31",
+      "projects_at_last_inventory": 33,
+      "status": "ok"
+    },
+    "Myles-CS-Research": {
+      "directory_checked_on": "2026-12-31",
+      "projects_at_last_inventory": 2,
       "status": "ok"
     },
     "Myles-Math-Research": {
-      "directory_checked_on": "2026-12-30",
-      "projects_at_last_inventory": 6,
+      "directory_checked_on": "2026-12-31",
+      "projects_at_last_inventory": 20,
       "status": "ok"
     },
     "Myles-Physics-Research": {
-      "directory_checked_on": "2026-12-30",
-      "projects_at_last_inventory": 2,
+      "directory_checked_on": "2026-12-31",
+      "projects_at_last_inventory": 8,
       "status": "ok"
     }
   },
-  "next_review_from": "2027-01-27",
+  "next_review_from": "2027-01-28",
   "pins": 6,
   "verified_charts": 6,
   "verified_indexes": [
