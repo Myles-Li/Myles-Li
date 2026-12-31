@@ -1,5 +1,15 @@
 [
   {
+    "name": "Cijian",
+    "full_name": "Myles-Li/Cijian",
+    "language": "Java",
+    "stars": 2,
+    "pushed": "2026-12-31T14:23:14Z",
+    "description": "Learn Japanese with Chinese definitions on Android. Listen to words and examples on a floating card, then pick up where you left off in the app.",
+    "x": 515,
+    "y": 31
+  },
+  {
     "name": "quantum-clock-readout",
     "full_name": "Myles-Physics-Research/quantum-clock-readout",
     "language": "Lean",
@@ -662,15 +672,5 @@
     "star": "β",
     "x": 334.8,
     "y": 37.6
-  },
-  {
-    "name": "Cijian",
-    "full_name": "Myles-Li/Cijian",
-    "language": "Java",
-    "stars": 2,
-    "pushed": "2026-12-14T06:44:42Z",
-    "description": "Native Android app for learning Japanese with Chinese definitions. Study in the app or in a floating window. Built with Codex, primarily using GPT-6.1 Sol. 25+ hours of development (author estimate). Actively maintained.",
-    "x": 515,
-    "y": 31
   }
 ]

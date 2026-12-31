@@ -2,7 +2,7 @@
 
 [English](README.md) · [探索天秤座](https://myles-li.github.io/Myles-Li/atlas.html?lang=zh) · [AI 研究](https://github.com/Myles-AI-Research/.github/blob/main/profile/README.zh.md) · [数学与组合谜题](https://github.com/Myles-Math-Research/.github/blob/main/profile/README.zh.md) · [理论物理](https://github.com/Myles-Physics-Research/.github/blob/main/profile/README.zh.md)
 
-[![294 · 2026-11-06 – 2026-12-31](libra-zh.svg)](https://myles-li.github.io/Myles-Li/atlas.html?lang=zh)
+[![297 · 2026-11-06 – 2026-12-31](libra-zh.svg)](https://myles-li.github.io/Myles-Li/atlas.html?lang=zh)
 
 天秤座的亮星按 GitHub 置顶顺序分配。下方每条光线代表近八周内有贡献的一天，越高代表贡献越多。金色标出贡献数达到峰值的首日和末日。
 
@@ -12,6 +12,7 @@
 
 | 项目 | 置顶星位 | 星标 | 主要语言 | 最近推送 |
 | --- | --- | ---: | --- | --- |
+| [Cijian](https://github.com/Myles-Li/Cijian) |  | 2 | Java | 2026-12-31 23:23 |
 | [quantum-clock-readout](https://github.com/Myles-Physics-Research/quantum-clock-readout) |  | 0 | Lean | 2026-12-31 22:17 |
 | [cyclic-flrw-past](https://github.com/Myles-Physics-Research/cyclic-flrw-past) |  | 0 | Lean | 2026-12-31 22:06 |
 | [remnant-ray-memory](https://github.com/Myles-Physics-Research/remnant-ray-memory) |  | 0 | Lean | 2026-12-31 22:04 |
@@ -73,4 +74,3 @@
 | [loopover-5x5](https://github.com/Myles-Math-Research/loopover-5x5) |  | 1 | Lean | 2026-12-26 00:07 |
 | [softmax-branch-survival](https://github.com/Myles-AI-Research/softmax-branch-survival) |  | 0 | Lean | 2026-12-24 02:43 |
 | [matmul-4x4-rank-41](https://github.com/Myles-Math-Research/matmul-4x4-rank-41) | β | 1 | Lean | 2026-12-23 18:56 |
-| [Cijian](https://github.com/Myles-Li/Cijian) |  | 2 | Java | 2026-12-14 15:44 |

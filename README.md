@@ -2,7 +2,7 @@
 
 [中文](README.zh.md) · [Explore Libra](https://myles-li.github.io/Myles-Li/atlas.html) · [AI research](https://github.com/Myles-AI-Research) · [Mathematics & puzzles](https://github.com/Myles-Math-Research) · [Physics](https://github.com/Myles-Physics-Research)
 
-[![294 · 2026-11-06 – 2026-12-31](libra.svg)](https://myles-li.github.io/Myles-Li/atlas.html)
+[![297 · 2026-11-06 – 2026-12-31](libra.svg)](https://myles-li.github.io/Myles-Li/atlas.html)
 
 The brightest stars in Libra show my pinned projects in GitHub order. Each ray shows a day with contributions in the last eight weeks. Taller rays mean more contributions. Gold marks the first and last days to reach the peak.
 
@@ -12,6 +12,7 @@ Projects by primary language  ·  Lean 40  ·  Python 14  ·  TeX 7  ·  Java 1
 
 | Project | Pin | Stars | Primary language | Last push |
 | --- | --- | ---: | --- | --- |
+| [Cijian](https://github.com/Myles-Li/Cijian) |  | 2 | Java | 2026-12-31 23:23 |
 | [quantum-clock-readout](https://github.com/Myles-Physics-Research/quantum-clock-readout) |  | 0 | Lean | 2026-12-31 22:17 |
 | [cyclic-flrw-past](https://github.com/Myles-Physics-Research/cyclic-flrw-past) |  | 0 | Lean | 2026-12-31 22:06 |
 | [remnant-ray-memory](https://github.com/Myles-Physics-Research/remnant-ray-memory) |  | 0 | Lean | 2026-12-31 22:04 |
@@ -73,4 +74,3 @@ Projects by primary language  ·  Lean 40  ·  Python 14  ·  TeX 7  ·  Java 1
 | [loopover-5x5](https://github.com/Myles-Math-Research/loopover-5x5) |  | 1 | Lean | 2026-12-26 00:07 |
 | [softmax-branch-survival](https://github.com/Myles-AI-Research/softmax-branch-survival) |  | 0 | Lean | 2026-12-24 02:43 |
 | [matmul-4x4-rank-41](https://github.com/Myles-Math-Research/matmul-4x4-rank-41) | β | 1 | Lean | 2026-12-23 18:56 |
-| [Cijian](https://github.com/Myles-Li/Cijian) |  | 2 | Java | 2026-12-14 15:44 |

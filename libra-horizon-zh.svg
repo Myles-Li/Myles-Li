@@ -227,6 +227,7 @@ svg[lang="zh"] text:not(.title){font-family:SourceSerif,LibraCaption,'Songti SC'
 <text x="78" y="289" text-anchor="start" font-size="38" class="ice number" letter-spacing="0">62 个项目</text><g transform="translate(319.7 275.1) scale(1.583)"><title>收到 5 个星标</title><path class="marker" d="M0-11 3-3.8 10.6-3.3 4.6 1.8 6.5 9 0 5.1 -6.5 9 -4.6 1.8 -10.6-3.3 -3-3.8Z"/></g><text x="354.3" y="289" text-anchor="start" font-size="38" class="gold number" letter-spacing="0">5</text>
 </g>
 <path d="M810.9 145.3L722.6 50.2M722.6 50.2L659.9 127.5M659.9 127.5L766.3 277.3M766.3 277.3L810.9 145.3M659.9 127.5L598.1 155.2M598.1 155.2L654.9 318.0" fill="none" stroke="#c9e0ff" stroke-width="1.8" opacity=".62"/>
+<g transform="translate(880.5 62.6)"><circle r="9" fill="url(#glow)"/><circle r="1.6" fill="#dbeeff"/></g>
 <g transform="translate(624.0 279.9)"><circle r="9" fill="url(#glow)"/><circle r="1.6" fill="#dbeeff"/></g>
 <g transform="translate(593.4 228.9)"><circle r="9" fill="url(#glow)"/><circle r="1.6" fill="#dbeeff"/></g>
 <g transform="translate(588.9 124.8)"><circle r="9" fill="url(#glow)"/><circle r="1.6" fill="#dbeeff"/></g>
@@ -282,7 +283,6 @@ svg[lang="zh"] text:not(.title){font-family:SourceSerif,LibraCaption,'Songti SC'
 <g transform="translate(710.4 125.9)"><circle r="9" fill="url(#glow)"/><circle r="1.6" fill="#dbeeff"/></g>
 <g transform="translate(451.2 280.9)"><circle r="9" fill="url(#glow)"/><circle r="1.6" fill="#dbeeff"/></g>
 <g transform="translate(440.4 207.5)"><circle r="9" fill="url(#glow)"/><circle r="1.6" fill="#dbeeff"/></g>
-<g transform="translate(880.5 62.6)"><circle r="9" fill="url(#glow)"/><circle r="1.6" fill="#dbeeff"/></g>
 <g transform="translate(810.9 145.3) scale(1.47)"><title>kerr-shadow-geometry</title>
 <circle r="40" fill="url(#ember)" opacity=".64"/>
 <circle r="17" fill="url(#ember)"/>
