@@ -1,5 +1,33 @@
 [
   {
+    "name": "adaptive-interval-dp",
+    "full_name": "Myles-CS-Research/adaptive-interval-dp",
+    "language": "Lean",
+    "stars": 0,
+    "pushed": "2026-12-31T18:32:38Z",
+    "description": "An interval DP solver discovers two Monge regions. The gap determines which rectangular min-plus exponent matches the full table.",
+    "x": 24,
+    "y": 236,
+    "en": "Adaptive Interval Dynamic Programming with Two Monge Regions",
+    "pdf": "paper/paper.pdf",
+    "lean": "lean/Check.lean",
+    "zh": "要把一排相邻的小段合并，程序能自己判断哪些切分不用试吗？"
+  },
+  {
+    "name": "output-sensitive-transducers",
+    "full_name": "Myles-CS-Research/output-sensitive-transducers",
+    "language": "Lean",
+    "stars": 0,
+    "pushed": "2026-12-31T18:24:03Z",
+    "description": "Report exactly which labels change after one edit to a finite-state scan. Linear-space indices for a growing state count, with proofs, Lean checks and C++ benchmarks.",
+    "x": 256,
+    "y": 220,
+    "en": "Reporting Changed Outputs of Finite-State Scans",
+    "pdf": "manuscript/paper.pdf",
+    "lean": "lean/Accept.lean",
+    "zh": "改一行后，只报告真正改变的输出"
+  },
+  {
     "name": "gaussian-four-moment-fibers",
     "full_name": "Myles-Math-Research/gaussian-four-moment-fibers",
     "language": "Lean",
@@ -88,8 +116,8 @@
     "stars": 0,
     "pushed": "2026-12-31T13:17:40Z",
     "description": "How many independent readings of a four-level clock rule out every joint law of classical phases?",
-    "x": 457,
-    "y": 40,
+    "x": 614,
+    "y": 29,
     "pdf": "manuscript/paper.pdf",
     "lean": "Lean/Clock/Main.lean"
   },
@@ -208,8 +236,8 @@
     "stars": 0,
     "pushed": "2026-12-31T10:05:20Z",
     "description": "Equal entropy can hide a logarithmic gap in optimal perturbation radii for a shared softmax head.",
-    "x": 561,
-    "y": 126,
+    "x": 574,
+    "y": 42,
     "pdf": "manuscript/paper.pdf",
     "lean": "Formal/Accepted.lean"
   },
@@ -256,8 +284,8 @@
     "stars": 0,
     "pushed": "2026-12-31T07:28:40Z",
     "description": "Rational distances on nonplanar space curves. A degree-five and degree-nine classification with explicit models and partial Lean verification.",
-    "x": 111,
-    "y": 87,
+    "x": 284,
+    "y": 59,
     "pdf": "manuscript/paper.pdf",
     "lean": "lean/Acceptance.lean"
   },
@@ -360,8 +388,8 @@
     "stars": 0,
     "pushed": "2026-12-30T10:27:08Z",
     "description": "Static LoRA merging under per-task error limits. Sharp rank bounds, decision guarantees for additive classifiers, CPU certificates and partial Lean 4 proofs.",
-    "x": 124,
-    "y": 127
+    "x": 562,
+    "y": 154
   },
   {
     "name": "first-symbol-memory",
@@ -380,8 +408,8 @@
     "stars": 0,
     "pushed": "2026-12-30T10:27:03Z",
     "description": "How many fixed unmasking orders certify every adaptive policy? Sharp forward KL bounds for binary masked generation, with Python examples and partial Lean proofs.",
-    "x": 581,
-    "y": 177
+    "x": 607,
+    "y": 178
   },
   {
     "name": "softmax-tail-mass",
@@ -400,8 +428,8 @@
     "stars": 0,
     "pushed": "2026-12-30T10:27:01Z",
     "description": "Minimax pair-audit bounds for counting sources from noisy links, with Lean proofs of the adaptive testing reduction and reproducible text experiments.",
-    "x": 334,
-    "y": 180
+    "x": 55,
+    "y": 94
   },
   {
     "name": "single-score-memory",
@@ -410,8 +438,8 @@
     "stars": 0,
     "pushed": "2026-12-30T10:26:57Z",
     "description": "Sharp capacity bounds for additive associative memory with noisy queries, Lean proofs and reproducible edit tests.",
-    "x": 612,
-    "y": 210
+    "x": 387,
+    "y": 27
   },
   {
     "name": "query-replay",
@@ -420,8 +448,8 @@
     "stars": 0,
     "pushed": "2026-12-30T10:26:57Z",
     "description": "Memory bounds for one Gaussian prediction with adaptive access to raw examples. Includes Lean 4 lemmas and reproducible CPU experiments.",
-    "x": 62,
-    "y": 65
+    "x": 105,
+    "y": 96
   },
   {
     "name": "sharded-nucleus-sampling",
@@ -462,8 +490,8 @@
     "stars": 0,
     "pushed": "2026-12-30T10:26:49Z",
     "description": "Sharp bounds for top-k coverage in finite Luce mixtures from short-menu tests, with Lean proofs and CPU replays.",
-    "x": 262,
-    "y": 218
+    "x": 502,
+    "y": 166
   },
   {
     "name": "mf01-five-products",
@@ -482,8 +510,8 @@
     "stars": 0,
     "pushed": "2026-12-30T10:26:45Z",
     "description": "Ridge gains from partial ReLU activations. Lean 4 proofs of the linear gap and safe screening rule, with a manuscript and reproducible experiments.",
-    "x": 300,
-    "y": 60
+    "x": 428,
+    "y": 229
   },
   {
     "name": "selective-recompute",
@@ -492,8 +520,8 @@
     "stars": 0,
     "pushed": "2026-12-30T10:26:43Z",
     "description": "Exact selective recomputation in recurrent models with changing addresses, Lean proofs, demand-driven vector evaluation and CPU benchmarks.",
-    "x": 414,
-    "y": 226
+    "x": 445,
+    "y": 25
   },
   {
     "name": "finite-label-selection",
@@ -546,8 +574,8 @@
     "stars": 0,
     "pushed": "2026-12-30T10:15:02Z",
     "description": "How much can previous answers help when estimating a weighted mean? Minimax bounds for unbiased adaptive and fixed sampling under a hard query budget, with Lean proofs and exact certificates.",
-    "x": 613,
-    "y": 244
+    "x": 542,
+    "y": 258
   },
   {
     "name": "shared-witness-or-codes",
@@ -710,8 +738,8 @@
     "stars": 0,
     "pushed": "2026-12-26T16:51:47Z",
     "description": "Sliding tiles and Loopover: shortest solutions, optimality and worst-case distance. Bilingual preprints and Lean proofs.",
-    "x": 595,
-    "y": 44
+    "x": 45,
+    "y": 273
   },
   {
     "name": "loopover-5x5",
@@ -720,8 +748,8 @@
     "stars": 1,
     "pushed": "2026-12-25T15:07:27Z",
     "description": "The 5×5 Loopover transpose takes 27 unit slides. A computer-assisted lower bound on the diameter, with a preprint, Lean 4 proofs and two C++ searches.",
-    "x": 38,
-    "y": 245
+    "x": 127,
+    "y": 140
   },
   {
     "name": "softmax-branch-survival",
@@ -730,8 +758,8 @@
     "stars": 0,
     "pushed": "2026-12-23T17:43:30Z",
     "description": "Sharp worst-case thresholds for retaining alternatives with Softmax, Lean proofs, and reproducible tests of late queries in two Transformers.",
-    "x": 379,
-    "y": 37
+    "x": 611,
+    "y": 236
   },
   {
     "name": "matmul-4x4-rank-41",

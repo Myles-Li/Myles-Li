@@ -1,17 +1,19 @@
 # Myles · Project atlas
 
-[中文](README.zh.md) · [Explore Libra](https://myles-li.github.io/Myles-Li/atlas.html) · [AI research](https://github.com/Myles-AI-Research) · [Mathematics & puzzles](https://github.com/Myles-Math-Research) · [Physics](https://github.com/Myles-Physics-Research)
+[中文](README.zh.md) · [Explore Libra](https://myles-li.github.io/Myles-Li/atlas.html) · [AI research](https://github.com/Myles-AI-Research) · [Mathematics & puzzles](https://github.com/Myles-Math-Research) · [Physics](https://github.com/Myles-Physics-Research) · [Computer science](https://github.com/Myles-CS-Research)
 
-[![300 · 2026-11-06 – 2026-12-31](libra.svg)](https://myles-li.github.io/Myles-Li/atlas.html)
+[![301 · 2026-11-06 – 2026-12-31](libra.svg)](https://myles-li.github.io/Myles-Li/atlas.html)
 
 The brightest stars in Libra show my pinned projects in GitHub order. Each ray shows a day with contributions in the last eight weeks. Taller rays mean more contributions. Gold marks the first and last days to reach the peak.
 
-Stars and languages cover my public projects across my personal account and the AI, mathematics and physics organizations. Forks and profile repositories are excluded. Contributions come from my public GitHub calendar. Projects are sorted by latest push, in UTC+9.
+Stars and languages cover public projects on my personal account and in my research organizations. Forks and profile repositories are excluded. Contributions come from my public GitHub calendar. Projects are sorted by latest push, in UTC+9.
 
-Projects by primary language  ·  Lean 46  ·  Python 14  ·  TeX 7  ·  Java 1
+Projects by primary language  ·  Lean 48  ·  Python 14  ·  TeX 7  ·  Java 1
 
 | Project | Pin | Stars | Primary language | Last push |
 | --- | --- | ---: | --- | --- |
+| [adaptive-interval-dp](https://github.com/Myles-CS-Research/adaptive-interval-dp) |  | 0 | Lean | 2027-01-01 03:32 |
+| [output-sensitive-transducers](https://github.com/Myles-CS-Research/output-sensitive-transducers) |  | 0 | Lean | 2027-01-01 03:24 |
 | [gaussian-four-moment-fibers](https://github.com/Myles-Math-Research/gaussian-four-moment-fibers) |  | 0 | Lean | 2027-01-01 01:54 |
 | [plucker-monomial-points](https://github.com/Myles-Math-Research/plucker-monomial-points) |  | 0 | Lean | 2027-01-01 01:48 |
 | [dirichlet-ball-saddles](https://github.com/Myles-Math-Research/dirichlet-ball-saddles) |  | 0 | Lean | 2027-01-01 01:32 |
