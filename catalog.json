@@ -1,5 +1,149 @@
 [
   {
+    "name": "quantum-clock-readout",
+    "full_name": "Myles-Physics-Research/quantum-clock-readout",
+    "language": "Lean",
+    "stars": 0,
+    "pushed": "2026-12-31T13:17:40Z",
+    "description": "How many independent readings of a four-level clock rule out every joint law of classical phases?",
+    "x": 230,
+    "y": 244,
+    "pdf": "manuscript/paper.pdf",
+    "lean": "Lean/Clock/Main.lean"
+  },
+  {
+    "name": "cyclic-flrw-past",
+    "full_name": "Myles-Physics-Research/cyclic-flrw-past",
+    "language": "Lean",
+    "stars": 0,
+    "pushed": "2026-12-31T13:06:49Z",
+    "description": "Can a cyclic flat universe be continued through its infinite past? Continuous Lorentzian extensions and a Lean 4 proof.",
+    "x": 196,
+    "y": 194,
+    "pdf": "manuscript/paper.pdf",
+    "lean": "Cyclic/Classification.lean"
+  },
+  {
+    "name": "remnant-ray-memory",
+    "full_name": "Myles-Physics-Research/remnant-ray-memory",
+    "language": "Lean",
+    "stars": 0,
+    "pushed": "2026-12-31T13:04:27Z",
+    "description": "How late can a black hole radiate and still erase a ray delay? Sharp bounds and smooth recovery in a spherical model, with Lean 4 proofs.",
+    "x": 191,
+    "y": 92,
+    "pdf": "manuscript/paper.pdf",
+    "lean": "LeanAcceptance.lean"
+  },
+  {
+    "name": "cmb-matched-circles",
+    "full_name": "Myles-Physics-Research/cmb-matched-circles",
+    "language": "Lean",
+    "stars": 0,
+    "pushed": "2026-12-31T11:41:54Z",
+    "description": "When do matched circles distinguish third-turn and sixth-turn flat universes? Sharp follow-up bounds and Lean 4 proofs.",
+    "x": 174,
+    "y": 152,
+    "pdf": "manuscript/paper.pdf",
+    "lean": "CMB.lean"
+  },
+  {
+    "name": "bounce-spectrum-depth",
+    "full_name": "Myles-Physics-Research/bounce-spectrum-depth",
+    "language": "Lean",
+    "stars": 0,
+    "pushed": "2026-12-31T11:40:21Z",
+    "description": "Smooth cosmological bounces with identical graviton counts and different minima, with Lean 4 proofs and phase recovery bounds.",
+    "x": 93,
+    "y": 260,
+    "pdf": "manuscript/paper.pdf",
+    "lean": "lean/Bounce/Comparison.lean"
+  },
+  {
+    "name": "milne-signal-dimension",
+    "full_name": "Myles-Physics-Research/milne-signal-dimension",
+    "language": "Lean",
+    "stars": 0,
+    "pushed": "2026-12-31T11:39:13Z",
+    "description": "Sharp time and redshift bounds in Milne cosmology, with a partial Lean 4 verification and reproducible signal experiments.",
+    "x": 409,
+    "y": 205,
+    "pdf": "paper/paper.pdf",
+    "lean": "lean/Milne/Statement.lean"
+  },
+  {
+    "name": "golden-dispersion",
+    "full_name": "Myles-Math-Research/golden-dispersion",
+    "language": "Lean",
+    "stars": 0,
+    "pushed": "2026-12-31T10:26:32Z",
+    "description": "How small can the largest empty rectangle be? Finite bounds and golden lattice limits for point configurations in a square.",
+    "x": 521,
+    "y": 125,
+    "pdf": "paper/paper.pdf",
+    "lean": "Verify.lean"
+  },
+  {
+    "name": "buffon-wire",
+    "full_name": "Myles-Math-Research/buffon-wire",
+    "language": "Lean",
+    "stars": 0,
+    "pushed": "2026-12-31T10:16:45Z",
+    "description": "How should a wire be bent to hit parallel lines? Exact probabilities, optimal curves and the cost of using straight segments, with Lean 4 proofs.",
+    "x": 111,
+    "y": 36,
+    "pdf": "paper.pdf",
+    "lean": "lean/WireAcceptance.lean"
+  },
+  {
+    "name": "block-overhang",
+    "full_name": "Myles-Math-Research/block-overhang",
+    "language": "Lean",
+    "stars": 0,
+    "pushed": "2026-12-31T10:12:56Z",
+    "description": "How far can a stack of equal blocks reach? A finite cube-root bound with coefficient 2.31 and a Lean proof.",
+    "x": 589,
+    "y": 85,
+    "pdf": "paper.pdf",
+    "lean": "Overhang.lean"
+  },
+  {
+    "name": "floating-hexagon-period",
+    "full_name": "Myles-Math-Research/floating-hexagon-period",
+    "language": "Lean",
+    "stars": 0,
+    "pushed": "2026-12-31T10:08:07Z",
+    "description": "The period of the floating hexagon decreases strictly with energy. A random triangle gives its return time and edge turn. Lean 4 proofs.",
+    "x": 144,
+    "y": 256,
+    "pdf": "paper.pdf",
+    "lean": "formal/Verify.lean"
+  },
+  {
+    "name": "softmax-robustness",
+    "full_name": "Myles-AI-Research/softmax-robustness",
+    "language": "Lean",
+    "stars": 0,
+    "pushed": "2026-12-31T10:05:20Z",
+    "description": "Equal entropy can hide a logarithmic gap in optimal perturbation radii for a shared softmax head.",
+    "x": 561,
+    "y": 126,
+    "pdf": "manuscript/paper.pdf",
+    "lean": "Formal/Accepted.lean"
+  },
+  {
+    "name": "shifted-rational-runners",
+    "full_name": "Myles-Math-Research/shifted-rational-runners",
+    "language": "Lean",
+    "stars": 0,
+    "pushed": "2026-12-31T09:59:31Z",
+    "description": "How many runners must be removed before adversarial starts matter less? Sharp gap asymptotics and one deletion order for every budget in a rational speed box, proved in Lean 4.",
+    "x": 133,
+    "y": 130,
+    "pdf": "paper.pdf",
+    "lean": "lean/Check.lean"
+  },
+  {
     "name": "four-state-tree-reconstruction",
     "full_name": "Myles-Math-Research/four-state-tree-reconstruction",
     "language": "Lean",
@@ -18,8 +162,8 @@
     "stars": 0,
     "pushed": "2026-12-31T07:32:46Z",
     "description": "Quadratic lower bounds for weak epsilon-nets in six dimensions and improvements in higher dimensions",
-    "x": 292,
-    "y": 26,
+    "x": 25,
+    "y": 136,
     "pdf": "paper/paper.pdf",
     "lean": "lean/Audit.lean"
   },
@@ -30,8 +174,8 @@
     "stars": 0,
     "pushed": "2026-12-31T07:28:40Z",
     "description": "Rational distances on nonplanar space curves. A degree-five and degree-nine classification with explicit models and partial Lean verification.",
-    "x": 111,
-    "y": 87,
+    "x": 595,
+    "y": 33,
     "pdf": "manuscript/paper.pdf",
     "lean": "lean/Acceptance.lean"
   },
@@ -44,7 +188,8 @@
     "description": "Sum-product growth for algebraic numbers of individually bounded degree, with sharp bounds on low-degree subsets of real counterexamples and Lean 4 proofs of the transfers.",
     "x": 610,
     "y": 132,
-    "pdf": "manuscript/paper.pdf"
+    "pdf": "manuscript/paper.pdf",
+    "lean": "lean/Check.lean"
   },
   {
     "name": "cycle-clique-multiplicity",
@@ -65,8 +210,8 @@
     "stars": 0,
     "pushed": "2026-12-31T04:39:39Z",
     "description": "Classifying cycle–clique Ramsey critical colorings up to isomorphism, with sharp stability thresholds, exact counts and Lean proofs.",
-    "x": 83,
-    "y": 262,
+    "x": 187,
+    "y": 34,
     "pdf": "manuscript/paper.pdf",
     "lean": "lean/Acceptance.lean"
   },
@@ -77,8 +222,8 @@
     "stars": 0,
     "pushed": "2026-12-31T04:34:03Z",
     "description": "Discrete geometry of rectangles in convex lattice sets. Near-maximizers approach a disk, with a smaller shape correction determined by lattice directions.",
-    "x": 145,
-    "y": 25,
+    "x": 463,
+    "y": 189,
     "pdf": "manuscript/paper.pdf",
     "lean": "lean/Rectangles.lean"
   },
@@ -101,8 +246,8 @@
     "stars": 0,
     "pushed": "2026-12-31T02:27:57Z",
     "description": "Centered MaxRL with fixed rollouts. Minimax bias and update noise, exact certificates, Lean proofs, and a paired Qwen2.5-1.5B-Instruct study of Pass@8 on GSM8K.",
-    "x": 69,
-    "y": 36
+    "x": 24,
+    "y": 81
   },
   {
     "name": "bipartite-crossings-minus-two-edges",
@@ -143,8 +288,8 @@
     "stars": 0,
     "pushed": "2026-12-30T10:27:07Z",
     "description": "Sharp memory width and robustness bounds for nonexpansive linear recurrences on the first-symbol task, with Lean 4 proofs and reproducible numerical checks.",
-    "x": 203,
-    "y": 33
+    "x": 148,
+    "y": 68
   },
   {
     "name": "masked-order-audit",
@@ -153,8 +298,8 @@
     "stars": 0,
     "pushed": "2026-12-30T10:27:03Z",
     "description": "How many fixed unmasking orders certify every adaptive policy? Sharp forward KL bounds for binary masked generation, with Python examples and partial Lean proofs.",
-    "x": 218,
-    "y": 226
+    "x": 581,
+    "y": 177
   },
   {
     "name": "softmax-tail-mass",
@@ -163,8 +308,8 @@
     "stars": 0,
     "pushed": "2026-12-30T10:27:03Z",
     "description": "Recover softmax tail mass across temperatures with four quantized power sums. Includes a sharp sample count, integer certificates and Lean proofs.",
-    "x": 569,
-    "y": 29
+    "x": 189,
+    "y": 234
   },
   {
     "name": "source-count-audits",
@@ -173,8 +318,8 @@
     "stars": 0,
     "pushed": "2026-12-30T10:27:01Z",
     "description": "Minimax pair-audit bounds for counting sources from noisy links, with Lean proofs of the adaptive testing reduction and reproducible text experiments.",
-    "x": 572,
-    "y": 88
+    "x": 285,
+    "y": 223
   },
   {
     "name": "single-score-memory",
@@ -183,8 +328,8 @@
     "stars": 0,
     "pushed": "2026-12-30T10:26:57Z",
     "description": "Sharp capacity bounds for additive associative memory with noisy queries, Lean proofs and reproducible edit tests.",
-    "x": 237,
-    "y": 59
+    "x": 612,
+    "y": 210
   },
   {
     "name": "query-replay",
@@ -193,8 +338,8 @@
     "stars": 0,
     "pushed": "2026-12-30T10:26:57Z",
     "description": "Memory bounds for one Gaussian prediction with adaptive access to raw examples. Includes Lean 4 lemmas and reproducible CPU experiments.",
-    "x": 421,
-    "y": 218
+    "x": 105,
+    "y": 96
   },
   {
     "name": "sharded-nucleus-sampling",
@@ -215,8 +360,8 @@
     "stars": 0,
     "pushed": "2026-12-30T10:26:51Z",
     "description": "How many rollouts can binary GRPO save while preserving the expected update? Sharp bounds under variance constraints, finite certificates and partial Lean proofs.",
-    "x": 32,
-    "y": 68
+    "x": 260,
+    "y": 27
   },
   {
     "name": "robust-latest-read",
@@ -225,8 +370,8 @@
     "stars": 0,
     "pushed": "2026-12-30T10:26:50Z",
     "description": "Sharp capacity bounds for one- and two-round softmax retrieval under bounded logits and adversarial output noise, with Lean proofs and CPU experiments.",
-    "x": 358,
-    "y": 105
+    "x": 337,
+    "y": 272
   },
   {
     "name": "short-menu-attention",
@@ -235,8 +380,8 @@
     "stars": 0,
     "pushed": "2026-12-30T10:26:49Z",
     "description": "Sharp bounds for top-k coverage in finite Luce mixtures from short-menu tests, with Lean proofs and CPU replays.",
-    "x": 522,
-    "y": 84
+    "x": 502,
+    "y": 166
   },
   {
     "name": "mf01-five-products",
@@ -245,8 +390,8 @@
     "stars": 0,
     "pushed": "2026-12-30T10:26:46Z",
     "description": "Five-product Hermite contact for MF-01. Preprint, exact certificates and partial Lean 4 proofs. Formalization contributions welcome.",
-    "x": 613,
-    "y": 183
+    "x": 136,
+    "y": 192
   },
   {
     "name": "ridge-gains",
@@ -255,8 +400,8 @@
     "stars": 0,
     "pushed": "2026-12-30T10:26:45Z",
     "description": "Ridge gains from partial ReLU activations. Lean 4 proofs of the linear gap and safe screening rule, with a manuscript and reproducible experiments.",
-    "x": 436,
-    "y": 170
+    "x": 344,
+    "y": 133
   },
   {
     "name": "selective-recompute",
@@ -275,8 +420,8 @@
     "stars": 0,
     "pushed": "2026-12-30T10:26:39Z",
     "description": "Unbiased candidate selection with finite labels and shared randomness. Theory, partial Lean proofs, and speculative decoding experiments.",
-    "x": 608,
-    "y": 70
+    "x": 302,
+    "y": 170
   },
   {
     "name": "shared-softmax-kl",
@@ -285,8 +430,8 @@
     "stars": 0,
     "pushed": "2026-12-30T10:25:54Z",
     "description": "When does splitting a softmax help? Forward KL, moment criteria, Gaussian critical windows, Lean proofs and calibration experiments on SmolLM2 and Qwen2.5.",
-    "x": 474,
-    "y": 149
+    "x": 462,
+    "y": 139
   },
   {
     "name": "kerr-shadow-geometry",
@@ -319,8 +464,8 @@
     "stars": 0,
     "pushed": "2026-12-30T10:15:02Z",
     "description": "How much can previous answers help when estimating a weighted mean? Minimax bounds for unbiased adaptive and fixed sampling under a hard query budget, with Lean proofs and exact certificates.",
-    "x": 31,
-    "y": 150
+    "x": 519,
+    "y": 227
   },
   {
     "name": "shared-witness-or-codes",
@@ -329,8 +474,8 @@
     "stars": 0,
     "pushed": "2026-12-30T10:14:44Z",
     "description": "Pairing information in set intersection with exact marginals. Noisy OR summaries, Lean 4 proofs and closed-list retrieval experiments.",
-    "x": 120,
-    "y": 198
+    "x": 590,
+    "y": 274
   },
   {
     "name": "robust-permutation-composition",
@@ -339,8 +484,8 @@
     "stars": 0,
     "pushed": "2026-12-30T10:14:23Z",
     "description": "Balanced endpoint queries for learning permutation compositions under adversarial label noise, with sample bounds, partial Lean proofs and reproducible tests.",
-    "x": 179,
-    "y": 101
+    "x": 103,
+    "y": 217
   },
   {
     "name": "plan-checks",
@@ -349,8 +494,8 @@
     "stars": 0,
     "pushed": "2026-12-30T10:14:09Z",
     "description": "Query complexity of learning shortest parallel schedules from batched serial trials, with Lean proofs and reproducible simulations.",
-    "x": 320,
-    "y": 150
+    "x": 436,
+    "y": 258
   },
   {
     "name": "parallel-sampling-shared-choices",
@@ -359,8 +504,8 @@
     "stars": 0,
     "pushed": "2026-12-30T10:14:06Z",
     "description": "Sharp forward KL bounds for adaptive parallel sampling with finite shared mixtures and local random bits.",
-    "x": 533,
-    "y": 133
+    "x": 537,
+    "y": 75
   },
   {
     "name": "moe-placement-regret",
@@ -423,8 +568,8 @@
     "stars": 0,
     "pushed": "2026-12-29T21:00:43Z",
     "description": "Sharp readout counts for doubly stochastic residual mixing, finite Sinkhorn counterexamples and Lean 4 proofs.",
-    "x": 466,
-    "y": 258
+    "x": 227,
+    "y": 74
   },
   {
     "name": "adam-restart-precision",
@@ -453,8 +598,8 @@
     "stars": 0,
     "pushed": "2026-12-29T18:29:18Z",
     "description": "Audit cross-tokenizer distillation spans, masks and gradients with multilingual regression cases and Lean proofs.",
-    "x": 174,
-    "y": 195
+    "x": 324,
+    "y": 220
   },
   {
     "name": "grouped-moe-sign-feedback",
@@ -463,8 +608,8 @@
     "stars": 0,
     "pushed": "2026-12-29T17:06:08Z",
     "description": "When sign feedback worsens group-limited MoE routing, with Lean proofs, exact counterexamples and replay on public router scores.",
-    "x": 153,
-    "y": 151
+    "x": 477,
+    "y": 259
   },
   {
     "name": "isco-pressure-bounds",
@@ -473,8 +618,8 @@
     "stars": 0,
     "pushed": "2026-12-27T08:04:19Z",
     "description": "Pressure conditions and counterexamples for ISCO radius bounds around static spherical black holes, with Lean 4 proofs and reproducible interval checks.",
-    "x": 473,
-    "y": 197
+    "x": 47,
+    "y": 30
   },
   {
     "name": "puzzle-distance-complexity",
@@ -483,8 +628,8 @@
     "stars": 0,
     "pushed": "2026-12-26T16:51:47Z",
     "description": "Sliding tiles and Loopover: shortest solutions, optimality and worst-case distance. Bilingual preprints and Lean proofs.",
-    "x": 292,
-    "y": 206
+    "x": 326,
+    "y": 93
   },
   {
     "name": "loopover-5x5",
@@ -493,8 +638,8 @@
     "stars": 1,
     "pushed": "2026-12-25T15:07:27Z",
     "description": "The 5×5 Loopover transpose takes 27 unit slides. A computer-assisted lower bound on the diameter, with a preprint, Lean 4 proofs and two C++ searches.",
-    "x": 133,
-    "y": 259
+    "x": 38,
+    "y": 245
   },
   {
     "name": "softmax-branch-survival",
@@ -503,8 +648,8 @@
     "stars": 0,
     "pushed": "2026-12-23T17:43:30Z",
     "description": "Sharp worst-case thresholds for retaining alternatives with Softmax, Lean proofs, and reproducible tests of late queries in two Transformers.",
-    "x": 611,
-    "y": 236
+    "x": 26,
+    "y": 173
   },
   {
     "name": "matmul-4x4-rank-41",

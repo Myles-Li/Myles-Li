@@ -2,16 +2,28 @@
 
 [中文](README.zh.md) · [Explore Libra](https://myles-li.github.io/Myles-Li/atlas.html) · [AI research](https://github.com/Myles-AI-Research) · [Mathematics & puzzles](https://github.com/Myles-Math-Research) · [Physics](https://github.com/Myles-Physics-Research)
 
-[![281 · 2026-11-06 – 2026-12-31](libra.svg)](https://myles-li.github.io/Myles-Li/atlas.html)
+[![294 · 2026-11-06 – 2026-12-31](libra.svg)](https://myles-li.github.io/Myles-Li/atlas.html)
 
 The brightest stars in Libra show my pinned projects in GitHub order. Each ray shows a day with contributions in the last eight weeks. Taller rays mean more contributions. Gold marks the first and last days to reach the peak.
 
 Stars and languages cover my public projects across my personal account and the AI, mathematics and physics organizations. Forks and profile repositories are excluded. Contributions come from my public GitHub calendar. Projects are sorted by latest push, in UTC+9.
 
-Projects by primary language  ·  Lean 28  ·  Python 14  ·  TeX 7  ·  Java 1
+Projects by primary language  ·  Lean 40  ·  Python 14  ·  TeX 7  ·  Java 1
 
 | Project | Pin | Stars | Primary language | Last push |
 | --- | --- | ---: | --- | --- |
+| [quantum-clock-readout](https://github.com/Myles-Physics-Research/quantum-clock-readout) |  | 0 | Lean | 2026-12-31 22:17 |
+| [cyclic-flrw-past](https://github.com/Myles-Physics-Research/cyclic-flrw-past) |  | 0 | Lean | 2026-12-31 22:06 |
+| [remnant-ray-memory](https://github.com/Myles-Physics-Research/remnant-ray-memory) |  | 0 | Lean | 2026-12-31 22:04 |
+| [cmb-matched-circles](https://github.com/Myles-Physics-Research/cmb-matched-circles) |  | 0 | Lean | 2026-12-31 20:41 |
+| [bounce-spectrum-depth](https://github.com/Myles-Physics-Research/bounce-spectrum-depth) |  | 0 | Lean | 2026-12-31 20:40 |
+| [milne-signal-dimension](https://github.com/Myles-Physics-Research/milne-signal-dimension) |  | 0 | Lean | 2026-12-31 20:39 |
+| [golden-dispersion](https://github.com/Myles-Math-Research/golden-dispersion) |  | 0 | Lean | 2026-12-31 19:26 |
+| [buffon-wire](https://github.com/Myles-Math-Research/buffon-wire) |  | 0 | Lean | 2026-12-31 19:16 |
+| [block-overhang](https://github.com/Myles-Math-Research/block-overhang) |  | 0 | Lean | 2026-12-31 19:12 |
+| [floating-hexagon-period](https://github.com/Myles-Math-Research/floating-hexagon-period) |  | 0 | Lean | 2026-12-31 19:08 |
+| [softmax-robustness](https://github.com/Myles-AI-Research/softmax-robustness) |  | 0 | Lean | 2026-12-31 19:05 |
+| [shifted-rational-runners](https://github.com/Myles-Math-Research/shifted-rational-runners) |  | 0 | Lean | 2026-12-31 18:59 |
 | [four-state-tree-reconstruction](https://github.com/Myles-Math-Research/four-state-tree-reconstruction) |  | 0 | Lean | 2026-12-31 18:43 |
 | [weak-epsilon-nets](https://github.com/Myles-Math-Research/weak-epsilon-nets) |  | 0 | Lean | 2026-12-31 16:32 |
 | [rational-distance-space-curves](https://github.com/Myles-Math-Research/rational-distance-space-curves) |  | 0 | Lean | 2026-12-31 16:28 |
