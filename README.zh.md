@@ -2,16 +2,17 @@
 
 [English](README.md) · [探索天秤座](https://myles-li.github.io/Myles-Li/atlas.html?lang=zh) · [AI 研究](https://github.com/Myles-AI-Research/.github/blob/main/profile/README.zh.md) · [数学与组合谜题](https://github.com/Myles-Math-Research/.github/blob/main/profile/README.zh.md) · [理论物理](https://github.com/Myles-Physics-Research/.github/blob/main/profile/README.zh.md)
 
-[![280 · 2026-11-06 – 2026-12-31](libra-zh.svg)](https://myles-li.github.io/Myles-Li/atlas.html?lang=zh)
+[![281 · 2026-11-06 – 2026-12-31](libra-zh.svg)](https://myles-li.github.io/Myles-Li/atlas.html?lang=zh)
 
 天秤座的亮星按 GitHub 置顶顺序分配。下方每条光线代表近八周内有贡献的一天，越高代表贡献越多。金色标出贡献数达到峰值的首日和末日。
 
 星标和主要语言统计涵盖个人账号及 AI、数学、物理三个组织的公开项目，排除 fork 和主页仓库。贡献数据取自 GitHub 公开日历。项目按最近推送时间排列，时区为 UTC+9。
 
-按主要语言统计项目数  ·  Lean 27  ·  Python 14  ·  TeX 7  ·  Java 1
+按主要语言统计项目数  ·  Lean 28  ·  Python 14  ·  TeX 7  ·  Java 1
 
 | 项目 | 置顶星位 | 星标 | 主要语言 | 最近推送 |
 | --- | --- | ---: | --- | --- |
+| [four-state-tree-reconstruction](https://github.com/Myles-Math-Research/four-state-tree-reconstruction) |  | 0 | Lean | 2026-12-31 18:43 |
 | [weak-epsilon-nets](https://github.com/Myles-Math-Research/weak-epsilon-nets) |  | 0 | Lean | 2026-12-31 16:32 |
 | [rational-distance-space-curves](https://github.com/Myles-Math-Research/rational-distance-space-curves) |  | 0 | Lean | 2026-12-31 16:28 |
 | [individual-degree-sum-product](https://github.com/Myles-Math-Research/individual-degree-sum-product) |  | 0 | Lean | 2026-12-31 15:45 |

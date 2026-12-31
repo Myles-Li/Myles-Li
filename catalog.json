@@ -1,5 +1,17 @@
 [
   {
+    "name": "four-state-tree-reconstruction",
+    "full_name": "Myles-Math-Research/four-state-tree-reconstruction",
+    "language": "Lean",
+    "stars": 0,
+    "pushed": "2026-12-31T09:43:57Z",
+    "description": "Balanced one-bit reports preserve root information on four-state broadcast trees when direct votes fail and full observations succeed.",
+    "x": 411,
+    "y": 62,
+    "pdf": "paper/paper.pdf",
+    "lean": "lean/Results.lean"
+  },
+  {
     "name": "weak-epsilon-nets",
     "full_name": "Myles-Math-Research/weak-epsilon-nets",
     "language": "Lean",
@@ -121,8 +133,8 @@
     "stars": 0,
     "pushed": "2026-12-30T10:27:08Z",
     "description": "Static LoRA merging under per-task error limits. Sharp rank bounds, decision guarantees for additive classifiers, CPU certificates and partial Lean 4 proofs.",
-    "x": 373,
-    "y": 71
+    "x": 193,
+    "y": 275
   },
   {
     "name": "first-symbol-memory",
@@ -161,8 +173,8 @@
     "stars": 0,
     "pushed": "2026-12-30T10:27:01Z",
     "description": "Minimax pair-audit bounds for counting sources from noisy links, with Lean proofs of the adaptive testing reduction and reproducible text experiments.",
-    "x": 611,
-    "y": 263
+    "x": 572,
+    "y": 88
   },
   {
     "name": "single-score-memory",
@@ -171,8 +183,8 @@
     "stars": 0,
     "pushed": "2026-12-30T10:26:57Z",
     "description": "Sharp capacity bounds for additive associative memory with noisy queries, Lean proofs and reproducible edit tests.",
-    "x": 387,
-    "y": 27
+    "x": 237,
+    "y": 59
   },
   {
     "name": "query-replay",
@@ -213,8 +225,8 @@
     "stars": 0,
     "pushed": "2026-12-30T10:26:50Z",
     "description": "Sharp capacity bounds for one- and two-round softmax retrieval under bounded logits and adversarial output noise, with Lean proofs and CPU experiments.",
-    "x": 182,
-    "y": 96
+    "x": 358,
+    "y": 105
   },
   {
     "name": "short-menu-attention",
@@ -317,8 +329,8 @@
     "stars": 0,
     "pushed": "2026-12-30T10:14:44Z",
     "description": "Pairing information in set intersection with exact marginals. Noisy OR summaries, Lean 4 proofs and closed-list retrieval experiments.",
-    "x": 329,
-    "y": 91
+    "x": 120,
+    "y": 198
   },
   {
     "name": "robust-permutation-composition",
@@ -327,8 +339,8 @@
     "stars": 0,
     "pushed": "2026-12-30T10:14:23Z",
     "description": "Balanced endpoint queries for learning permutation compositions under adversarial label noise, with sample bounds, partial Lean proofs and reproducible tests.",
-    "x": 180,
-    "y": 256
+    "x": 179,
+    "y": 101
   },
   {
     "name": "plan-checks",
@@ -491,8 +503,8 @@
     "stars": 0,
     "pushed": "2026-12-23T17:43:30Z",
     "description": "Sharp worst-case thresholds for retaining alternatives with Softmax, Lean proofs, and reproducible tests of late queries in two Transformers.",
-    "x": 432,
-    "y": 69
+    "x": 611,
+    "y": 236
   },
   {
     "name": "matmul-4x4-rank-41",

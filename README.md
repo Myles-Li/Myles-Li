@@ -2,16 +2,17 @@
 
 [中文](README.zh.md) · [Explore Libra](https://myles-li.github.io/Myles-Li/atlas.html) · [AI research](https://github.com/Myles-AI-Research) · [Mathematics & puzzles](https://github.com/Myles-Math-Research) · [Physics](https://github.com/Myles-Physics-Research)
 
-[![280 · 2026-11-06 – 2026-12-31](libra.svg)](https://myles-li.github.io/Myles-Li/atlas.html)
+[![281 · 2026-11-06 – 2026-12-31](libra.svg)](https://myles-li.github.io/Myles-Li/atlas.html)
 
 The brightest stars in Libra show my pinned projects in GitHub order. Each ray shows a day with contributions in the last eight weeks. Taller rays mean more contributions. Gold marks the first and last days to reach the peak.
 
 Stars and languages cover my public projects across my personal account and the AI, mathematics and physics organizations. Forks and profile repositories are excluded. Contributions come from my public GitHub calendar. Projects are sorted by latest push, in UTC+9.
 
-Projects by primary language  ·  Lean 27  ·  Python 14  ·  TeX 7  ·  Java 1
+Projects by primary language  ·  Lean 28  ·  Python 14  ·  TeX 7  ·  Java 1
 
 | Project | Pin | Stars | Primary language | Last push |
 | --- | --- | ---: | --- | --- |
+| [four-state-tree-reconstruction](https://github.com/Myles-Math-Research/four-state-tree-reconstruction) |  | 0 | Lean | 2026-12-31 18:43 |
 | [weak-epsilon-nets](https://github.com/Myles-Math-Research/weak-epsilon-nets) |  | 0 | Lean | 2026-12-31 16:32 |
 | [rational-distance-space-curves](https://github.com/Myles-Math-Research/rational-distance-space-curves) |  | 0 | Lean | 2026-12-31 16:28 |
 | [individual-degree-sum-product](https://github.com/Myles-Math-Research/individual-degree-sum-product) |  | 0 | Lean | 2026-12-31 15:45 |
