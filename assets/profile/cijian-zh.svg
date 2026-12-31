@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" id="night" width="100%" height="78" role="img">
-<title>词间 · Cijian. 安卓上的悬浮日语词卡，离线可用。</title>
+<title>词间 · Cijian. 在安卓上用悬浮词卡背日语单词、听例句。</title>
 <style>:root {
   --ink: #1f2328;
   --body: #273342;
@@ -112,6 +112,6 @@ foreignObject > div {
 @media (max-width:65px) { .demo[lang="en"] { font-size:14px } }
 </style>
 <foreignObject width="100%" height="100%">
-<div xmlns="http://www.w3.org/1999/xhtml" lang="zh" class="app"><div><b>词间 · Cijian</b><span class="full">安卓上的悬浮日语词卡，离线可用。</span><span class="shorter"><i>安卓悬浮日语词卡，</i><i>离线可用。</i></span></div></div>
+<div xmlns="http://www.w3.org/1999/xhtml" lang="zh" class="app"><div><b>词间 · Cijian</b><span class="full">在安卓上用悬浮词卡背日语单词、听例句。</span><span class="shorter"><i>安卓悬浮日语词卡，</i><i>能听发音和例句。</i></span></div></div>
 </foreignObject>
 </svg>

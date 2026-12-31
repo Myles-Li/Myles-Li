@@ -210,16 +210,18 @@ def profile(lang):
     nav = label('hole', lang, viewer, live, *t((168, 6, 137), (94, 11, 56)))
     nav += label('lang', lang, t('./README.zh.md', GIT), switch, *t((59, 12, 28), (82, 13, 44)))
 
-    demo = t('47-second demo','47 秒演示')
-    app = t('Offline Japanese flashcards that float over Android apps.',
-            '安卓上的悬浮日语词卡，离线可用。')
+    # The demo page owns the recording length. The video changes between releases.
+    demo = t('Watch demo', '观看演示')
+    app = t('Study Japanese on Android with floating flashcards that read examples aloud.',
+            '在安卓上用悬浮词卡背日语单词、听例句。')
     app_name = t('Cijian · 词间','词间 · Cijian')
-    description = t(f'<span>{app}</span>', f'<span class="full">{app}</span>'
-                    '<span class="shorter"><i>安卓悬浮日语词卡，</i><i>离线可用。</i></span>')
+    compact = t('Floating Japanese flashcards with audio on Android.',
+                '<i>安卓悬浮日语词卡，</i><i>能听发音和例句。</i>')
+    description = f'<span class="full">{app}</span><span class="shorter">{compact}</span>'
     cijian = link('cijian',GIT+'/Cijian','app',75,78,app_name+'. '+app,
                   f'<div><b>{app_name}</b>{description}</div>')
     cijian += link('demo','https://myles-li.github.io/Cijian/','demo',25,78,demo,
-                   words(demo,t('47s demo','47 秒演示')) +
+                   words(demo,t('Demo', '观看演示')) +
                    f'<span class="tiny">{t("Demo","演示")}</span>'
                    f'<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10">{arrow_path(1, 9)}</svg>')
 

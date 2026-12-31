@@ -19,6 +19,15 @@ for (const lang of ['en', 'zh']) {
   assert(md.includes('<a href="' + destination + '">'))
   assert(md.includes('<a href="https://github.com/Myles-Math-Research/matmul-4x4-rank-41">'))
   assert(md.includes('atlas.html' + (lang === 'en' ? '' : '?lang=zh') + '#projects'))
+  const demo = readFileSync(join(root, 'assets', 'profile', 'demo-' + lang + '.svg'), 'utf8')
+  const demoLabel = lang === 'en' ? 'Watch demo' : '观看演示'
+  const link = md.split('<a href="https://myles-li.github.io/Cijian/">')[1]?.split('</a>')[0]
+  assert(link && link.includes('demo-' + lang + '.svg') && link.includes('alt="' + demoLabel + '"'))
+  assert(demo.includes('<title>' + demoLabel + '</title>'))
+  // The same page can replace its recording without a profile release.
+  for (const [, label] of demo.matchAll(/<span[^>]*>([^<]+)<\/span>/g)) {
+    assert.doesNotMatch(label, /\d[\d.]*[\s-]*(?:s\b|seconds?\b|秒)/i)
+  }
   assert.equal((index.match(/<details>/g) || []).length, topics.length)
   assert.equal((index.match(/^- /gm) || []).length, research.length)
   for (const [repo,item] of research) {

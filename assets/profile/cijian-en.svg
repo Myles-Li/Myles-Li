@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" id="night" width="100%" height="78" role="img">
-<title>Cijian · 词间. Offline Japanese flashcards that float over Android apps.</title>
+<title>Cijian · 词间. Study Japanese on Android with floating flashcards that read examples aloud.</title>
 <style>:root {
   --ink: #1f2328;
   --body: #273342;
@@ -112,6 +112,6 @@ foreignObject > div {
 @media (max-width:65px) { .demo[lang="en"] { font-size:14px } }
 </style>
 <foreignObject width="100%" height="100%">
-<div xmlns="http://www.w3.org/1999/xhtml" lang="en" class="app"><div><b>Cijian · 词间</b><span>Offline Japanese flashcards that float over Android apps.</span></div></div>
+<div xmlns="http://www.w3.org/1999/xhtml" lang="en" class="app"><div><b>Cijian · 词间</b><span class="full">Study Japanese on Android with floating flashcards that read examples aloud.</span><span class="shorter">Floating Japanese flashcards with audio on Android.</span></div></div>
 </foreignObject>
 </svg>
