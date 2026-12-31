@@ -2,16 +2,22 @@
 
 [English](README.md) · [探索天秤座](https://myles-li.github.io/Myles-Li/atlas.html?lang=zh) · [AI 研究](https://github.com/Myles-AI-Research/.github/blob/main/profile/README.zh.md) · [数学与组合谜题](https://github.com/Myles-Math-Research/.github/blob/main/profile/README.zh.md) · [理论物理](https://github.com/Myles-Physics-Research/.github/blob/main/profile/README.zh.md)
 
-[![297 · 2026-11-06 – 2026-12-31](libra-zh.svg)](https://myles-li.github.io/Myles-Li/atlas.html?lang=zh)
+[![300 · 2026-11-06 – 2026-12-31](libra-zh.svg)](https://myles-li.github.io/Myles-Li/atlas.html?lang=zh)
 
 天秤座的亮星按 GitHub 置顶顺序分配。下方每条光线代表近八周内有贡献的一天，越高代表贡献越多。金色标出贡献数达到峰值的首日和末日。
 
 星标和主要语言统计涵盖个人账号及 AI、数学、物理三个组织的公开项目，排除 fork 和主页仓库。贡献数据取自 GitHub 公开日历。项目按最近推送时间排列，时区为 UTC+9。
 
-按主要语言统计项目数  ·  Lean 40  ·  Python 14  ·  TeX 7  ·  Java 1
+按主要语言统计项目数  ·  Lean 46  ·  Python 14  ·  TeX 7  ·  Java 1
 
 | 项目 | 置顶星位 | 星标 | 主要语言 | 最近推送 |
 | --- | --- | ---: | --- | --- |
+| [gaussian-four-moment-fibers](https://github.com/Myles-Math-Research/gaussian-four-moment-fibers) |  | 0 | Lean | 2027-01-01 01:54 |
+| [plucker-monomial-points](https://github.com/Myles-Math-Research/plucker-monomial-points) |  | 0 | Lean | 2027-01-01 01:48 |
+| [dirichlet-ball-saddles](https://github.com/Myles-Math-Research/dirichlet-ball-saddles) |  | 0 | Lean | 2027-01-01 01:32 |
+| [bounded-tree-percolation](https://github.com/Myles-Math-Research/bounded-tree-percolation) |  | 0 | Lean | 2027-01-01 00:17 |
+| [proportional-rank-selection](https://github.com/Myles-Math-Research/proportional-rank-selection) |  | 0 | Lean | 2027-01-01 00:13 |
+| [rendezvous-deadline](https://github.com/Myles-Math-Research/rendezvous-deadline) |  | 0 | Lean | 2026-12-31 23:58 |
 | [Cijian](https://github.com/Myles-Li/Cijian) |  | 2 | Java | 2026-12-31 23:23 |
 | [quantum-clock-readout](https://github.com/Myles-Physics-Research/quantum-clock-readout) |  | 0 | Lean | 2026-12-31 22:17 |
 | [cyclic-flrw-past](https://github.com/Myles-Physics-Research/cyclic-flrw-past) |  | 0 | Lean | 2026-12-31 22:06 |

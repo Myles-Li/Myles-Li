@@ -2,16 +2,22 @@
 
 [中文](README.zh.md) · [Explore Libra](https://myles-li.github.io/Myles-Li/atlas.html) · [AI research](https://github.com/Myles-AI-Research) · [Mathematics & puzzles](https://github.com/Myles-Math-Research) · [Physics](https://github.com/Myles-Physics-Research)
 
-[![297 · 2026-11-06 – 2026-12-31](libra.svg)](https://myles-li.github.io/Myles-Li/atlas.html)
+[![300 · 2026-11-06 – 2026-12-31](libra.svg)](https://myles-li.github.io/Myles-Li/atlas.html)
 
 The brightest stars in Libra show my pinned projects in GitHub order. Each ray shows a day with contributions in the last eight weeks. Taller rays mean more contributions. Gold marks the first and last days to reach the peak.
 
 Stars and languages cover my public projects across my personal account and the AI, mathematics and physics organizations. Forks and profile repositories are excluded. Contributions come from my public GitHub calendar. Projects are sorted by latest push, in UTC+9.
 
-Projects by primary language  ·  Lean 40  ·  Python 14  ·  TeX 7  ·  Java 1
+Projects by primary language  ·  Lean 46  ·  Python 14  ·  TeX 7  ·  Java 1
 
 | Project | Pin | Stars | Primary language | Last push |
 | --- | --- | ---: | --- | --- |
+| [gaussian-four-moment-fibers](https://github.com/Myles-Math-Research/gaussian-four-moment-fibers) |  | 0 | Lean | 2027-01-01 01:54 |
+| [plucker-monomial-points](https://github.com/Myles-Math-Research/plucker-monomial-points) |  | 0 | Lean | 2027-01-01 01:48 |
+| [dirichlet-ball-saddles](https://github.com/Myles-Math-Research/dirichlet-ball-saddles) |  | 0 | Lean | 2027-01-01 01:32 |
+| [bounded-tree-percolation](https://github.com/Myles-Math-Research/bounded-tree-percolation) |  | 0 | Lean | 2027-01-01 00:17 |
+| [proportional-rank-selection](https://github.com/Myles-Math-Research/proportional-rank-selection) |  | 0 | Lean | 2027-01-01 00:13 |
+| [rendezvous-deadline](https://github.com/Myles-Math-Research/rendezvous-deadline) |  | 0 | Lean | 2026-12-31 23:58 |
 | [Cijian](https://github.com/Myles-Li/Cijian) |  | 2 | Java | 2026-12-31 23:23 |
 | [quantum-clock-readout](https://github.com/Myles-Physics-Research/quantum-clock-readout) |  | 0 | Lean | 2026-12-31 22:17 |
 | [cyclic-flrw-past](https://github.com/Myles-Physics-Research/cyclic-flrw-past) |  | 0 | Lean | 2026-12-31 22:06 |
