@@ -44,7 +44,7 @@ for (const lang of ['en', 'zh']) {
       assert(readFileSync(join(root, file)).length, file)
     }
   }
-  let fieldWidth = 0, wideWidth = 0
+  let fieldWidth = 0, wideWidth = 0, stackWidth = 0
   for (const name of ['AI','Math','Physics','CS']) {
     const dst = destination.replace('Myles-AI-', 'Myles-' + name + '-')
     const src = 'field-' + name.toLowerCase() + '-' + lang + '.svg'
@@ -55,7 +55,14 @@ for (const lang of ['en', 'zh']) {
     assets.push({file:src, svg, width})
     fieldWidth += width
     const link = md.split('<a href="' + dst + '">').map(x=>x.split('</a>')[0]).find(x=>x.includes(src))
-    assert(link && link.includes(src+'#night') && link.includes('width="'+width+'" src="./assets/profile/'+src+'"'))
+    assert(link && link.includes(src+'#night') && link.includes('width="'+width+'" srcset="./assets/profile/'+src+'"'))
+    const stack = src.replace('-'+lang+'.svg', '-stack-'+lang+'.svg')
+    const phone = readFileSync(join(root, 'assets','profile',stack),'utf8')
+    const narrow = Number(phone.match(/width="([0-9]+)"/)[1])
+    assert(phone.includes('data:image/png;base64,'+icon) && phone.includes('font-size="15"'))
+    assert(link.includes(stack+'#night') && link.includes('width="'+narrow+'" src="./assets/profile/'+stack+'"'))
+    assets.push({file:stack, svg:phone, width:narrow})
+    stackWidth += narrow
     const wide = src.replace('-'+lang+'.svg', '-wide-'+lang+'.svg')
     const desktop = readFileSync(join(root, 'assets','profile',wide),'utf8')
     const longer = Number(desktop.match(/width="([0-9]+)"/)[1])
@@ -64,7 +71,7 @@ for (const lang of ['en', 'zh']) {
     assets.push({file:wide, svg:desktop, width:longer})
     wideWidth += longer
   }
-  assert(fieldWidth <= 268 && wideWidth > fieldWidth && wideWidth <= 340)
+  assert(stackWidth <= 220 && fieldWidth <= 268 && wideWidth > fieldWidth && wideWidth <= 340)
   const tags = [...(md+'\n'+index).matchAll(/<img[^>]*width="(\d+)" src="\.\/assets\/profile\/([a-z]+-link-(?:en|zh)\.svg)" alt="([^"]+)"/g)]
   assert.equal(tags.length, 8)
   for (const [, width, file, label] of tags) {
@@ -97,13 +104,14 @@ async function test(engine) {
             const pixels = ctx.getImageData(0, 0, w, h).data
             if (file.startsWith('field-')) {
               // A decoded SVG can still lose its nested icon or clip the first letter.
-              const labelStart = file.includes('-wide-') ? 38 : 30
+              const stacked = file.includes('-stack-')
+              const labelStart = stacked ? 5 : file.includes('-wide-') ? 38 : 30
               let iconPixels = 0, glyphs = 0, left = w, right = -1
               for (let y=0; y<h; y++) {
                 for (let x=0; x<w; x++) {
                   const k = 4*(y*w+x)
                   if (pixels[k+3] < 64) continue
-                  if (x < (labelStart-3)*scale) iconPixels++
+                  if (stacked ? y < 29*scale : x < (labelStart-3)*scale) iconPixels++
                   else {
                     glyphs++
                     left = Math.min(left, x)

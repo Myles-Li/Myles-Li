@@ -179,23 +179,30 @@ def field_links(lang):
             alt = '计算机科学研究项目' if zh else 'Computer science research'
         url = f'https://github.com/Myles-{org}-Research'+suffix
         sources = []
-        # The compact version is also the fallback for apps that ignore media queries.
-        for wide in (True, False):
-            left = 11 if wide else 3
-            width = advance + 30 + 2*left
-            doc = f"""<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="night" lang="{lang}" width="{width}" height="40" viewBox="0 0 {width} 40" role="img">
+        # GitHub's profile card can leave just 223px at a 320px viewport.
+        # Stack each label below its icon there and in apps without media queries.
+        for style, minimum in [('-wide', 440), ('', 368), ('-stack', None)]:
+            if minimum:
+                left, top = (11 if style == '-wide' else 3), 9
+                width, height = advance + 30 + 2*left, 40
+                x, baseline = left+27, 25.3
+            else:
+                width, height = (60 if advance > 40 else 52), 54
+                left, top = (width-22)//2, 4
+                x, baseline = (width-advance)/2, 46
+            doc = f"""<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="night" lang="{lang}" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img">
 <title>{alt}</title>
 <style>{THEME}{LABELS}</style>
-<defs><clipPath id="bounds"><rect x="{left}" y="9" width="22" height="22" rx="5"/></clipPath></defs>
-<image x="{left}" y="9" width="22" height="22" clip-path="url(#bounds)" xlink:href="data:image/png;base64,{mark}"/>
-<text x="{left+27}" y="25.3" font-size="15" textLength="{advance}" lengthAdjust="spacingAndGlyphs">{text}</text>
+<defs><clipPath id="bounds"><rect x="{left}" y="{top}" width="22" height="22" rx="5"/></clipPath></defs>
+<image x="{left}" y="{top}" width="22" height="22" clip-path="url(#bounds)" xlink:href="data:image/png;base64,{mark}"/>
+<text x="{x}" y="{baseline}" font-size="15" textLength="{advance}" lengthAdjust="spacingAndGlyphs">{text}</text>
 </svg>
 """
-            src = write_svg('field-'+org.lower()+('-wide' if wide else ''), lang, doc)
-            if wide:
+            src = write_svg('field-'+org.lower()+style, lang, doc)
+            if minimum:
                 sources.extend([
-                    f'<source media="(min-width: 420px) and (prefers-color-scheme: dark)" width="{width}" srcset="{src}#night">',
-                    f'<source media="(min-width: 420px)" width="{width}" srcset="{src}">'])
+                    f'<source media="(min-width: {minimum}px) and (prefers-color-scheme: dark)" width="{width}" srcset="{src}#night">',
+                    f'<source media="(min-width: {minimum}px)" width="{width}" srcset="{src}">'])
             else:
                 sources.extend([night_source(src, width), f'<img width="{width}" src="{src}" alt="{alt}">'])
         links.append(f'<a href="{url}"><picture>{"".join(sources)}</picture></a>')
