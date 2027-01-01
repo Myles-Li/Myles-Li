@@ -45,7 +45,10 @@ for (const lang of ['en', 'zh']) {
     }
   }
   let fieldWidth = 0, wideWidth = 0, stackWidth = 0
-  for (const name of ['AI','Math','Physics','CS']) {
+  const fields = ['AI','CS','Math','Physics']
+  const nav = md.split('\n').find(line => line.includes('field-ai-wide-'))
+  assert.deepEqual([...nav.matchAll(/href="https:\/\/github\.com\/Myles-(\w+)-Research/g)].map(m => m[1]), fields)
+  for (const name of fields) {
     const dst = destination.replace('Myles-AI-', 'Myles-' + name + '-')
     const src = 'field-' + name.toLowerCase() + '-' + lang + '.svg'
     const icon = readFileSync(join(root, 'art', 'field-icons', name + '.png')).toString('base64')

@@ -682,8 +682,9 @@ def index(projects, days, counts, zh):
     profile = '/.github/blob/main/profile/README.zh.md' if zh else ''
     nav = [other, '['+t('Explore Libra','探索天秤座')+f']({link})']
     for org, title in [(RESEARCH, t('AI research','AI 研究')),
-                       (MATH, t('Mathematics & puzzles','数学与组合谜题')), (PHYSICS, t('Physics','理论物理')),
-                       (CS, t('Computer science','计算机科学'))]:
+                       (CS, t('Computer science','计算机科学')),
+                       (MATH, t('Mathematics & puzzles','数学与组合谜题')),
+                       (PHYSICS, t('Physics','理论物理'))]:
         nav.append(f'[{title}](https://github.com/{org}{profile})')
     lines = ['# Myles · '+t('Project atlas','项目星图'),'',' · '.join(nav),'',
              f'[![{sum(counts)} · {days[0]} – {days[-1]}]({ill})]({link})','',

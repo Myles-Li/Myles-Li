@@ -168,9 +168,9 @@ def field_links(lang):
     zh = lang == 'zh'
     suffix = '/.github/blob/main/profile/README.zh.md' if zh else ''
     fields = [('AI', 'AI', 14),
+              ('CS', '计算机' if zh else 'CS', 45 if zh else 18),
               ('Math', '数学' if zh else 'Math', 30 if zh else 34),
-              ('Physics', '物理' if zh else 'Physics', 30 if zh else 49),
-              ('CS', '计算机' if zh else 'CS', 45 if zh else 18)]
+              ('Physics', '物理' if zh else 'Physics', 30 if zh else 49)]
     links = []
     for org, text, advance in fields:
         mark = b64encode((ART/'field-icons'/f'{org}.png').read_bytes()).decode('ascii')

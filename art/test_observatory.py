@@ -5,6 +5,7 @@ import gzip
 from io import BytesIO
 import json
 from pathlib import Path
+import re
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
@@ -123,8 +124,10 @@ class TransferTests(unittest.TestCase):
             for owner, name in extras.items():
                 self.assertIn(f'[{name}](https://github.com/{owner}/{name})', index)
             suffix = '/.github/blob/main/profile/README.zh.md' if zh else ''
-            for org in sky.ORG_TOPICS:
-                self.assertIn(f'](https://github.com/{org}{suffix})', index)
+            orgs = [sky.RESEARCH, sky.CS, sky.MATH, sky.PHYSICS]
+            self.assertCountEqual(orgs, sky.ORG_TOPICS)
+            urls = re.findall(r'\]\((https://github\.com/[^)]+)\)', index.splitlines()[2])
+            self.assertEqual(urls, [f'https://github.com/{org}{suffix}' for org in orgs])
 
     def test_incremental_math_physics_transfer_preserves_pins(self):
         moved = self.rows[sky.MATH]+self.rows[sky.PHYSICS]
