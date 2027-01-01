@@ -1,5 +1,33 @@
 [
   {
+    "name": "sparse-dot-product-io",
+    "full_name": "Myles-CS-Research/sparse-dot-product-io",
+    "language": "Lean",
+    "stars": 0,
+    "pushed": "2027-01-01T02:47:15Z",
+    "description": "Optimal scalar I/O for sparse dot products with a limit on active edges. Sharp writeback bounds, Lean 4 proofs and executable schedules.",
+    "x": 58,
+    "y": 227,
+    "en": "Sparse dot products with limited fast memory",
+    "pdf": "manuscript/paper.pdf",
+    "lean": "lean/SparseIO/Acceptance.lean",
+    "zh": "把没算完的点积写回慢存，能减少总读写量吗？"
+  },
+  {
+    "name": "dense-directed-shortest-paths",
+    "full_name": "Myles-CS-Research/dense-directed-shortest-paths",
+    "language": "Lean",
+    "stars": 0,
+    "pushed": "2027-01-01T02:37:55Z",
+    "description": "A tight instance-optimality lower bound for dense directed shortest paths under random list order, with Lean proofs and exact query experiments.",
+    "x": 467,
+    "y": 241,
+    "en": "Instance Optimality for Dense Directed Shortest Paths",
+    "pdf": "manuscript/paper.pdf",
+    "lean": "lean/Main.lean",
+    "zh": "稠密有向图上，寻找最短距离与验证答案的查询差距"
+  },
+  {
     "name": "two-checkpoint-replay",
     "full_name": "Myles-CS-Research/two-checkpoint-replay",
     "language": "Lean",
@@ -538,8 +566,8 @@
     "stars": 0,
     "pushed": "2026-12-30T10:26:45Z",
     "description": "Ridge gains from partial ReLU activations. Lean 4 proofs of the linear gap and safe screening rule, with a manuscript and reproducible experiments.",
-    "x": 442,
-    "y": 236
+    "x": 428,
+    "y": 229
   },
   {
     "name": "selective-recompute",
