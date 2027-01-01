@@ -312,11 +312,74 @@ class ProfileFileTests(unittest.TestCase):
         return f'<a href="{href}"><img src="icon.svg" height="30" alt="file"></a>'
 
     @staticmethod
-    def response(text, owner=sky.MATH):
+    def response(text, owner=sky.MATH, lang='en'):
         reply = BytesIO(text.encode() if isinstance(text, str) else text)
         reply.status = 200
-        reply.url = f'https://raw.githubusercontent.com/{owner}/.github/main/profile/README.md'
+        filename = 'README.zh.md' if lang == 'zh' else 'README.md'
+        reply.url = f'https://raw.githubusercontent.com/{owner}/.github/main/profile/{filename}'
         return reply
+
+    @staticmethod
+    def card(owner, name, label, picture=False, suffix=''):
+        icon = '<img src="open.svg">'
+        if picture:
+            icon = f'<picture><source media="(max-width: 389px)" srcset="small.svg">{icon}</picture>'
+        return f'{label}<br>\n<a href="https://github.com/{owner}/{name}{suffix}">{icon}</a>'
+
+    def test_bilingual_cards_for_every_org_with_manual_notes_taking_priority(self):
+        projects, replies = [], []
+        for owner in sky.ORG_TOPICS:
+            name = 'future-' + owner.split('-')[1].lower()
+            projects.append(self.project(owner, name))
+            for lang, title in [('en', 'Time &amp; space'), ('zh', '算法&ensp;·&ensp;时间与空间')]:
+                card = self.card(owner, name, title, picture=True)
+                pdf = self.link(name, 'paper.pdf' if lang == 'en' else 'other.pdf', owner)
+                card += pdf.replace('<img ', '<picture><img ').replace('></a>', '></picture></a>')
+                if owner == sky.RESEARCH:
+                    card += '\n' + self.card(owner, 'attention-visibility', title)
+                replies.append(self.response(f'{self.start}\n{card}\n{self.end}', owner, lang))
+        manual = self.project(sky.RESEARCH, 'attention-visibility')
+        with patch.object(sky, 'urlopen', side_effect=replies) as read, \
+                patch.object(sky, 'published_catalog') as previous:
+            sky.add_profile_files(projects + [manual])
+            previous.assert_not_called()
+        self.assertEqual([c.args[0].full_url for c in read.call_args_list], [r.url for r in replies])
+        self.assertEqual(manual, self.project(sky.RESEARCH, 'attention-visibility'))
+        for project in projects:
+            self.assertEqual(project['en'], 'Time & space')
+            self.assertEqual(project['zh'], '时间与空间')
+            self.assertEqual(project['pdf'], 'paper.pdf')
+
+    def test_translation_outage_keeps_titles_only_for_the_matching_public_project(self):
+        owner = sky.PHYSICS
+        old = [dict(self.project(owner, 'clock'), en='Old title', zh='旧的中文说明', lean='stale.lean', pin=2),
+               dict(self.project(sky.MATH, 'new'), zh='不同组织'),
+               dict(self.project(owner, 'gone'), zh='不再公开')]
+        blob = json.dumps({'content': base64.b64encode(json.dumps(old).encode()).decode()})
+        en = self.card(owner, 'clock', 'New title') + self.link('clock', 'clock.pdf', owner)
+        for bad in (TimeoutError(), '', self.card(owner, 'clock', 'English fallback'),
+                    self.card(owner, 'clock', '中文&lt;b&gt;'), self.card(sky.MATH, 'clock', '错误组织'),
+                    self.card(owner, 'clock', '标题甲') + '\n' + self.card(owner, 'clock', '标题乙')):
+            projects = [self.project(owner, name) for name in ('clock', 'new')]
+            zh = bad if isinstance(bad, Exception) else self.response(f'{self.start}\n{bad}\n{self.end}', owner, 'zh')
+            replies = [self.response(f'{self.start}\n{en}\n{self.end}', owner), zh]
+            with self.subTest(bad=bad), patch.object(sky, 'urlopen', side_effect=replies), \
+                    patch.object(sky, 'fetch', return_value=blob) as read:
+                sky.add_profile_files(projects)
+                read.assert_called_once_with('https://api.github.com/repos/Myles-Li/Myles-Li/contents/catalog.json?ref=orbits')
+                self.assertEqual(projects, [
+                    dict(self.project(owner, 'clock'), en='New title', zh='旧的中文说明', pdf='clock.pdf'),
+                    self.project(owner, 'new')])
+
+    def test_chinese_is_independent_of_english_and_previous_catalog(self):
+        card = self.card(sky.MATH, 'future', '有几种答案？', suffix='/blob/main/README.zh.md')
+        for history in (sky.URLError('offline'), 'not json', json.dumps({'content': 'e30='})):
+            project = self.project(sky.MATH, 'future')
+            zh = self.response(f'{self.start}\n{card}\n{self.end}', lang='zh')
+            with self.subTest(history=history), patch.object(sky, 'urlopen', side_effect=[TimeoutError(), zh]), \
+                    patch.object(sky, 'fetch', side_effect=[history]):
+                sky.add_profile_files([project])
+            self.assertEqual(project, dict(self.project(sky.MATH, 'future'), zh='有几种答案？'))
 
     def test_computer_science_links_use_the_cs_directory(self):
         project = self.project(sky.CS, 'future-algorithm')
@@ -350,12 +413,14 @@ class ProfileFileTests(unittest.TestCase):
         response = self.response(f'{outside}\r\n{self.start}\r\n  {links}\r\n{self.end}\r\n{outside}')
         with TemporaryDirectory() as folder, patch.object(sky, 'OUT', Path(folder)), \
                 patch.object(sky, 'pinned', return_value=[]), patch.object(sky, 'public_projects', return_value=projects), \
-                patch.object(sky, 'fetch', return_value=contribution_calendar()) as fetch, \
-                patch.object(sky, 'urlopen', side_effect=[sky.URLError('offline'), response]) as read:
+                patch.object(sky, 'fetch', return_value=contribution_calendar()), \
+                patch.object(sky, 'published_catalog', return_value=[]) as previous, \
+                patch.object(sky, 'urlopen', side_effect=[sky.URLError('offline'), TimeoutError(),
+                                                         response, self.response('', lang='zh')]) as read:
             sky.main()
-            self.assertEqual(read.call_count, 2)
-            self.assertEqual(read.call_args_list[1].args[0].full_url, response.url)
-            self.assertIsNone(read.call_args_list[1].args[0].get_header('Authorization'))
+            self.assertEqual(read.call_count, 4)
+            self.assertEqual(read.call_args_list[2].args[0].full_url, response.url)
+            self.assertTrue(all(c.args[0].get_header('Authorization') is None for c in read.call_args_list))
             raw = (sky.OUT/'catalog.json').read_bytes()
             physics, first, second, manual = json.loads(raw)
             self.assertEqual(physics['name'], 'future-physics')
@@ -365,7 +430,7 @@ class ProfileFileTests(unittest.TestCase):
             self.assertEqual(second['pdf'], 'B+C.PDF')
             self.assertNotIn('lean', second)
             self.assertNotIn('pdf', manual)
-            fetch.return_value = json.dumps({'content': base64.b64encode(raw).decode()})
+            previous.return_value = json.loads(raw)
             read.reset_mock()
             sky.main(if_pins_changed=True)
             read.assert_not_called()
@@ -388,9 +453,11 @@ class ProfileFileTests(unittest.TestCase):
             '<!-- projects:auto:topic-2:start -->', self.link('last', 'src/Last.lean', owner),
             '<!-- projects:auto:topic-2:end -->', manual,
             '<!-- projects:auto:empty:start -->', '<!-- projects:auto:empty:end -->'])
-        with patch.object(sky, 'urlopen', return_value=self.response(text, owner)) as read:
+        replies = [self.response(text, owner), self.response('', owner, 'zh')]
+        with patch.object(sky, 'urlopen', side_effect=replies) as read, \
+                patch.object(sky, 'published_catalog', return_value=[]):
             sky.add_profile_files(projects)
-            read.assert_called_once()
+            self.assertEqual(read.call_count, 2)
         self.assertEqual(projects, [
             dict(self.project(owner, 'first'), pdf='paper.pdf', lean='proof.lean'),
             dict(self.project(owner, 'other'), pdf='other.pdf'),
@@ -433,7 +500,8 @@ class ProfileFileTests(unittest.TestCase):
                       self.link(name, 'text.lean').replace('<img ', '<span ')])
         text = f"{self.start}\n{''.join(links)}\n{self.end}"
         project = self.project(sky.MATH, name)
-        with patch.object(sky, 'urlopen', return_value=self.response(text)):
+        with patch.object(sky, 'urlopen', side_effect=[self.response(text), self.response('', lang='zh')]), \
+                patch.object(sky, 'published_catalog', return_value=[]):
             sky.add_profile_files([project])
         self.assertEqual(project, self.project(sky.MATH, name))
 
@@ -445,7 +513,8 @@ class ProfileFileTests(unittest.TestCase):
                       self.response('text '+valid), self.response(b'\xff'+valid.encode()),
                       self.response(valid+'\n'+'a'*(512*1024)), TimeoutError()):
             project = self.project(sky.MATH, 'future-a')
-            with patch.object(sky, 'urlopen', side_effect=[reply]):
+            with patch.object(sky, 'urlopen', side_effect=[reply, TimeoutError()]), \
+                    patch.object(sky, 'published_catalog', return_value=[]):
                 sky.add_profile_files([project])
             self.assertNotIn('pdf', project)
 

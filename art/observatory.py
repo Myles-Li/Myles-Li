@@ -197,12 +197,16 @@ def pin_order(projects, *, qualified=False):
     return [full_name(p) if qualified else p['name'] for p in sorted(pins, key=lambda p: p['pin'])]
 
 
-def pins_unchanged(names, projects=None):
-    # Compare with the published branch via the API, not a cached image URL.
+def published_catalog():
+    """Read the last public snapshot from the branch, including its translations."""
     url = f'https://api.github.com/repos/{OWNER}/{OWNER}/contents/catalog.json?ref=orbits'
+    blob = json.loads(fetch(url))
+    return json.loads(base64.b64decode(blob['content']))
+
+
+def pins_unchanged(names, projects=None):
     try:
-        blob = json.loads(fetch(url))
-        previous = json.loads(base64.b64decode(blob['content']))
+        previous = published_catalog()
         # Transfers, replacements and field edits can leave the count unchanged.
         # Push dates and stars wait until :57.
         if projects is not None:
@@ -317,6 +321,13 @@ def profile_blocks(text):
     return blocks if None in seen else []
 
 
+def valid_title(title, lang):
+    """A directory can temporarily show an English fallback on its Chinese page."""
+    return (isinstance(title, str) and 0 < len(title) <= 220 and title.isprintable()
+            and not any(c in title for c in '<>')
+            and re.search(r'[\u3400-\u9fff]' if lang == 'zh' else r'[A-Za-z]', title) is not None)
+
+
 def profile_files(owner, lang='en'):
     """Read titles and verified file links from a generated public directory."""
     filename = 'README.zh.md' if lang == 'zh' else 'README.md'
@@ -331,23 +342,23 @@ def profile_files(owner, lang='en'):
     text = body.decode('utf-8-sig').replace('\r\n', '\n')
     blocks = profile_blocks(text)
 
-    # Match only generated image links. The atlas encodes each segment again,
-    # so keep decoded paths and reject ambiguous or noncanonical encodings.
-    links = re.compile(rf'<a href="https://github\.com/{re.escape(owner)}/([\w.-]+)/blob/main/'
-                       r'([^"\r\n]+)"><img [^<>\r\n]+></a>')
+    # Only accept a plain heading followed by the same organization's project
+    # button. Some buttons have a second, narrower icon for phone screens.
+    anchor = rf'<a href="https://github\.com/{re.escape(owner)}/([\w.-]+)'
+    button = r'">(?:<img [^<>\r\n]+>|<picture>(?:<source [^<>\r\n]+>)*<img [^<>\r\n]+></picture>)</a>'
+    cards = re.compile(r'^([^<>\r\n]{1,220})<br>\n' + anchor +
+                       r'(?:/blob/main/README\.zh\.md)?' + button, re.MULTILINE)
     candidates = {}
     body = '\n'.join(blocks)
-    if owner == CS:
-        # The CS cards put a plain heading immediately above the project button.
-        # Accept only that row from the matching organization. Ignore manual text.
-        cards = re.compile(rf'^([^<>\r\n]{{1,220}})<br>\n<a href="https://github\.com/{re.escape(owner)}/'
-                           r'([\w.-]+)(?:/blob/main/README\.zh\.md)?"><img ', re.MULTILINE)
-        for label, name in cards.findall(body):
-            title = unescape(label.split('&ensp;·&ensp;')[-1]).strip()
-            if title and title.isprintable() and not any(c in title for c in '<>'):
-                candidates.setdefault((name, lang), set()).add(title)
+    for label, name in cards.findall(body):
+        title = unescape(label.split('&ensp;·&ensp;')[-1]).strip()
+        if valid_title(title, lang):
+            candidates.setdefault((name, lang), set()).add(title)
     if lang == 'zh':
         return {key: next(iter(values)) for key, values in candidates.items() if len(values) == 1}
+    # Only the English directory supplies file paths. The atlas re-encodes each
+    # segment, so reject ambiguous and noncanonical encodings.
+    links = re.compile(anchor + r'/blob/main/([^"\r\n]+)' + button)
     for name, target in links.findall(body):
         path = unquote(target)
         if (not re.fullmatch(r'[\w./ +()-]+', path) or quote(path, safe='/') != target
@@ -359,6 +370,25 @@ def profile_files(owner, lang='en'):
     return {key: next(iter(paths)) for key, paths in candidates.items() if len(paths) == 1}
 
 
+def restore_missing_titles(missing):
+    """Carry over only labels, never old memberships, attachments or pin data."""
+    if not missing:
+        return
+    try:
+        previous = published_catalog()
+        for row in previous:
+            if not isinstance(row, dict) or not isinstance(row.get('full_name'), str):
+                continue
+            project = missing.get(row['full_name'])
+            if project is None or row.get('name') != project['name']:
+                continue
+            for lang in ('en', 'zh'):
+                if not valid_title(project.get(lang), lang) and valid_title(row.get(lang), lang):
+                    project[lang] = row[lang]
+    except Exception as error:
+        print(f'Could not recover previous project titles ({type(error).__name__}).')
+
+
 def add_profile_files(projects):
     known, _ = project_keys()
     pending = {}
@@ -367,8 +397,7 @@ def add_profile_files(projects):
         if owner in ORG_TOPICS and name == project['name'] and name.lower() not in known:
             pending.setdefault(owner, {})[name] = project
     for owner, targets in pending.items():
-        languages = ('en', 'zh') if owner == CS else ('en',)
-        for lang in languages:
+        for lang in ('en', 'zh'):
             try:
                 metadata = profile_files(owner, lang)
             except Exception as error:
@@ -378,6 +407,8 @@ def add_profile_files(projects):
             for (name, kind), value in metadata.items():
                 if name in targets:
                     targets[name][kind] = value
+    restore_missing_titles({full_name(p): p for targets in pending.values() for p in targets.values()
+                            if not all(valid_title(p.get(lang), lang) for lang in ('en', 'zh'))})
 
 
 def snapshot(names, projects):
