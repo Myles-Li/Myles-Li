@@ -48,10 +48,13 @@ async function test(){
       await rendered()
       assert.equal(modules.size,3)
       assert.ok(modules.has('lab/'+id+'.js'))
+      const repo = await page.locator('#files a').first().getAttribute('href')
+      assert.match(repo, /^https:\/\/github\.com\/Myles-\w+-Research\/[\w-]+$/)
       assert.match(await page.locator('#readout strong').innerText(),match)
       assert.equal(await page.locator('#language').getAttribute('href'),site+'lab.html?lang=zh&v='+state+'#'+id)
       await page.locator('#language').click()
       await rendered()
+      assert.equal(await page.locator('#files a').first().getAttribute('href'),repo+'/blob/main/README.zh.md')
       assert.match(await page.locator('#readout strong').innerText(),match)
     }
     for(const lang of ['en','zh']){

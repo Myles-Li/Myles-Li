@@ -64,6 +64,10 @@ foreignObject > div {
   .legend { font-size: 14px }
 }
 .first b { color: var(--warm); font-weight: 500 }
+@media (max-width:304px) {
+  .first[lang="en"] .long { display:none }
+  .first[lang="en"] .short { display:inline }
+}
 .short, .tiny { display: none }
 .app, .demo { border-top: 1px solid var(--line) }
 .app b { font-size: 17px; color: var(--ink); font-weight: 600 }
@@ -119,7 +123,7 @@ foreignObject > div {
 .keep { white-space: nowrap }
 br.wide, br.tiny, .cs-short { display: none }
 @media (min-width: 584px) { br.wide { display: block } }
-@media (min-width: 266px) and (max-width: 315px) { br.tiny { display: block } }
+@media (min-width: 266px) and (max-width: 310px) { br.tiny { display: block } }
 @media (max-width:760px) { .cs-short { display:inline } .cs-long { display:none } }
 @media (min-width:317px) and (max-width:425px) { .campus { white-space:nowrap } }
 .story, .bio {
@@ -192,6 +196,17 @@ div[lang="zh"] { line-height:1.67; text-autospace:no-autospace }
 }
 .entry { gap:.45em; font-size:17px; font-weight:500; color:var(--ink) }
 .entry svg { flex:none }
+@media(max-width:315px) {
+  .research { justify-content:space-between; gap:.25em }
+  .trail { display:none }
+}
+@media(min-width:316px) and (max-width:438px) {
+  .research { gap:.65em }
+  .trail { height:45px }
+}
+@media(min-width:760px) {
+  .trail { max-width:540px; margin:auto }
+}
 @media (min-height:74px) {
   .research { display:grid; grid-template-columns:minmax(0,1fr) auto; grid-template-rows:38px 44px; gap:0 12px }
   .headline { grid-column:1/3; font-size:clamp(17px,6.5vw,24px) }

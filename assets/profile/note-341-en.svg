@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" id="night" width="100%" height="341" role="img">
-<title>I started by asking AI for help with a matrix multiplication problem. Now I wonder which math problems could change how we build AI. I don’t have much computing power, so I look for ideas I can test on my laptop. I pick problems with Codex and other AI assistants. They do much of the reading, math, coding, testing and writing. I’m still learning, so I ask, “How can I check this?” My notes show what to run and which proof steps Lean checked. I need someone to Lean on.</title>
+<title>I first asked AI for help with a matrix multiplication problem. I didn’t solve it, but I got hooked on finding good questions. I like ones I can explain in a few sentences and try out on my laptop. I pick problems with Codex and other AI assistants. They do most of the reading, math, coding, testing and writing. When I can’t follow a step, I ask, “How can I check this myself?” My notes explain what to run and what Lean verified. I need someone to Lean on.</title>
 <style>:root {
   --ink: #1f2328;
   --body: #273342;
@@ -46,7 +46,7 @@ div[lang="zh"] {
 .keep { white-space: nowrap }
 br.wide, br.tiny, .cs-short { display: none }
 @media (min-width: 584px) { br.wide { display: block } }
-@media (min-width: 266px) and (max-width: 315px) { br.tiny { display: block } }
+@media (min-width: 266px) and (max-width: 310px) { br.tiny { display: block } }
 @media (max-width:760px) { .cs-short { display:inline } .cs-long { display:none } }
 @media (min-width:317px) and (max-width:425px) { .campus { white-space:nowrap } }
 .story, .bio {
@@ -94,8 +94,8 @@ div[lang="zh"] { line-height:1.67; text-autospace:no-autospace }
 }
 </style>
 <foreignObject width="100%" height="100%">
-<div xmlns="http://www.w3.org/1999/xhtml" lang="en" class="story"><p>I started by asking AI for help with a matrix multiplication problem. Now I wonder which math problems could change how we build AI. I don’t have much computing power, so I look for ideas <span class="keep">I can test on my laptop.</span></p>
-<p>I pick problems with Codex and other AI assistants. They do much of the reading, math, coding, testing and writing. I’m still learning, so I ask, “How can I check this?” My notes show what to run and which proof steps Lean checked.</p>
+<div xmlns="http://www.w3.org/1999/xhtml" lang="en" class="story"><p>I first asked AI for help with a matrix multiplication problem. I didn’t solve it, but I got hooked on finding good questions. I like ones I can explain in a few sentences and try out <span class="keep">on my laptop.</span></p>
+<p>I pick problems with Codex and other AI assistants. They do most of the reading, math, coding, testing and writing. When I can’t follow a step, I ask, “How can I check this myself?” My notes explain what to run and what Lean verified.</p>
 <div class="joke"><i>I need someone to <b>Lean</b> on.</i></div></div>
 </foreignObject>
 </svg>

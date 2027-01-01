@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="42" role="img" lang="en">
+<title>Browse by field</title>
+<defs><linearGradient id="ray"><stop stop-color="#4887bf" stop-opacity=".06"/><stop offset=".5" stop-color="#b8cbe0" stop-opacity=".55"/><stop offset="1" stop-color="#d69c69" stop-opacity=".06"/></linearGradient></defs>
+<rect width="100%" height="42" fill="#040916"/>
+<rect x="4%" width="92%" y="17" height="1" fill="url(#ray)"/>
+<svg x="50%" width="1" height="42" overflow="visible">
+<rect x="-81" width="162" height="42" fill="#040916"/>
+<circle cx="-81" cy="17.5" r="1.7" fill="#92ceff"/><circle cx="81" cy="17.5" r="1.7" fill="#ffc48d"/>
+<text x="-9" y="22" text-anchor="middle" fill="#dce5f5" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei UI, sans-serif" font-size="14">Browse by field</text>
+<path d="M51 21l8 -8m-6 0h6v6" stroke="#ffc48d" stroke-width="1.3" fill="none"/>
+</svg></svg>

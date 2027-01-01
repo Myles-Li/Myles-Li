@@ -46,7 +46,7 @@ div[lang="zh"] {
 .keep { white-space: nowrap }
 br.wide, br.tiny, .cs-short { display: none }
 @media (min-width: 584px) { br.wide { display: block } }
-@media (min-width: 266px) and (max-width: 315px) { br.tiny { display: block } }
+@media (min-width: 266px) and (max-width: 310px) { br.tiny { display: block } }
 @media (max-width:760px) { .cs-short { display:inline } .cs-long { display:none } }
 @media (min-width:317px) and (max-width:425px) { .campus { white-space:nowrap } }
 .story, .bio {

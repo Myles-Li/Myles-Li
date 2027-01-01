@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" id="night" width="100%" height="235" role="img">
-<title>起初，我想让 AI 帮我解一道矩阵乘法题。现在我也好奇，解出哪些数学题能改变我们做 AI 的方式？手头算力有限，我喜欢几句话能讲清、用笔记本就能验证的题。 我和 Codex 等 AI 助手一起选题。它们负责大部分文献阅读、推导、编程、测试和写作。我还在学，常追问「这一步我自己怎么验？」项目里有复现步骤，也标出了 Lean 验过的部分。 I need someone to Lean on.</title>
+<title>起初，我想看看 AI 能不能帮我解一道矩阵乘法题。题没解出来，我倒是喜欢上了找题。我偏爱那些几句话就能讲清楚，拿台笔记本就能动手试的问题。 我和 Codex 等 AI 助手一起选题，查文献、推导、编程、测试和写作大多由它们完成。遇到没看懂的地方，我会问「这一步我自己怎么验？」项目里写了复现方法和 Lean 核验的范围。 I need someone to Lean on.</title>
 <style>:root {
   --ink: #1f2328;
   --body: #273342;
@@ -46,7 +46,7 @@ div[lang="zh"] {
 .keep { white-space: nowrap }
 br.wide, br.tiny, .cs-short { display: none }
 @media (min-width: 584px) { br.wide { display: block } }
-@media (min-width: 266px) and (max-width: 315px) { br.tiny { display: block } }
+@media (min-width: 266px) and (max-width: 310px) { br.tiny { display: block } }
 @media (max-width:760px) { .cs-short { display:inline } .cs-long { display:none } }
 @media (min-width:317px) and (max-width:425px) { .campus { white-space:nowrap } }
 .story, .bio {
@@ -94,8 +94,8 @@ div[lang="zh"] { line-height:1.67; text-autospace:no-autospace }
 }
 </style>
 <foreignObject width="100%" height="100%">
-<div xmlns="http://www.w3.org/1999/xhtml" lang="zh" class="story"><p>起初，我想让 AI 帮我解一道<span class="keep">矩阵乘法题。</span><span class="keep">现在我也好奇，</span>解出<span class="keep">哪些数学题</span>能改变<span class="keep">我们做 AI 的方式？</span><span class="keep">手头算力有限，</span><span class="keep">我喜欢</span><span class="keep">几句话能讲清、</span><span class="keep">用笔记本</span><span class="keep">就能验证的题。</span></p>
-<p>我和 Codex 等 AI 助手一起选题。<span class="keep">它们负责</span>大部分<span class="keep">文献阅读、</span>推导、编程、测试和写作。我还在学，<span class="keep">常追问</span><span class="keep">「这一步</span>我<span class="keep">自己怎么验？」</span>项目里有<span class="keep">复现步骤，</span><span class="keep">也标出了</span> Lean <span class="keep">验过的部分。</span></p>
+<div xmlns="http://www.w3.org/1999/xhtml" lang="zh" class="story"><p>起初，我想看看 AI 能不能帮我解一道<span class="keep">矩阵乘法题。</span>题没解出来，我倒是喜欢上了找题。我偏爱那些几句话就能讲清楚，拿台笔记本就能动手试的问题。</p>
+<p>我和 Codex 等 AI 助手一起选题，查文献、推导、编程、测试和写作大多由它们完成。遇到没看懂的地方，我会问「这一步我自己<span class="keep">怎么验？」</span>项目里写了复现方法和 Lean 核验的范围。</p>
 <div class="joke"><i>I need someone to <b>Lean</b> on.</i></div></div>
 </foreignObject>
 </svg>

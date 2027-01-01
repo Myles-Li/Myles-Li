@@ -36,7 +36,7 @@ export const exhibits = [
            '蓝色标出机器内部状态的变化，金色标出读者看到的变化。试着把改动移到后面几行。'],
     scope: ['The figure recomputes all 32 rows. Lean checks that the reporting algorithm returns exactly the same changes in the same order. The performance bounds are argued in the paper. This example does not time the C++ implementation.',
             '演示逐行重算 32 行。Lean 核验了论文算法按顺序报告的变化与重算结果一致。运行开销的推导见论文，这里没有对 C++ 实现做性能测试。'],
-    repo: 'Myles-CS-Research/output-sensitive-transducers', rev: 'v1.0.0', translated: true,
+    repo: 'Myles-CS-Research/output-sensitive-transducers', rev: 'v1.0.0',
     lean: 'lean/Accept.lean#L34',
     credit: 'Reporting Changed Outputs of Finite-State Scans. v1.0.0.'
   },

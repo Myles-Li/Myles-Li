@@ -120,6 +120,7 @@ class TransferTests(unittest.TestCase):
             self.assertIn(f'[{first}](https://github.com/{sky.RESEARCH}/{first})', index)
             self.assertIn(f'[{second}](https://github.com/{sky.OWNER}/{second})', index)
             self.assertIn('[Cijian](https://github.com/Myles-Li/Cijian)', index)
+            self.assertIn('atlas.html'+('?lang=zh' if zh else '')+'#fields)', index)
             self.assertIn('[new-ai](https://github.com/Myles-AI-Research/new-ai)', index)
             for owner, name in extras.items():
                 self.assertIn(f'[{name}](https://github.com/{owner}/{name})', index)

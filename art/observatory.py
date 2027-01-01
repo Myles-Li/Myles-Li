@@ -711,7 +711,8 @@ def index(projects, days, counts, zh):
     ill = 'libra-zh.svg' if zh else 'libra.svg'
     link = f'https://myles-li.github.io/Myles-Li/atlas.html{lang}'
     profile = '/.github/blob/main/profile/README.zh.md' if zh else ''
-    nav = [other, '['+t('Explore Libra','探索天秤座')+f']({link})']
+    nav = [other, '['+t('Explore Libra','探索天秤座')+f']({link})',
+           '['+t('Browse by field','按领域浏览')+f']({link}#fields)']
     for org, title in [(RESEARCH, t('AI research','AI 研究')),
                        (CS, t('Computer science','计算机科学')),
                        (MATH, t('Mathematics & puzzles','数学与组合谜题')),

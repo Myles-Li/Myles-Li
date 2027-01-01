@@ -30,20 +30,7 @@
 </picture>
 </p>
 
-<p>
-<a href="https://github.com/Myles-AI-Research">
-<picture>
-  <source media="(prefers-color-scheme: dark) and (max-width: 639px)" width="100%" srcset="./assets/profile/research-82-en.svg#night">
-  <source media="(max-width: 639px)" width="100%" srcset="./assets/profile/research-82-en.svg">
-  <source media="(prefers-color-scheme: dark) and (max-width: 767px)" width="100%" srcset="./assets/profile/research-62-en.svg#night">
-  <source media="(max-width: 767px)" width="100%" srcset="./assets/profile/research-62-en.svg">
-  <source media="(prefers-color-scheme: dark) and (max-width: 975px)" width="100%" srcset="./assets/profile/research-82-en.svg#night">
-  <source media="(max-width: 975px)" width="100%" srcset="./assets/profile/research-82-en.svg">
-  <source media="(prefers-color-scheme: dark)" width="100%" srcset="./assets/profile/research-62-en.svg#night">
-  <img width="100%" src="./assets/profile/research-62-en.svg" alt="AI for Math ↔ Math for AI · AI Research">
-</picture>
-</a>
-</p>
+<p align="center"><a href="https://github.com/Myles-AI-Research"><img width="25%" align="absmiddle" src="./assets/profile/orbit-ai-en.svg" alt="AI research"></a><a href="https://github.com/Myles-CS-Research"><img width="25%" align="absmiddle" src="./assets/profile/orbit-cs-en.svg" alt="Computer science research"></a><a href="https://github.com/Myles-Math-Research"><img width="25%" align="absmiddle" src="./assets/profile/orbit-math-en.svg" alt="Math research"></a><a href="https://github.com/Myles-Physics-Research"><img width="25%" align="absmiddle" src="./assets/profile/orbit-physics-en.svg" alt="Physics research"></a><a href="https://myles-li.github.io/Myles-Li/atlas.html#fields"><img width="100%" align="absmiddle" src="./assets/profile/fields-en.svg" alt="Browse by field"></a></p>
 
 <p>
 <picture>
@@ -70,18 +57,25 @@
   <source media="(prefers-color-scheme: dark) and (max-width: 1278px)" width="100%" srcset="./assets/profile/note-217-en.svg#night">
   <source media="(max-width: 1278px)" width="100%" srcset="./assets/profile/note-217-en.svg">
   <source media="(prefers-color-scheme: dark)" width="100%" srcset="./assets/profile/note-195-en.svg#night">
-  <img width="100%" src="./assets/profile/note-195-en.svg" alt="I started by asking AI for help with a matrix multiplication problem. Now I wonder which math problems could change how we build AI. I don’t have much computing power, so I look for ideas I can test on my laptop. I pick problems with Codex and other AI assistants. They do much of the reading, math, coding, testing and writing. I’m still learning, so I ask, “How can I check this?” My notes show what to run and which proof steps Lean checked. I need someone to Lean on.">
+  <img width="100%" src="./assets/profile/note-195-en.svg" alt="I first asked AI for help with a matrix multiplication problem. I didn’t solve it, but I got hooked on finding good questions. I like ones I can explain in a few sentences and try out on my laptop. I pick problems with Codex and other AI assistants. They do most of the reading, math, coding, testing and writing. When I can’t follow a step, I ask, “How can I check this myself?” My notes explain what to run and what Lean verified. I need someone to Lean on.">
 </picture>
 </p>
 
 <details>
-<summary><picture><source media="(prefers-color-scheme: dark)" width="91%" srcset="./assets/profile/first-en.svg#night"><img align="absmiddle" width="91%" src="./assets/profile/first-en.svg" alt="My first pick · Difficulty 100/100"></picture></summary>
+<summary><picture><source media="(prefers-color-scheme: dark)" width="91%" srcset="./assets/profile/first-en.svg#night"><img align="absmiddle" width="91%" src="./assets/profile/first-en.svg" alt="The matrix problem · Difficulty 100/100"></picture></summary>
 
-Can you multiply two 4×4 matrices over the rationals with just 47 multiplications? I picked this <a href="https://lefttosolve.com/p/aist-rank-4x4-matrix-multiplication-char0"><picture><source media="(prefers-color-scheme: dark)" width="104" srcset="./assets/profile/lts-link-en.svg#night"><img align="absmiddle" width="104" src="./assets/profile/lts-link-en.svg" alt="Left to Solve"></picture></a> problem for my first serious try at AI for Math. I didn’t solve it. <a href="https://github.com/Myles-Math-Research/matmul-4x4-rank-41"><picture><source media="(prefers-color-scheme: dark)" width="99" srcset="./assets/profile/attempt-link-en.svg#night"><img align="absmiddle" width="99" src="./assets/profile/attempt-link-en.svg" alt="My attempt"></picture></a>
+Can you multiply two 4×4 matrices over the rationals with just 47 multiplications? For my first serious try at AI for Math, I picked a problem rated 100/100 for difficulty on <a href="https://lefttosolve.com/p/aist-rank-4x4-matrix-multiplication-char0"><picture><source media="(prefers-color-scheme: dark)" width="104" srcset="./assets/profile/lts-link-en.svg#night"><img align="absmiddle" width="104" src="./assets/profile/lts-link-en.svg" alt="Left to Solve"></picture></a>. I didn’t solve it. <a href="https://github.com/Myles-Math-Research/matmul-4x4-rank-41"><picture><source media="(prefers-color-scheme: dark)" width="99" srcset="./assets/profile/attempt-link-en.svg#night"><img align="absmiddle" width="99" src="./assets/profile/attempt-link-en.svg" alt="My attempt"></picture></a>
 
 </details>
 
-<p align="center"><a href="https://github.com/Myles-AI-Research"><picture><source media="(min-width: 440px) and (prefers-color-scheme: dark)" width="66" srcset="./assets/profile/field-ai-wide-en.svg#night"><source media="(min-width: 440px)" width="66" srcset="./assets/profile/field-ai-wide-en.svg"><source media="(min-width: 368px) and (prefers-color-scheme: dark)" width="50" srcset="./assets/profile/field-ai-en.svg#night"><source media="(min-width: 368px)" width="50" srcset="./assets/profile/field-ai-en.svg"><source media="(prefers-color-scheme: dark)" width="52" srcset="./assets/profile/field-ai-stack-en.svg#night"><img width="52" src="./assets/profile/field-ai-stack-en.svg" alt="AI research"></picture></a><a href="https://github.com/Myles-CS-Research"><picture><source media="(min-width: 440px) and (prefers-color-scheme: dark)" width="70" srcset="./assets/profile/field-cs-wide-en.svg#night"><source media="(min-width: 440px)" width="70" srcset="./assets/profile/field-cs-wide-en.svg"><source media="(min-width: 368px) and (prefers-color-scheme: dark)" width="54" srcset="./assets/profile/field-cs-en.svg#night"><source media="(min-width: 368px)" width="54" srcset="./assets/profile/field-cs-en.svg"><source media="(prefers-color-scheme: dark)" width="52" srcset="./assets/profile/field-cs-stack-en.svg#night"><img width="52" src="./assets/profile/field-cs-stack-en.svg" alt="Computer science research"></picture></a><a href="https://github.com/Myles-Math-Research"><picture><source media="(min-width: 440px) and (prefers-color-scheme: dark)" width="86" srcset="./assets/profile/field-math-wide-en.svg#night"><source media="(min-width: 440px)" width="86" srcset="./assets/profile/field-math-wide-en.svg"><source media="(min-width: 368px) and (prefers-color-scheme: dark)" width="70" srcset="./assets/profile/field-math-en.svg#night"><source media="(min-width: 368px)" width="70" srcset="./assets/profile/field-math-en.svg"><source media="(prefers-color-scheme: dark)" width="52" srcset="./assets/profile/field-math-stack-en.svg#night"><img width="52" src="./assets/profile/field-math-stack-en.svg" alt="Math research"></picture></a><a href="https://github.com/Myles-Physics-Research"><picture><source media="(min-width: 440px) and (prefers-color-scheme: dark)" width="101" srcset="./assets/profile/field-physics-wide-en.svg#night"><source media="(min-width: 440px)" width="101" srcset="./assets/profile/field-physics-wide-en.svg"><source media="(min-width: 368px) and (prefers-color-scheme: dark)" width="85" srcset="./assets/profile/field-physics-en.svg#night"><source media="(min-width: 368px)" width="85" srcset="./assets/profile/field-physics-en.svg"><source media="(prefers-color-scheme: dark)" width="60" srcset="./assets/profile/field-physics-stack-en.svg#night"><img width="60" src="./assets/profile/field-physics-stack-en.svg" alt="Physics research"></picture></a></p>
+<p>
+<a href="https://myles-li.github.io/Myles-Li/lab.html">
+<picture>
+  <source media="(prefers-color-scheme: dark)" width="100%" srcset="./assets/profile/gallery-60-en.svg#night">
+  <img width="100%" src="./assets/profile/gallery-60-en.svg" alt="Research gallery · Explore">
+</picture>
+</a>
+</p>
 
 <p><a href="https://github.com/Myles-Li/Cijian"><picture><source media="(prefers-color-scheme: dark)" width="75%" srcset="./assets/profile/cijian-en.svg#night"><img width="75%" src="./assets/profile/cijian-en.svg" alt="Cijian · 词间. Study Japanese on Android with floating flashcards that read examples aloud."></picture></a><a href="https://myles-li.github.io/Cijian/"><picture><source media="(prefers-color-scheme: dark)" width="25%" srcset="./assets/profile/demo-en.svg#night"><img width="25%" src="./assets/profile/demo-en.svg" alt="Watch demo"></picture></a></p>
 

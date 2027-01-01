@@ -73,6 +73,27 @@ svg{position:absolute;inset:0;pointer-events:none;width:100%;height:100%}
 #projectHead #matches{color:var(--muted);font-size:.68em;margin-left:.55em;font-variant-numeric:tabular-nums}
 #projectHead a,#material{color:var(--ice);font-size:14px}
 #projectHead a:hover,.refs a:hover,.row a:hover{color:var(--gold)}
+#projectHead:has(+ #fieldMenu[open]) .refs a:not(#top){display:none}
+#fieldMenu{color:var(--ice);border-top:1px solid var(--line);scroll-margin-top:20px}
+#fieldMenu summary{display:flex;align-items:center;gap:12px;list-style:none;cursor:pointer;font-size:15px;min-height:48px}
+#fieldMenu summary::-webkit-details-marker{display:none}
+#fieldMenu summary:after{content:'';width:7px;height:7px;border:solid var(--gold);border-width:0 1px 1px 0;transform:translateY(-2px) rotate(45deg)}
+#fieldMenu[open] summary:after{transform:translateY(2px) rotate(-135deg)}
+#fieldMenu summary:hover{color:var(--gold)}
+#groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(242px,100%),1fr));gap:0 clamp(18px,3vw,48px);padding-bottom:18px}
+#groups button{min-width:0;display:flex;align-items:center;gap:13px;min-height:78px;padding:8px 4px;line-height:1.4;text-align:left;overflow-wrap:anywhere;color:#f3f7ff;font:400 20px/1.35 var(--serif);border-top:1px solid #9bc5ff20}
+#groups button:hover,#groups button[aria-pressed=true]{color:var(--gold)}
+#groups img,#groups svg{position:static;width:48px;height:48px;flex:none;filter:drop-shadow(0 0 9px #78bfff44)}
+#groups small{margin-left:auto;flex:none;color:var(--ice);font:400 16px Manrope,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+#groups button[aria-pressed=true] small{color:var(--gold)}
+:lang(zh) #groups button{font-size:17px}
+@media(max-width:550px){
+ #groups{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px;padding-bottom:12px}
+ #groups button,:lang(zh) #groups button{gap:8px;font-size:16px;min-height:66px;padding:6px 0}
+ #groups img,#groups svg{width:34px;height:34px}
+ #groups small{font-size:14px}
+}
+@media(max-width:358px){#groups{grid-template-columns:1fr}#groups button{min-height:54px}}
 #material:not(:empty){margin:-8px 0 16px}
 .lab-link,#lab{color:var(--gold)}
 .lab-link:hover,#lab:hover{text-decoration:underline;text-underline-offset:4px}
@@ -209,6 +230,10 @@ footer{color:var(--muted)}
   <a href="https://github.com/Myles-Physics-Research" data-cn="物理 ↗">Physics ↗</a>
   <a id="top" href="#hero" data-cn="星图 ↑">Star map ↑</a></div>
 </div>
+<details id="fieldMenu">
+  <summary data-cn="按领域浏览">Browse by field</summary>
+  <div id="groups"></div>
+</details>
 <section id="tools">
 <label id="query"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
 <input id="q" type="search" placeholder="Find a question or repository" aria-label="Find a project"></label>
@@ -239,6 +264,6 @@ footer{color:var(--muted)}
   <a href="https://github.com/Myles-Physics-Research/.github/blob/main/profile/README.zh.md">物理</a></p>
 </noscript>
 </main>
-<script src="atlas.js?v=17"></script>
+<script src="atlas.js?v=18"></script>
 </body>
 </html>

@@ -40,7 +40,7 @@ for (const item of exhibits) {
 function reference(item) {
   const url = 'https://github.com/' + item.repo
   const blob = url + '/blob/' + item.rev + '/'
-  const repo = url + (zh && item.translated ? '/blob/main/README.zh.md' : '')
+  const repo = url + (zh ? '/blob/main/README.zh.md' : '')
   el('files').replaceChildren(
     link(t('Project', '项目'), repo),
     link(t('Paper · PDF', '论文 PDF'), blob + (item.pdf || 'manuscript/paper.pdf')),

@@ -60,12 +60,86 @@ const fieldZh={
   economics:'经济学',linguistics:'语言学',chemistry:'化学','computer-science':'计算机科学',
   philosophy:'哲学',astronomy:'天文学',history:'历史学',biology:'生物学',
   psychology:'心理学',sociology:'社会学',geography:'地理学',geology:'地质学',
-  statistics:'统计学',engineering:'工程学',medicine:'医学','political-science':'政治学'
+  statistics:'统计学',engineering:'工程学',medicine:'医学','political-science':'政治学',
+  biology:'生物学',ecology:'生态学',neuroscience:'神经科学',geology:'地质学',
+  'earth-science':'地球科学','materials-science':'材料科学','cognitive-science':'认知科学',
+  'environmental-science':'环境科学',sociology:'社会学',education:'教育学',music:'音乐'
 }
 const question=p=>p[zh?'zh':'en']||p.description||p.name
 const matches=(p,topic)=>!topic||p.topic===topic||
   (topic==='ai'&&aiTopics.has(p.topic))||(topic==='math'&&p.topic==='puzzles')
-let browsing=location.hash==='#projects'
+let browsing=['#projects','#fields'].includes(location.hash)
+// The four organization links in the README are shortcuts. Personal projects
+// can start a new field with a single explicit field-* topic, even at size 1.
+function fieldMark(id) {
+  if(Object.values(researchTopics).includes(id)){
+    const icon=create('img')
+    icon.src='fields/'+id+'.svg'
+    icon.alt=''
+    icon.loading='lazy'
+    return icon
+  }
+  // A deterministic orbit for any new field. Its appearance never depends
+  // on the project count, sort order or language. No topic text enters markup.
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg')
+  svg.setAttribute('viewBox','-28 -28 56 56')
+  svg.setAttribute('aria-hidden','true')
+  const draw=(tag,attributes)=>{
+    const node=document.createElementNS(svg.namespaceURI,tag)
+    for(const [key,value] of Object.entries(attributes))node.setAttribute(key,value)
+    svg.append(node)
+  }
+  if(!id){
+    draw('path',{d:'M-18 -4L-5 -9L1 -18L16 -5L10 12L-5 -9M-18 -4L-11 18',stroke:'#a4d1ff',fill:'none','stroke-width':1.4})
+    for(const [cx,cy] of [[-18,-4],[-5,-9],[1,-18],[16,-5],[10,12],[-11,18]])
+      draw('circle',{cx,cy,r:3,fill:cx>5?'#ffc588':'#ddf4ff'})
+    return svg
+  }
+  if(id==='apps'){
+    for(const x of [-18,2])for(const y of [-18,2])draw('rect',{
+      x,y,width:15,height:15,rx:4,stroke:x===y?'#ffc88b':'#abd9ff','stroke-width':2,fill:'none'
+    })
+    return svg
+  }
+  let seed=11
+  for(const c of id)seed=(Math.imul(31,seed)+c.charCodeAt(0))>>>0
+  const n=3+seed%4, phase=(seed>>>8)%180
+  for(let i=0;i<n;i++){
+    const transform='rotate('+(phase+i*180/n)+')',color=i%2?'#ffc789':'#9bd2ff'
+    draw('ellipse',{rx:22,ry:6+((seed>>>12)%7),transform,fill:'none',stroke:color,'stroke-width':1.5,opacity:.86})
+    draw('circle',{cx:i%2?22:-22,cy:0,r:2.3,transform,fill:color})
+  }
+  draw('circle',{r:2.7,fill:'#fff'})
+  return svg
+}
+function showFields(){
+  const ids=[...Object.values(researchTopics),...Array.from(fields.keys()).sort(),'apps','']
+  const labels={ai:'AI',cs:t('CS','计算机'),math:t('Math','数学'),physics:t('Physics','物理'),'':t('All','全部')}
+  for(const id of ids){
+    const total=all.filter(p=>matches(p,id)).length
+    if(!total)continue
+    const button=create('button'),count=create('small')
+    button.value=id
+    count.textContent=total
+    const name=labels[id]||topics[id]
+    button.setAttribute('aria-label',t(name+', '+total+(total===1?' project':' projects'),name+'，'+total+' 个项目'))
+    button.append(fieldMark(id),name,count)
+    button.onclick=()=>{
+      browsing=true
+      el('fieldMenu').open=false
+      el('pins').setAttribute('aria-pressed','false')
+      el('q').value=el('language').value=''
+      el('topic').value=id
+      update()
+      el('topic').focus({preventScroll:true})
+      el('projects').scrollIntoView({block:'start'})
+    }
+    el('groups').append(button)
+  }
+  el('fieldMenu').hidden=!el('groups').childElementCount
+  el('fieldMenu').open=location.hash==='#fields'
+  el('fieldMenu').ontoggle=()=>{browsing=true;reflect()}
+}
 const exhibits=new Map([
   ['Myles-AI-Research/attention-visibility','attention'],
   ['Myles-AI-Research/first-symbol-memory','memory'],
@@ -135,7 +209,7 @@ function reflect(){
     if(el('language').value)query.set('language',el('language').value)
     if(el('sort').value==='stars')query.set('sort','stars')
     // A visitor's search text stays in the page.
-    const hash=browsing?'#projects':current?'#'+current.name:''
+    const hash=browsing?(el('fieldMenu').open?'#fields':'#projects'):current?'#'+current.name:''
     return (query.size?'?'+query:'')+hash
   }
   history.replaceState(null,'',location.pathname+address(zh))
@@ -186,6 +260,7 @@ function update(){
   const lang=el('language').value
   const onlyPins=el('pins').getAttribute('aria-pressed')==='true'
   const topic=el('topic').value
+  for(const item of el('groups').children)item.setAttribute('aria-pressed',String(item.value===topic))
   shown=all.filter(p=>(!onlyPins||p.pin)&&(!lang||p.language===lang)&&matches(p,topic)&&
     [p.name,p.description,p.zh,p.en,topics[p.topic],fields.get(p.topic)?.search]
       .join(' ').toLowerCase().includes(q))
@@ -194,8 +269,9 @@ function update(){
   if(el('sort').value==='stars')shown.sort((a,b)=>b.stars-a.stars)
   else if(onlyPins)shown.sort((a,b)=>a.pin-b.pin)
   deck=[]
+  const visible=new Set(shown)
   for(const [p,node] of points){
-    node.disabled=!shown.includes(p)
+    node.disabled=!visible.has(p)
     node.classList.toggle('dim',node.disabled)
   }
   el('list').replaceChildren()
@@ -283,7 +359,8 @@ async function load(){
     const value=params.get(id)
     if(value && [...el(id).options].some(o=>o.value===value))el(id).value=value
   }
-  current=all.find(p=>p.name===location.hash.slice(1))
+  current=browsing?null:all.find(p=>p.name===location.hash.slice(1))
+  showFields()
   plot()
   update()
   el('projects').hidden=false

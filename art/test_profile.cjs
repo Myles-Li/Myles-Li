@@ -16,19 +16,12 @@ for (const lang of ['en', 'zh']) {
   const index = readFileSync(join(root, name), 'utf8')
   const organization = 'https://github.com/Myles-AI-Research'
   const destination = lang === 'en' ? organization : organization + '/.github/blob/main/profile/README.zh.md'
-  // The organization changes independently of the profile's local project list.
-  const researchLabel = lang === 'en' ? 'AI Research' : 'AI 研究'
-  const researchTitle = 'AI for Math ↔ Math for AI · ' + researchLabel
-  const banner = md.split('<a href="' + destination + '">').slice(1)
-    .map(part => part.split('</a>')[0]).find(part => part.includes('research-62-'))
-  assert(banner && banner.includes('alt="' + researchTitle + '"'))
-  for (const height of [62, 82]) {
-    const file = 'research-' + height + '-' + lang + '.svg'
-    const svg = readFileSync(join(root, 'assets', 'profile', file), 'utf8')
-    assert(banner.includes(file + '"') && banner.includes(file + '#night"'), file)
-    assert(svg.includes('<title>' + researchTitle + '</title>'), file)
-    assert(svg.includes('<div class="entry">' + researchLabel + '<svg'), file)
-  }
+  const lab = 'https://myles-li.github.io/Myles-Li/lab.html' + (lang === 'zh' ? '?lang=zh' : '')
+  const intro = md.split('<a href="' + lab + '">')[1]?.split('</a>')[0]
+  assert(intro && intro.includes('gallery-60-'+lang+'.svg'))
+  assert(!md.includes('AI for Math ↔ Math for AI'))
+  assert(!/\b\d+ AI projects|\d+ 个 AI 项目/.test(md))
+  assert(md.includes('I need someone to Lean on.') && md.includes('100/100'))
   assert(md.includes('<a href="https://github.com/Myles-Math-Research/matmul-4x4-rank-41">'))
   assert(md.includes('atlas.html' + (lang === 'en' ? '' : '?lang=zh') + '#projects'))
   const demo = readFileSync(join(root, 'assets', 'profile', 'demo-' + lang + '.svg'), 'utf8')
@@ -56,37 +49,19 @@ for (const lang of ['en', 'zh']) {
       assert(readFileSync(join(root, file)).length, file)
     }
   }
-  let fieldWidth = 0, wideWidth = 0, stackWidth = 0
   const fields = ['AI','CS','Math','Physics']
-  const nav = md.split('\n').find(line => line.includes('field-ai-wide-'))
+  const nav = md.split('\n').find(line => line.includes('orbit-ai-'))
+  assert(nav.includes('atlas.html'+(lang==='zh'?'?lang=zh':'')+'#fields'))
+  assert(nav.includes('fields-'+lang+'.svg'))
   assert.deepEqual([...nav.matchAll(/href="https:\/\/github\.com\/Myles-(\w+)-Research/g)].map(m => m[1]), fields)
   for (const name of fields) {
     const dst = destination.replace('Myles-AI-', 'Myles-' + name + '-')
-    const src = 'field-' + name.toLowerCase() + '-' + lang + '.svg'
-    const icon = readFileSync(join(root, 'art', 'field-icons', name + '.png')).toString('base64')
-    const svg = readFileSync(join(root, 'assets','profile', src), 'utf8')
-    assert(svg.includes('data:image/png;base64,' + icon))
-    const width = Number(svg.match(/width="([0-9]+)"/)[1])
-    assets.push({file:src, svg, width})
-    fieldWidth += width
-    const link = md.split('<a href="' + dst + '">').map(x=>x.split('</a>')[0]).find(x=>x.includes(src))
-    assert(link && link.includes(src+'#night') && link.includes('width="'+width+'" srcset="./assets/profile/'+src+'"'))
-    const stack = src.replace('-'+lang+'.svg', '-stack-'+lang+'.svg')
-    const phone = readFileSync(join(root, 'assets','profile',stack),'utf8')
-    const narrow = Number(phone.match(/width="([0-9]+)"/)[1])
-    assert(phone.includes('data:image/png;base64,'+icon) && phone.includes('font-size="15"'))
-    assert(link.includes(stack+'#night') && link.includes('width="'+narrow+'" src="./assets/profile/'+stack+'"'))
-    assets.push({file:stack, svg:phone, width:narrow})
-    stackWidth += narrow
-    const wide = src.replace('-'+lang+'.svg', '-wide-'+lang+'.svg')
-    const desktop = readFileSync(join(root, 'assets','profile',wide),'utf8')
-    const longer = Number(desktop.match(/width="([0-9]+)"/)[1])
-    assert(desktop.includes('data:image/png;base64,'+icon))
-    assert(link.includes(wide+'#night') && link.includes('width="'+longer+'" srcset="./assets/profile/'+wide+'"'))
-    assets.push({file:wide, svg:desktop, width:longer})
-    wideWidth += longer
+    const file = 'orbit-' + name.toLowerCase() + '-' + lang + '.svg'
+    const svg = readFileSync(join(root, 'assets', 'profile', file), 'utf8')
+    assert(nav.includes('<a href="' + dst + '"><img width="25%" align="absmiddle" src="./assets/profile/'+file+'"'))
+    assert(!svg.includes('data:') && !svg.includes('<script'))
+    for (const width of [55,75,95,145,255]) assets.push({file,svg,width})
   }
-  assert(stackWidth <= 220 && fieldWidth <= 268 && wideWidth > fieldWidth && wideWidth <= 340)
   const tags = [...(md+'\n'+index).matchAll(/<img[^>]*width="(\d+)" src="\.\/assets\/profile\/([a-z]+-link-(?:en|zh)\.svg)" alt="([^"]+)"/g)]
   assert.equal(tags.length, 8)
   for (const [, width, file, label] of tags) {
@@ -108,7 +83,8 @@ async function test(engine) {
       for (const {file, svg, width} of assets) {
         const height = +svg.match(/height="(\d+)"/)[1]
         for (const font of ['', 'Segoe UI', 'Arial', 'Noto Sans SC', 'Microsoft YaHei UI', 'Verdana']) {
-          const src = font ? svg.replace('</style>', 'text {font-family:"'+font+'",sans-serif}</style>') : svg
+          const raw = svg.replace('width="100%" height="94" role="img"', 'width="'+width+'" height="94" role="img"')
+          const src = font ? raw.replace('</style>', 'text {font-family:"'+font+'",sans-serif}</style>') : raw
           const image = new Image()
           image.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(src)
           await image.decode()
@@ -117,27 +93,17 @@ async function test(engine) {
             const h = canvas.height = height * scale
             ctx.drawImage(image, 0, 0, w, h)
             const pixels = ctx.getImageData(0, 0, w, h).data
-            if (file.startsWith('field-')) {
-              // A decoded SVG can still lose its nested icon or clip the first letter.
-              const stacked = file.includes('-stack-')
-              const labelStart = stacked ? 5 : file.includes('-wide-') ? 38 : 30
-              let iconPixels = 0, glyphs = 0, left = w, right = -1
-              for (let y=0; y<h; y++) {
-                for (let x=0; x<w; x++) {
-                  const k = 4*(y*w+x)
-                  if (pixels[k+3] < 64) continue
-                  if (stacked ? y < 29*scale : x < (labelStart-3)*scale) iconPixels++
-                  else {
-                    glyphs++
-                    left = Math.min(left, x)
-                    right = Math.max(right, x)
-                  }
-                }
+            if (file.startsWith('orbit-')) {
+              let icon = 0, glyphs = 0, left = w, right = -1
+              for(let y=0;y<h;y++) for(let x=0;x<w;x++) {
+                const i=4*(y*w+x)
+                if(pixels[i+3]<100 || pixels[i]+pixels[i+1]+pixels[i+2]<350)continue
+                if(y<62*scale) icon++
+                else {glyphs++;left=Math.min(left,x);right=Math.max(right,x)}
               }
               ++tested
-              if (iconPixels < 360*scale*scale || glyphs < 15*scale*scale || left < (labelStart-2)*scale || w-right < 3*scale) {
-                failures.push({file, font, scale, iconPixels, glyphs, left, right, w})
-              }
+              if(icon<92*scale*scale || glyphs<12*scale*scale || left<scale || right>w-scale)
+                failures.push({file,width,font,scale,icon,glyphs,left,right})
               continue
             }
             let first = w, last = -1, arrow = -1, end = -1
