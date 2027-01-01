@@ -1,5 +1,19 @@
 [
   {
+    "name": "two-checkpoint-replay",
+    "full_name": "Myles-CS-Research/two-checkpoint-replay",
+    "language": "Lean",
+    "stars": 0,
+    "pushed": "2027-01-01T02:24:31Z",
+    "description": "Two snapshots suffice for a cube-root competitive ratio on a directed circle. Includes a deterministic online algorithm, a matching lower bound and Lean proofs.",
+    "x": 94,
+    "y": 83,
+    "en": "Two checkpoints on a directed circle",
+    "pdf": "manuscript/paper.pdf",
+    "lean": "lean/TCR/Answer.lean",
+    "zh": "圆周回放只存两份快照"
+  },
+  {
     "name": "batched-short-circuit",
     "full_name": "Myles-CS-Research/batched-short-circuit",
     "language": "Lean",

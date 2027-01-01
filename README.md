@@ -1,17 +1,18 @@
 # Myles · Project atlas
 
-[中文](README.zh.md) · [Explore Libra](https://myles-li.github.io/Myles-Li/atlas.html) · [AI research](https://github.com/Myles-AI-Research) · [Mathematics & puzzles](https://github.com/Myles-Math-Research) · [Physics](https://github.com/Myles-Physics-Research) · [Computer science](https://github.com/Myles-CS-Research)
+[中文](README.zh.md) · [Explore Libra](https://myles-li.github.io/Myles-Li/atlas.html) · [AI research](https://github.com/Myles-AI-Research) · [Computer science](https://github.com/Myles-CS-Research) · [Mathematics & puzzles](https://github.com/Myles-Math-Research) · [Physics](https://github.com/Myles-Physics-Research)
 
-[![303 · 2026-11-06 – 2026-12-31](libra.svg)](https://myles-li.github.io/Myles-Li/atlas.html)
+[![312 · 2026-11-07 – 2027-01-01](libra.svg)](https://myles-li.github.io/Myles-Li/atlas.html)
 
 The brightest stars in Libra show my pinned projects in GitHub order. Each ray shows a day with contributions in the last eight weeks. Taller rays mean more contributions. Gold marks the first and last days to reach the peak.
 
 Stars and languages cover public projects on my personal account and in my research organizations. Forks and profile repositories are excluded. Contributions come from my public GitHub calendar. Projects are sorted by latest push, in UTC+9.
 
-Projects by primary language  ·  Lean 49  ·  Python 14  ·  TeX 7  ·  Java 1
+Projects by primary language  ·  Lean 50  ·  Python 14  ·  TeX 7  ·  Java 1
 
 | Project | Pin | Stars | Primary language | Last push |
 | --- | --- | ---: | --- | --- |
+| [two-checkpoint-replay](https://github.com/Myles-CS-Research/two-checkpoint-replay) |  | 0 | Lean | 2027-01-01 11:24 |
 | [batched-short-circuit](https://github.com/Myles-CS-Research/batched-short-circuit) |  | 0 | Lean | 2027-01-01 04:11 |
 | [adaptive-interval-dp](https://github.com/Myles-CS-Research/adaptive-interval-dp) |  | 0 | Lean | 2027-01-01 03:32 |
 | [output-sensitive-transducers](https://github.com/Myles-CS-Research/output-sensitive-transducers) |  | 0 | Lean | 2027-01-01 03:24 |
