@@ -2,16 +2,19 @@
 
 [中文](README.zh.md) · [Explore Libra](https://myles-li.github.io/Myles-Li/atlas.html) · [Browse by field](https://myles-li.github.io/Myles-Li/atlas.html#fields) · [AI research](https://github.com/Myles-AI-Research) · [Computer science](https://github.com/Myles-CS-Research) · [Mathematics & puzzles](https://github.com/Myles-Math-Research) · [Physics](https://github.com/Myles-Physics-Research)
 
-[![360 · 2026-11-07 – 2027-01-01](libra.svg)](https://myles-li.github.io/Myles-Li/atlas.html)
+[![363 · 2026-11-07 – 2027-01-01](libra.svg)](https://myles-li.github.io/Myles-Li/atlas.html)
 
 The brightest stars in Libra show my pinned projects in GitHub order. Each ray shows a day with contributions in the last eight weeks. Taller rays mean more contributions. Gold marks the first and last days to reach the peak.
 
 Stars and languages cover public projects on my personal account and in my research organizations. Forks and profile repositories are excluded. Contributions come from my public GitHub calendar. Projects are sorted by latest push, in UTC+9.
 
-Projects by primary language  ·  Lean 52  ·  Python 14  ·  TeX 7  ·  Java 1
+Projects by primary language  ·  Lean 55  ·  Python 14  ·  TeX 7  ·  Java 1
 
 | Project | Pin | Stars | Primary language | Last push |
 | --- | --- | ---: | --- | --- |
+| [prefix-order-menus](https://github.com/Myles-CS-Research/prefix-order-menus) |  | 0 | Lean | 2027-01-01 19:57 |
+| [random-order-k-server](https://github.com/Myles-CS-Research/random-order-k-server) |  | 0 | Lean | 2027-01-01 19:00 |
+| [two-round-color-reduction](https://github.com/Myles-CS-Research/two-round-color-reduction) |  | 0 | Lean | 2027-01-01 18:55 |
 | [milne-signal-dimension](https://github.com/Myles-Physics-Research/milne-signal-dimension) |  | 0 | Lean | 2027-01-01 14:27 |
 | [quantum-clock-readout](https://github.com/Myles-Physics-Research/quantum-clock-readout) |  | 0 | Lean | 2027-01-01 14:27 |
 | [isco-pressure-bounds](https://github.com/Myles-Physics-Research/isco-pressure-bounds) |  | 0 | Lean | 2027-01-01 14:27 |

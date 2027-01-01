@@ -1,5 +1,47 @@
 [
   {
+    "name": "prefix-order-menus",
+    "full_name": "Myles-CS-Research/prefix-order-menus",
+    "language": "Lean",
+    "stars": 0,
+    "pushed": "2027-01-01T10:57:18Z",
+    "description": "How many global orders suffice for prefix sharing? Sharp worst-case bounds and a Lean 4 proof.",
+    "x": 148,
+    "y": 28,
+    "en": "How Many Global Orders Suffice for Prefix Sharing?",
+    "pdf": "paper/paper.pdf",
+    "lean": "PrefixOrders.lean",
+    "zh": "前缀共享需要多少套全局顺序？"
+  },
+  {
+    "name": "random-order-k-server",
+    "full_name": "Myles-CS-Research/random-order-k-server",
+    "language": "Lean",
+    "stars": 0,
+    "pushed": "2027-01-01T10:00:19Z",
+    "description": "Fixed centers for random-order k-server. A finite-batch logarithmic bound with initial movement and no additive cost, with Lean 4 proofs from two static LP inputs.",
+    "x": 30,
+    "y": 123,
+    "en": "Fixed centers for random-order k-server",
+    "pdf": "manuscript/paper.pdf",
+    "lean": "lean/ROKS/Main.lean",
+    "zh": "随机顺序 k-server 的固定驻点保证"
+  },
+  {
+    "name": "two-round-color-reduction",
+    "full_name": "Myles-CS-Research/two-round-color-reduction",
+    "language": "Lean",
+    "stars": 0,
+    "pushed": "2027-01-01T09:55:12Z",
+    "description": "Two-round color reduction in the anonymous LOCAL model. Removing three colors needs 3d/2 + O(sqrt d) output colors. Includes Lean 4 proofs.",
+    "x": 555,
+    "y": 263,
+    "en": "Removing Three Colors in Two Rounds",
+    "pdf": "manuscript/paper.pdf",
+    "lean": "lean/TRColor/Main.lean",
+    "zh": "只交换两轮消息，少用三种颜色的门槛在哪里？"
+  },
+  {
     "name": "milne-signal-dimension",
     "full_name": "Myles-Physics-Research/milne-signal-dimension",
     "language": "Lean",
@@ -94,8 +136,8 @@
     "stars": 0,
     "pushed": "2027-01-01T05:27:13Z",
     "description": "How much can previous answers help when estimating a weighted mean? Minimax bounds for unbiased adaptive and fixed sampling under a hard query budget, with Lean proofs and exact certificates.",
-    "x": 542,
-    "y": 258
+    "x": 563,
+    "y": 98
   },
   {
     "name": "individual-degree-sum-product",
@@ -148,8 +190,8 @@
     "stars": 0,
     "pushed": "2027-01-01T05:26:59Z",
     "description": "Sharp worst-case thresholds for retaining alternatives with Softmax, Lean proofs, and reproducible tests of late queries in two Transformers.",
-    "x": 298,
-    "y": 140
+    "x": 26,
+    "y": 173
   },
   {
     "name": "shared-witness-or-codes",
@@ -590,8 +632,8 @@
     "stars": 0,
     "pushed": "2026-12-31T14:58:46Z",
     "description": "Can varying how long to wait help two people meet? Quadratic deadline bounds and the cost of fixed waiting in symmetric rendezvous, with Lean 4.",
-    "x": 26,
-    "y": 143,
+    "x": 335,
+    "y": 141,
     "en": "Can varying how long to wait help two people meet? Quadratic deadline bounds and the cost of fixed waiting in symmetric rendezvous, with Lean 4.",
     "pdf": "paper.pdf",
     "lean": "formal/Acceptance.lean",
@@ -740,8 +782,8 @@
     "stars": 0,
     "pushed": "2026-12-31T07:32:46Z",
     "description": "Quadratic lower bounds for weak epsilon-nets in six dimensions and improvements in higher dimensions",
-    "x": 288,
-    "y": 212,
+    "x": 534,
+    "y": 226,
     "en": "In six dimensions, how many points are needed to hit every convex set containing at least 1% of the input?",
     "pdf": "paper/paper.pdf",
     "lean": "lean/Audit.lean",
