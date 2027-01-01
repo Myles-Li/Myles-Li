@@ -53,7 +53,7 @@
   <source media="(prefers-color-scheme: dark) and (max-width: 1240px)" width="100%" srcset="./assets/profile/note-206-zh.svg#night">
   <source media="(max-width: 1240px)" width="100%" srcset="./assets/profile/note-206-zh.svg">
   <source media="(prefers-color-scheme: dark)" width="100%" srcset="./assets/profile/note-180-zh.svg#night">
-  <img width="100%" src="./assets/profile/note-180-zh.svg" alt="起初，我想看看 AI 能不能帮我解一道矩阵乘法题。题没解出来，我倒是喜欢上了找题。我偏爱那些几句话就能讲清楚，拿台笔记本就能动手试的问题。 我和 Codex 等 AI 助手一起选题，查文献、推导、编程、测试和写作大多由它们完成。遇到没看懂的地方，我会问「这一步我自己怎么验？」项目里写了复现方法和 Lean 核验的范围。 I need someone to Lean on.">
+  <img width="100%" src="./assets/profile/note-180-zh.svg" alt="有时我只有个模糊的想法，跟 Codex 聊过几轮，才知道自己想问的究竟是什么。有时我直接让它推荐几道题，再一起看看别人做到了哪一步，挑一道接着做。 我通常会同时跟进几道题，看进展再决定接下来试什么。查文献、做推导、写代码、跑实验和写文章，大多由 Codex 等 AI 助手完成。发布前，我也常让 AI 在另一个对话里单独复核一遍。 I need someone to Lean on.">
 </picture>
 </p>
 

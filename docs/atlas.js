@@ -116,29 +116,45 @@ function showFields(){
   const ids=[...Object.values(researchTopics),...Array.from(fields.keys()).sort(),'apps','']
   const labels={ai:'AI',cs:t('CS','计算机'),math:t('Math','数学'),physics:t('Physics','物理'),'':t('All','全部')}
   for(const id of ids){
-    const total=all.filter(p=>matches(p,id)).length
-    if(!total)continue
+    if(!all.some(p=>matches(p,id)))continue
     const button=create('button'),count=create('small')
     button.value=id
-    count.textContent=total
     const name=labels[id]||topics[id]
-    button.setAttribute('aria-label',t(name+', '+total+(total===1?' project':' projects'),name+'，'+total+' 个项目'))
+    button.dataset.label=name
+    button.setAttribute('aria-controls','list')
     button.append(fieldMark(id),name,count)
     button.onclick=()=>{
       browsing=true
-      el('fieldMenu').open=false
-      el('pins').setAttribute('aria-pressed','false')
-      el('q').value=el('language').value=''
       el('topic').value=id
       update()
-      el('topic').focus({preventScroll:true})
-      el('projects').scrollIntoView({block:'start'})
     }
     el('groups').append(button)
   }
-  el('fieldMenu').hidden=!el('groups').childElementCount
-  el('fieldMenu').open=location.hash==='#fields'
-  el('fieldMenu').ontoggle=()=>{browsing=true;reflect()}
+  const menu=el('fieldMenu')
+  menu.hidden=!el('groups').childElementCount
+  // Never steal focus or close the controls on selection. Only an explicit
+  // collapse travels in the URL. Initial layout must not change a star link.
+  let open=menu.open=location.hash==='#fields'||params.get('fields')!=='0'
+  menu.ontoggle=()=>{
+    if(open===menu.open)return
+    open=menu.open
+    browsing=true
+    reflect()
+  }
+}
+function updateFields(pool,topic){
+  const top=id=>aiTopics.has(id)?'ai':id==='puzzles'?'math':id
+  const counts=new Map([['',pool.length]])
+  for(const p of pool){
+    const id=top(p.topic)
+    if(id)counts.set(id,(counts.get(id)||0)+1)
+  }
+  for(const item of el('groups').children){
+    const total=counts.get(item.value)||0, name=item.dataset.label
+    item.setAttribute('aria-pressed',String(item.value===top(topic)))
+    item.setAttribute('aria-label',t(name+', '+total+(total===1?' project':' projects'),name+'，'+total+' 个项目'))
+    item.lastElementChild.textContent=total
+  }
 }
 const exhibits=new Map([
   ['Myles-AI-Research/attention-visibility','attention'],
@@ -204,6 +220,7 @@ function reflect(){
   function address(cn){
     const query=new URLSearchParams()
     if(cn)query.set('lang','zh')
+    if(!el('fieldMenu').open)query.set('fields','0')
     if(el('pins').getAttribute('aria-pressed')==='true')query.set('pins','1')
     if(el('topic').value)query.set('topic',el('topic').value)
     if(el('language').value)query.set('language',el('language').value)
@@ -256,14 +273,20 @@ function plot(){
     .filter(([a,b])=>pins[a]&&pins[b]).map(([a,b])=>'M'+xy(pins[a])+'L'+xy(pins[b])).join(''))
 }
 function update(){
+  // A longer project name or an empty result can resize the sky above the
+  // directory. Keep the controls under the pointer when filtering below it.
+  const anchor=browsing&&!el('projects').hidden?el('projects'):null
+  const before=anchor?.getBoundingClientRect().top
+  if(anchor)anchor.style.setProperty('--overshoot',Math.min(260,Math.max(0,-before))+'px')
   const q=el('q').value.toLowerCase().trim()
   const lang=el('language').value
   const onlyPins=el('pins').getAttribute('aria-pressed')==='true'
   const topic=el('topic').value
-  for(const item of el('groups').children)item.setAttribute('aria-pressed',String(item.value===topic))
-  shown=all.filter(p=>(!onlyPins||p.pin)&&(!lang||p.language===lang)&&matches(p,topic)&&
+  const pool=all.filter(p=>(!onlyPins||p.pin)&&(!lang||p.language===lang)&&
     [p.name,p.description,p.zh,p.en,topics[p.topic],fields.get(p.topic)?.search]
       .join(' ').toLowerCase().includes(q))
+  updateFields(pool,topic)
+  shown=pool.filter(p=>matches(p,topic))
   el('matches').textContent=shown.length
   el('reset').hidden=!(topic||onlyPins||lang||q||el('sort').value==='stars')
   if(el('sort').value==='stars')shown.sort((a,b)=>b.stars-a.stars)
@@ -293,6 +316,10 @@ function update(){
   received.textContent=t(stars+(stars===1?' star':' stars'),'收到 '+stars+' 个星标')
   el('count').replaceChildren(projects,received)
   choose(shown.includes(current)?current:shown[0])
+  if(anchor && before<innerHeight){
+    const shift=anchor.getBoundingClientRect().top-before
+    if(Math.abs(shift)>.5)scrollBy({top:shift,behavior:'instant'})
+  }
 }
 el('random').onclick=()=>{
   browsing=false

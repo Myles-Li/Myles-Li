@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" id="night" width="100%" height="341" role="img">
-<title>I first asked AI for help with a matrix multiplication problem. I didn’t solve it, but I got hooked on finding good questions. I like ones I can explain in a few sentences and try out on my laptop. I pick problems with Codex and other AI assistants. They do most of the reading, math, coding, testing and writing. When I can’t follow a step, I ask, “How can I check this myself?” My notes explain what to run and what Lean verified. I need someone to Lean on.</title>
+<title>Sometimes I bring a rough idea to Codex and it takes a few conversations to work out what the question is. Other times I ask it to suggest a few problems. We look at what’s already been done before picking one. I usually have a few projects going at once. Codex and other AI assistants do most of the reading, math, coding, experiments and writing. I decide what to try next and often ask AI to review the work in a separate chat before I publish it. I need someone to Lean on.</title>
 <style>:root {
   --ink: #1f2328;
   --body: #273342;
@@ -94,8 +94,8 @@ div[lang="zh"] { line-height:1.67; text-autospace:no-autospace }
 }
 </style>
 <foreignObject width="100%" height="100%">
-<div xmlns="http://www.w3.org/1999/xhtml" lang="en" class="story"><p>I first asked AI for help with a matrix multiplication problem. I didn’t solve it, but I got hooked on finding good questions. I like ones I can explain in a few sentences and try out <span class="keep">on my laptop.</span></p>
-<p>I pick problems with Codex and other AI assistants. They do most of the reading, math, coding, testing and writing. When I can’t follow a step, I ask, “How can I check this myself?” My notes explain what to run and what Lean verified.</p>
+<div xmlns="http://www.w3.org/1999/xhtml" lang="en" class="story"><p>Sometimes I bring a rough idea to Codex and it takes a few conversations to work out what the question is. Other times I ask it to suggest a few problems. We look at what’s already been done before picking one.</p>
+<p>I usually have a few projects going at once. Codex and other AI assistants do most of the reading, math, coding, experiments and writing. I decide what to try next and often ask AI to review the work in a separate chat before I publish it.</p>
 <div class="joke"><i>I need someone to <b>Lean</b> on.</i></div></div>
 </foreignObject>
 </svg>

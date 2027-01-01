@@ -20,6 +20,8 @@ for (const lang of ['en', 'zh']) {
   const intro = md.split('<a href="' + lab + '">')[1]?.split('</a>')[0]
   assert(intro && intro.includes('gallery-60-'+lang+'.svg'))
   assert(!md.includes('AI for Math ↔ Math for AI'))
+  const story = md.match(/<img width="100%" src="\.\/assets\/profile\/note-\d+-(?:en|zh)\.svg" alt="([^"]+)"/)
+  assert(story && !/[“”「」]/.test(story[1]), 'Do not invent first-person quotations')
   assert(!/\b\d+ AI projects|\d+ 个 AI 项目/.test(md))
   assert(md.includes('I need someone to Lean on.') && md.includes('100/100'))
   assert(md.includes('<a href="https://github.com/Myles-Math-Research/matmul-4x4-rank-41">'))

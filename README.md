@@ -57,7 +57,7 @@
   <source media="(prefers-color-scheme: dark) and (max-width: 1278px)" width="100%" srcset="./assets/profile/note-217-en.svg#night">
   <source media="(max-width: 1278px)" width="100%" srcset="./assets/profile/note-217-en.svg">
   <source media="(prefers-color-scheme: dark)" width="100%" srcset="./assets/profile/note-195-en.svg#night">
-  <img width="100%" src="./assets/profile/note-195-en.svg" alt="I first asked AI for help with a matrix multiplication problem. I didn’t solve it, but I got hooked on finding good questions. I like ones I can explain in a few sentences and try out on my laptop. I pick problems with Codex and other AI assistants. They do most of the reading, math, coding, testing and writing. When I can’t follow a step, I ask, “How can I check this myself?” My notes explain what to run and what Lean verified. I need someone to Lean on.">
+  <img width="100%" src="./assets/profile/note-195-en.svg" alt="Sometimes I bring a rough idea to Codex and it takes a few conversations to work out what the question is. Other times I ask it to suggest a few problems. We look at what’s already been done before picking one. I usually have a few projects going at once. Codex and other AI assistants do most of the reading, math, coding, experiments and writing. I decide what to try next and often ask AI to review the work in a separate chat before I publish it. I need someone to Lean on.">
 </picture>
 </p>
 

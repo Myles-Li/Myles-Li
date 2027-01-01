@@ -118,30 +118,30 @@ def story(lang):
         bio = ('我是 <strong>Myles</strong>，在天普大学日本校区<br class="tiny"/>'
                '<span class="keep">读计算机科学，</span>今年大二。<br class="tiny"/><br class="wide"/>'
                '平时用 Python 和 Java，<br class="tiny"/>正在找 AI 方向的实习和研究机会。')
-        idea = ('起初，我想看看 AI 能不能帮我解一道矩阵乘法题。题没解出来，我倒是喜欢上了找题。'
-                '我偏爱那些几句话就能讲清楚，拿台笔记本就能动手试的问题。')
-        work = ('我和 Codex 等 AI 助手一起选题，查文献、推导、编程、测试和写作大多由它们完成。'
-                '遇到没看懂的地方，我会问「这一步我自己怎么验？」项目里写了复现方法和 Lean 核验的范围。')
+        idea = ('有时我只有个模糊的想法，跟 Codex 聊过几轮，才知道自己想问的究竟是什么。'
+                '有时我直接让它推荐几道题，再一起看看别人做到了哪一步，挑一道接着做。')
+        work = ('我通常会同时跟进几道题，看进展再决定接下来试什么。查文献、做推导、写代码、跑实验和写文章，'
+                '大多由 Codex 等 AI 助手完成。发布前，我也常让 AI 在另一个对话里单独复核一遍。')
         bio_sizes = [(406,101), (525,84), (582,81), (767,60), (871,84), (1240,62), (None,61)]
         note_sizes = [(340,384), (353,338), (378,322), (449,286), (529,281), (596,250),
                       (767,233), (871,266), (1116,235), (1240,206), (None,180)]
-        phrases = ['矩阵乘法题。', '怎么验？」']
+        phrases = ['聊过几轮，']
     else:
         bio = ('I’m <strong>Myles</strong>, a second-year <span class="cs-short">CS</span>'
                '<span class="cs-long">computer science</span> student '
                '<span class="campus">at Temple University, Japan Campus.</span> '
                '<span class="campus">I use Python</span> and Java, and I’m looking for AI internships '
                'and <span class="campus">research opportunities.</span>')
-        idea = ('I first asked AI for help with a matrix multiplication problem. I didn’t solve it, '
-                'but I got hooked on finding good questions. I like ones I can explain in a few sentences '
-                'and try out on my laptop.')
-        work = ('I pick problems with Codex and other AI assistants. They do most of the reading, math, coding, '
-                'testing and writing. When I can’t follow a step, I ask, “How can I check this myself?” '
-                'My notes explain what to run and what Lean verified.')
+        idea = ('Sometimes I bring a rough idea to Codex and it takes a few conversations to work out what '
+                'the question is. Other times I ask it to suggest a few problems. We look at what’s already '
+                'been done before picking one.')
+        work = ('I usually have a few projects going at once. Codex and other AI assistants do most of the '
+                'reading, math, coding, experiments and writing. I decide what to try next and often ask AI '
+                'to review the work in a separate chat before I publish it.')
         bio_sizes = [(353,141), (392,119), (510,104), (525,100), (767,81), (871,104), (1125,82), (None,57)]
         note_sizes = [(349,423), (385,381), (415,341), (507,327), (612,285), (767,249), (815,324),
                       (897,277), (1011,249), (1168,236), (1278,217), (None,195)]
-        phrases = ['on my laptop.']
+        phrases = ['a separate chat.']
     bio_text = ET.fromstring('<p>'+bio.replace('<span class="cs-short">CS</span>', '')+'</p>')
     intro = block('bio', lang, 'bio', bio_sizes, ''.join(bio_text.itertext()), f'<p>{bio}</p>')
     note = f'<p>{idea}</p>\n<p>{work}</p>'

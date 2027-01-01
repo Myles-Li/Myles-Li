@@ -61,7 +61,7 @@ svg{position:absolute;inset:0;pointer-events:none;width:100%;height:100%}
 #q{cursor:text;min-width:140px;flex:1}
 #q::placeholder{color:var(--muted)}
 #pins[aria-pressed=true]{color:var(--gold)}
-#projects{scroll-margin-top:0}
+#projects{scroll-margin-top:0;min-height:calc(100svh + var(--overshoot,0px))}
 #projectHead{position:relative;isolation:isolate;padding:40px 0 24px;text-shadow:0 1px 6px #010411}
 #projectHead:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.95;background:url(sky.webp?v=earthrise3) center 72%/100% auto no-repeat;mask-image:radial-gradient(ellipse 45% 50% at 51% 51%,black,transparent)}
 #projectHead .refs{gap:12px 20px}
@@ -73,7 +73,6 @@ svg{position:absolute;inset:0;pointer-events:none;width:100%;height:100%}
 #projectHead #matches{color:var(--muted);font-size:.68em;margin-left:.55em;font-variant-numeric:tabular-nums}
 #projectHead a,#material{color:var(--ice);font-size:14px}
 #projectHead a:hover,.refs a:hover,.row a:hover{color:var(--gold)}
-#projectHead:has(+ #fieldMenu[open]) .refs a:not(#top){display:none}
 #fieldMenu{color:var(--ice);border-top:1px solid var(--line);scroll-margin-top:20px}
 #fieldMenu summary{display:flex;align-items:center;gap:12px;list-style:none;cursor:pointer;font-size:15px;min-height:48px}
 #fieldMenu summary::-webkit-details-marker{display:none}
@@ -81,11 +80,21 @@ svg{position:absolute;inset:0;pointer-events:none;width:100%;height:100%}
 #fieldMenu[open] summary:after{transform:translateY(2px) rotate(-135deg)}
 #fieldMenu summary:hover{color:var(--gold)}
 #groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(242px,100%),1fr));gap:0 clamp(18px,3vw,48px);padding-bottom:18px}
+#groups:has(:nth-child(11)){max-height:clamp(250px,40svh,420px);overflow-y:auto;scrollbar-color:#72829b transparent;scrollbar-width:thin;padding-inline:5px}
 #groups button{min-width:0;display:flex;align-items:center;gap:13px;min-height:78px;padding:8px 4px;line-height:1.4;text-align:left;overflow-wrap:anywhere;color:#f3f7ff;font:400 20px/1.35 var(--serif);border-top:1px solid #9bc5ff20}
 #groups button:hover,#groups button[aria-pressed=true]{color:var(--gold)}
+#groups button[aria-pressed=true]{border-color:#ffc58099;background:linear-gradient(#ffc5800c,transparent)}
+#groups button:focus-visible{outline-offset:-2px}
 #groups img,#groups svg{position:static;width:48px;height:48px;flex:none;filter:drop-shadow(0 0 9px #78bfff44)}
 #groups small{margin-left:auto;flex:none;color:var(--ice);font:400 16px Manrope,system-ui,sans-serif;font-variant-numeric:tabular-nums}
 #groups button[aria-pressed=true] small{color:var(--gold)}
+@media(min-width:1300px){
+ #groups:has(>:nth-child(6):last-child){grid-template-columns:repeat(6,minmax(0,1fr));column-gap:clamp(14px,1.4vw,32px)}
+ #groups:has(>:nth-child(6):last-child) button{gap:9px;font-size:18px}
+}
+@media(min-width:840px) and (max-width:1299px){
+ #groups:has(>:nth-child(6):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
+}
 :lang(zh) #groups button{font-size:17px}
 @media(max-width:550px){
  #groups{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px;padding-bottom:12px}
@@ -264,6 +273,6 @@ footer{color:var(--muted)}
   <a href="https://github.com/Myles-Physics-Research/.github/blob/main/profile/README.zh.md">物理</a></p>
 </noscript>
 </main>
-<script src="atlas.js?v=18"></script>
+<script src="atlas.js?v=19"></script>
 </body>
 </html>
