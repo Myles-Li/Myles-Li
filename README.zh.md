@@ -38,7 +38,7 @@
   <source media="(prefers-color-scheme: dark) and (max-width: 975px)" width="100%" srcset="./assets/profile/research-82-zh.svg#night">
   <source media="(max-width: 975px)" width="100%" srcset="./assets/profile/research-82-zh.svg">
   <source media="(prefers-color-scheme: dark)" width="100%" srcset="./assets/profile/research-62-zh.svg#night">
-  <img width="100%" src="./assets/profile/research-62-zh.svg" alt="AI for Math ↔ Math for AI · 32 项 AI 研究">
+  <img width="100%" src="./assets/profile/research-62-zh.svg" alt="AI for Math ↔ Math for AI · AI 研究">
 </picture>
 </a>
 </p>

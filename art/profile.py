@@ -151,7 +151,7 @@ def story(lang):
         note = note.replace(phrase, f'<span class="keep">{phrase}</span>')
     note += '\n<div class="joke"><i>I need someone to <b>Lean</b> on.</i></div>'
     body = block('note', lang, 'story', note_sizes, f'{idea} {work} {JOKE}', note)
-    label = f'{research.COUNT} 项 AI 研究' if zh else f'{research.COUNT} AI projects'
+    label = 'AI 研究' if zh else 'AI Research'
     destination = research.GIT + ('/.github/blob/main/profile/README.zh.md' if zh else '')
     content = (f'<div class="headline"><b>AI for Math</b>{ARCS}<b>Math for AI</b></div>'
                f'<div class="trail">{research.stream()}</div>'

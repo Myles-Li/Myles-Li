@@ -16,7 +16,19 @@ for (const lang of ['en', 'zh']) {
   const index = readFileSync(join(root, name), 'utf8')
   const organization = 'https://github.com/Myles-AI-Research'
   const destination = lang === 'en' ? organization : organization + '/.github/blob/main/profile/README.zh.md'
-  assert(md.includes('<a href="' + destination + '">'))
+  // The organization changes independently of the profile's local project list.
+  const researchLabel = lang === 'en' ? 'AI Research' : 'AI 研究'
+  const researchTitle = 'AI for Math ↔ Math for AI · ' + researchLabel
+  const banner = md.split('<a href="' + destination + '">').slice(1)
+    .map(part => part.split('</a>')[0]).find(part => part.includes('research-62-'))
+  assert(banner && banner.includes('alt="' + researchTitle + '"'))
+  for (const height of [62, 82]) {
+    const file = 'research-' + height + '-' + lang + '.svg'
+    const svg = readFileSync(join(root, 'assets', 'profile', file), 'utf8')
+    assert(banner.includes(file + '"') && banner.includes(file + '#night"'), file)
+    assert(svg.includes('<title>' + researchTitle + '</title>'), file)
+    assert(svg.includes('<div class="entry">' + researchLabel + '<svg'), file)
+  }
   assert(md.includes('<a href="https://github.com/Myles-Math-Research/matmul-4x4-rank-41">'))
   assert(md.includes('atlas.html' + (lang === 'en' ? '' : '?lang=zh') + '#projects'))
   const demo = readFileSync(join(root, 'assets', 'profile', 'demo-' + lang + '.svg'), 'utf8')

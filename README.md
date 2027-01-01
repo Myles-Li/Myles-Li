@@ -40,7 +40,7 @@
   <source media="(prefers-color-scheme: dark) and (max-width: 975px)" width="100%" srcset="./assets/profile/research-82-en.svg#night">
   <source media="(max-width: 975px)" width="100%" srcset="./assets/profile/research-82-en.svg">
   <source media="(prefers-color-scheme: dark)" width="100%" srcset="./assets/profile/research-62-en.svg#night">
-  <img width="100%" src="./assets/profile/research-62-en.svg" alt="AI for Math ↔ Math for AI · 32 AI projects">
+  <img width="100%" src="./assets/profile/research-62-en.svg" alt="AI for Math ↔ Math for AI · AI Research">
 </picture>
 </a>
 </p>
