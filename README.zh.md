@@ -2,7 +2,7 @@
 
 [English](README.md) · [探索天秤座](https://myles-li.github.io/Myles-Li/atlas.html?lang=zh) · [AI 研究](https://github.com/Myles-AI-Research/.github/blob/main/profile/README.zh.md) · [计算机科学](https://github.com/Myles-CS-Research/.github/blob/main/profile/README.zh.md) · [数学与组合谜题](https://github.com/Myles-Math-Research/.github/blob/main/profile/README.zh.md) · [理论物理](https://github.com/Myles-Physics-Research/.github/blob/main/profile/README.zh.md)
 
-[![317 · 2026-11-07 – 2027-01-01](libra-zh.svg)](https://myles-li.github.io/Myles-Li/atlas.html?lang=zh)
+[![318 · 2026-11-07 – 2027-01-01](libra-zh.svg)](https://myles-li.github.io/Myles-Li/atlas.html?lang=zh)
 
 天秤座的亮星按 GitHub 置顶顺序分配。下方每条光线代表近八周内有贡献的一天，越高代表贡献越多。金色标出贡献数达到峰值的首日和末日。
 
