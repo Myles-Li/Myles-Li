@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" lang="zh" viewBox="0 0 1000 500" width="1000" height="500" role="img">
-<title>Libra · 77 个项目 · 收到 5 个星标</title>
+<title>Libra · 78 个项目 · 收到 5 个星标</title>
 <metadata>Copyright 2014 The Source Serif 4 Project Authors (https://github.com/adobe-fonts/source-serif)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
@@ -224,9 +224,10 @@ svg[lang="zh"] text:not(.title){font-family:SourceSerif,LibraCaption,'Songti SC'
  M264 65L289 0L314 65 M271 46H307"/>
 <path transform="translate(422 176)" d="M-12 12L12 -12M-10 -12H12V10" fill="none" stroke="#ffcfaa" stroke-width="3"/>
 <style>.phone-totals{transform-origin:78px 289px}@media(max-width:365px){.phone-totals{transform:translateY(7px) scale(1.21)}}@media(max-width:320px){.phone-totals{transform:translateY(7px) scale(1.30)}}</style><g class="phone-totals">
-<text x="78" y="289" text-anchor="start" font-size="38" class="ice number" letter-spacing="0">77 个项目</text><g transform="translate(319.7 275.1) scale(1.583)"><title>收到 5 个星标</title><path class="marker" d="M0-11 3-3.8 10.6-3.3 4.6 1.8 6.5 9 0 5.1 -6.5 9 -4.6 1.8 -10.6-3.3 -3-3.8Z"/></g><text x="354.3" y="289" text-anchor="start" font-size="38" class="gold number" letter-spacing="0">5</text>
+<text x="78" y="289" text-anchor="start" font-size="38" class="ice number" letter-spacing="0">78 个项目</text><g transform="translate(319.7 275.1) scale(1.583)"><title>收到 5 个星标</title><path class="marker" d="M0-11 3-3.8 10.6-3.3 4.6 1.8 6.5 9 0 5.1 -6.5 9 -4.6 1.8 -10.6-3.3 -3-3.8Z"/></g><text x="354.3" y="289" text-anchor="start" font-size="38" class="gold number" letter-spacing="0">5</text>
 </g>
 <path d="M810.9 145.3L722.6 50.2M722.6 50.2L659.9 127.5M659.9 127.5L766.3 277.3M766.3 277.3L810.9 145.3M659.9 127.5L598.1 155.2M598.1 155.2L654.9 318.0" fill="none" stroke="#c9e0ff" stroke-width="1.8" opacity=".62"/>
+<g transform="translate(439.5 206.4)"><circle r="9" fill="url(#glow)"/><circle r="1.6" fill="#dbeeff"/></g>
 <g transform="translate(550.2 59.6)"><circle r="9" fill="url(#glow)"/><circle r="1.6" fill="#dbeeff"/></g>
 <g transform="translate(444.0 156.5)"><circle r="9" fill="url(#glow)"/><circle r="1.6" fill="#dbeeff"/></g>
 <g transform="translate(916.5 299.3)"><circle r="9" fill="url(#glow)"/><circle r="1.6" fill="#dbeeff"/></g>
@@ -241,7 +242,7 @@ svg[lang="zh"] text:not(.title){font-family:SourceSerif,LibraCaption,'Songti SC'
 <g transform="translate(587.1 269.7)"><circle r="9" fill="url(#glow)"/><circle r="1.6" fill="#dbeeff"/></g>
 <g transform="translate(466.5 126.9)"><circle r="9" fill="url(#glow)"/><circle r="1.6" fill="#dbeeff"/></g>
 <g transform="translate(765.3 58.5)"><circle r="9" fill="url(#glow)"/><circle r="1.6" fill="#dbeeff"/></g>
-<g transform="translate(440.4 207.5)"><circle r="9" fill="url(#glow)"/><circle r="1.6" fill="#dbeeff"/></g>
+<g transform="translate(685.2 173.8)"><circle r="9" fill="url(#glow)"/><circle r="1.6" fill="#dbeeff"/></g>
 <g transform="translate(827.4 145.2)"><circle r="9" fill="url(#glow)"/><circle r="1.6" fill="#dbeeff"/></g>
 <g transform="translate(868.8 200.3)"><circle r="9" fill="url(#glow)"/><circle r="1.6" fill="#dbeeff"/></g>
 <g transform="translate(588.9 308.4)"><circle r="9" fill="url(#glow)"/><circle r="1.6" fill="#dbeeff"/></g>

@@ -1,5 +1,19 @@
 [
   {
+    "name": "listing-to-enumeration",
+    "full_name": "Myles-CS-Research/listing-to-enumeration",
+    "language": "Lean",
+    "stars": 0,
+    "pushed": "2027-01-01T11:54:31Z",
+    "description": "Deterministic listing to enumeration with near-linear depth overhead, worst-case delay bounds, Lean 4 proofs and reproducible checks.",
+    "x": 25,
+    "y": 172,
+    "en": "From Listing to Enumeration with Near-Linear Depth Overhead",
+    "pdf": "paper/paper.pdf",
+    "lean": "lean/Listing/Main.lean",
+    "zh": "能否更早开始输出，且每条都不用久等？"
+  },
+  {
     "name": "prefix-order-menus",
     "full_name": "Myles-CS-Research/prefix-order-menus",
     "language": "Lean",
@@ -190,8 +204,8 @@
     "stars": 0,
     "pushed": "2027-01-01T05:26:59Z",
     "description": "Sharp worst-case thresholds for retaining alternatives with Softmax, Lean proofs, and reproducible tests of late queries in two Transformers.",
-    "x": 26,
-    "y": 173
+    "x": 298,
+    "y": 140
   },
   {
     "name": "shared-witness-or-codes",

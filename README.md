@@ -8,10 +8,11 @@ The brightest stars in Libra show my pinned projects in GitHub order. Each ray s
 
 Stars and languages cover public projects on my personal account and in my research organizations. Forks and profile repositories are excluded. Contributions come from my public GitHub calendar. Projects are sorted by latest push, in UTC+9.
 
-Projects by primary language  ·  Lean 55  ·  Python 14  ·  TeX 7  ·  Java 1
+Projects by primary language  ·  Lean 56  ·  Python 14  ·  TeX 7  ·  Java 1
 
 | Project | Pin | Stars | Primary language | Last push |
 | --- | --- | ---: | --- | --- |
+| [listing-to-enumeration](https://github.com/Myles-CS-Research/listing-to-enumeration) |  | 0 | Lean | 2027-01-01 20:54 |
 | [prefix-order-menus](https://github.com/Myles-CS-Research/prefix-order-menus) |  | 0 | Lean | 2027-01-01 19:57 |
 | [random-order-k-server](https://github.com/Myles-CS-Research/random-order-k-server) |  | 0 | Lean | 2027-01-01 19:00 |
 | [two-round-color-reduction](https://github.com/Myles-CS-Research/two-round-color-reduction) |  | 0 | Lean | 2027-01-01 18:55 |

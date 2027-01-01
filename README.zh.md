@@ -8,10 +8,11 @@
 
 星标和主要语言统计涵盖个人账号与各研究组织的公开项目，排除 fork 和主页仓库。贡献数据取自 GitHub 公开日历。项目按最近推送时间排列，时区为 UTC+9。
 
-按主要语言统计项目数  ·  Lean 55  ·  Python 14  ·  TeX 7  ·  Java 1
+按主要语言统计项目数  ·  Lean 56  ·  Python 14  ·  TeX 7  ·  Java 1
 
 | 项目 | 置顶星位 | 星标 | 主要语言 | 最近推送 |
 | --- | --- | ---: | --- | --- |
+| [listing-to-enumeration](https://github.com/Myles-CS-Research/listing-to-enumeration) |  | 0 | Lean | 2027-01-01 20:54 |
 | [prefix-order-menus](https://github.com/Myles-CS-Research/prefix-order-menus) |  | 0 | Lean | 2027-01-01 19:57 |
 | [random-order-k-server](https://github.com/Myles-CS-Research/random-order-k-server) |  | 0 | Lean | 2027-01-01 19:00 |
 | [two-round-color-reduction](https://github.com/Myles-CS-Research/two-round-color-reduction) |  | 0 | Lean | 2027-01-01 18:55 |
