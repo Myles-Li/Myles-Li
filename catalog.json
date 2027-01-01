@@ -92,8 +92,10 @@
     "description": "How many Gaussian mixtures share four moments? For n ≥ 7, a general n-dimensional mixture of n + 2 components has exactly two complex explanations up to permutation.",
     "x": 366,
     "y": 94,
+    "en": "Generic Fibers of the Four-Moment Map for Gaussian Mixtures",
     "pdf": "manuscript/paper.pdf",
-    "lean": "lean/Main.lean"
+    "lean": "lean/Main.lean",
+    "zh": "高斯混合的前四阶矩能确定几套参数？"
   },
   {
     "name": "plucker-monomial-points",
@@ -104,8 +106,10 @@
     "description": "When points collide in three dimensions, do six extra tangent directions force the same local shape at every monomial point?",
     "x": 178,
     "y": 104,
+    "en": "When points collide in three dimensions, do six extra tangent directions force the same local shape at every monomial point?",
     "pdf": "manuscript/paper.pdf",
-    "lean": "lean/Acceptance.lean"
+    "lean": "lean/Acceptance.lean",
+    "zh": "三维空间里的点重合时，如果切空间多出六维，所有单项式点的奇异部分都一样吗？"
   },
   {
     "name": "dirichlet-ball-saddles",
@@ -116,8 +120,10 @@
     "description": "The three-dimensional ball is a saddle for infinitely many complete sums of Dirichlet eigenvalues.",
     "x": 515,
     "y": 277,
+    "en": "The three-dimensional ball is a saddle for infinitely many complete sums of Dirichlet eigenvalues.",
     "pdf": "manuscript/paper.pdf",
-    "lean": "proof/Ball.lean"
+    "lean": "proof/Ball.lean",
+    "zh": "保持体积不变，把三维球稍微捏一下，前若干个振动频率的平方和能否有时变大，有时变小？"
   },
   {
     "name": "bounded-tree-percolation",
@@ -128,8 +134,10 @@
     "description": "Dynamical percolation on bounded-degree trees. A sharp branching threshold for survival intervals without adjacent gaps.",
     "x": 450,
     "y": 196,
+    "en": "Dynamical percolation on bounded-degree trees. A sharp branching threshold for survival intervals without adjacent gaps.",
     "pdf": "paper/paper.pdf",
-    "lean": "lean/BoundedTree.lean"
+    "lean": "lean/BoundedTree.lean",
+    "zh": "树根持续连通到无穷远一段时间后，能否在这段连通结束后立即反复断开和恢复？"
   },
   {
     "name": "proportional-rank-selection",
@@ -140,8 +148,10 @@
     "description": "When is a risky choice worth taking? Sharp failure probabilities and optimal cutoffs in the Gusein-Zade secretary problem.",
     "x": 325,
     "y": 109,
+    "en": "When is a risky choice worth taking? Sharp failure probabilities and optimal cutoffs in the Gusein-Zade secretary problem.",
     "pdf": "manuscript/paper.pdf",
-    "lean": "lean/RankSelection.lean"
+    "lean": "lean/RankSelection.lean",
+    "zh": "只见相对名次，何时值得冒险选人？"
   },
   {
     "name": "rendezvous-deadline",
@@ -152,8 +162,10 @@
     "description": "Can varying how long to wait help two people meet? Quadratic deadline bounds and the cost of fixed waiting in symmetric rendezvous, with Lean 4.",
     "x": 26,
     "y": 143,
+    "en": "Can varying how long to wait help two people meet? Quadratic deadline bounds and the cost of fixed waiting in symmetric rendezvous, with Lean 4.",
     "pdf": "paper.pdf",
-    "lean": "formal/Acceptance.lean"
+    "lean": "formal/Acceptance.lean",
+    "zh": "时间还差一点才够走完四轮，随机决定等多久能让两个人更容易遇见吗？"
   },
   {
     "name": "Cijian",
@@ -174,8 +186,10 @@
     "description": "How many independent readings of a four-level clock rule out every joint law of classical phases?",
     "x": 457,
     "y": 40,
+    "en": "Can a quantum clock alone rule out classical phase noise?",
     "pdf": "manuscript/paper.pdf",
-    "lean": "Lean/Clock/Main.lean"
+    "lean": "Lean/Clock/Main.lean",
+    "zh": "只看量子钟的读数，能排除经典相位噪声吗？"
   },
   {
     "name": "cyclic-flrw-past",
@@ -186,8 +200,10 @@
     "description": "Can a cyclic flat universe be continued through its infinite past? Continuous Lorentzian extensions and a Lean 4 proof.",
     "x": 196,
     "y": 194,
+    "en": "Can a flat cyclic universe extend beyond its past boundary?",
     "pdf": "manuscript/paper.pdf",
-    "lean": "Cyclic/Classification.lean"
+    "lean": "Cyclic/Classification.lean",
+    "zh": "经历了无穷多次循环的平直宇宙，还能往过去延伸吗？"
   },
   {
     "name": "remnant-ray-memory",
@@ -198,8 +214,10 @@
     "description": "How late can a black hole radiate and still erase a ray delay? Sharp bounds and smooth recovery in a spherical model, with Lean 4 proofs.",
     "x": 498,
     "y": 212,
+    "en": "How late can a black hole radiate and still erase a light signal’s delay?",
     "pdf": "manuscript/paper.pdf",
-    "lean": "LeanAcceptance.lean"
+    "lean": "LeanAcceptance.lean",
+    "zh": "黑洞若要消除光信号的延迟，最晚何时必须释放能量？"
   },
   {
     "name": "cmb-matched-circles",
@@ -210,8 +228,10 @@
     "description": "When do matched circles distinguish third-turn and sixth-turn flat universes? Sharp follow-up bounds and Lean 4 proofs.",
     "x": 174,
     "y": 152,
+    "en": "When can matched circles in the microwave sky distinguish two cosmic topologies?",
     "pdf": "manuscript/paper.pdf",
-    "lean": "CMB.lean"
+    "lean": "CMB.lean",
+    "zh": "微波背景中的配对圆何时能区分两种宇宙拓扑？"
   },
   {
     "name": "bounce-spectrum-depth",
@@ -222,8 +242,10 @@
     "description": "Smooth cosmological bounces with identical graviton counts and different minima, with Lean 4 proofs and phase recovery bounds.",
     "x": 93,
     "y": 260,
+    "en": "Can the graviton number spectrum tell us how small the universe was at the bounce?",
     "pdf": "manuscript/paper.pdf",
-    "lean": "lean/Bounce/Comparison.lean"
+    "lean": "lean/Bounce/Comparison.lean",
+    "zh": "从引力子数谱能看出宇宙反弹时的最小尺度因子吗？"
   },
   {
     "name": "milne-signal-dimension",
@@ -234,8 +256,10 @@
     "description": "Sharp time and redshift bounds in Milne cosmology, with a partial Lean 4 verification and reproducible signal experiments.",
     "x": 154,
     "y": 212,
+    "en": "Can signal arrival times tell us how many spatial dimensions a Milne universe has?",
     "pdf": "paper/paper.pdf",
-    "lean": "lean/Milne/Statement.lean"
+    "lean": "lean/Milne/Statement.lean",
+    "zh": "从信号到达的时间，能推断米尔恩宇宙有几个空间维度吗？"
   },
   {
     "name": "golden-dispersion",
@@ -246,8 +270,10 @@
     "description": "How small can the largest empty rectangle be? Finite bounds and golden lattice limits for point configurations in a square.",
     "x": 521,
     "y": 125,
+    "en": "Must nearly optimal point patterns look locally like a golden lattice?",
     "pdf": "paper/paper.pdf",
-    "lean": "Verify.lean"
+    "lean": "Verify.lean",
+    "zh": "近乎最优的布点，局部一定像黄金格子吗？"
   },
   {
     "name": "buffon-wire",
@@ -258,8 +284,10 @@
     "description": "How should a wire be bent to hit parallel lines? Exact probabilities, optimal curves and the cost of using straight segments, with Lean 4 proofs.",
     "x": 111,
     "y": 36,
+    "en": "Why can every finite polygonal wire fall short in Buffon’s experiment?",
     "pdf": "paper.pdf",
-    "lean": "lean/WireAcceptance.lean"
+    "lean": "lean/WireAcceptance.lean",
+    "zh": "把弯铁丝抛到平行线上，为什么有些长度下任何有限折线都达不到最优？"
   },
   {
     "name": "block-overhang",
@@ -270,8 +298,10 @@
     "description": "How far can a stack of equal blocks reach? A finite cube-root bound with coefficient 2.31 and a Lean proof.",
     "x": 126,
     "y": 123,
+    "en": "How far can 1,000 identical blocks extend beyond the edge of a table?",
     "pdf": "paper.pdf",
-    "lean": "Overhang.lean"
+    "lean": "Overhang.lean",
+    "zh": "一千块相同的砖最多能伸出桌边多远？"
   },
   {
     "name": "floating-hexagon-period",
@@ -282,8 +312,10 @@
     "description": "The period of the floating hexagon decreases strictly with energy. A random triangle gives its return time and edge turn. Lean 4 proofs.",
     "x": 144,
     "y": 256,
+    "en": "How long does a floating hexagon take to recover its shape, and how far does an edge turn?",
     "pdf": "paper.pdf",
-    "lean": "formal/Verify.lean"
+    "lean": "formal/Verify.lean",
+    "zh": "浮体六边形恢复原来的形状要多久？这段时间里，一条边转过了多大的角度？"
   },
   {
     "name": "softmax-robustness",
@@ -294,8 +326,10 @@
     "description": "Equal entropy can hide a logarithmic gap in optimal perturbation radii for a shared softmax head.",
     "x": 303,
     "y": 29,
+    "en": "How differently can two softmax heads tolerate noise at the same perplexity?",
     "pdf": "manuscript/paper.pdf",
-    "lean": "Formal/Accepted.lean"
+    "lean": "Formal/Accepted.lean",
+    "zh": "困惑度相同，两个输出层的抗扰能力能差多少？"
   },
   {
     "name": "shifted-rational-runners",
@@ -306,8 +340,10 @@
     "description": "How many runners must be removed before adversarial starts matter less? Sharp gap asymptotics and one deletion order for every budget in a rational speed box, proved in Lean 4.",
     "x": 419,
     "y": 163,
+    "en": "How many runners with rational speeds must be removed to improve the gap under worst-case starting positions?",
     "pdf": "paper.pdf",
-    "lean": "lean/Check.lean"
+    "lean": "lean/Check.lean",
+    "zh": "跑者的速度都是分数，移走多少人才能改善最坏起点下的空隙？"
   },
   {
     "name": "four-state-tree-reconstruction",
@@ -318,8 +354,10 @@
     "description": "Balanced one-bit reports preserve root information on four-state broadcast trees when direct votes fail and full observations succeed.",
     "x": 411,
     "y": 62,
+    "en": "Can one bit from each leaf reveal whether the two coins at the root agree?",
     "pdf": "paper/paper.pdf",
-    "lean": "lean/Results.lean"
+    "lean": "lean/Results.lean",
+    "zh": "每个叶节点只能传回一位信息，怎样判断树根的两枚硬币是否同面？"
   },
   {
     "name": "weak-epsilon-nets",
@@ -330,8 +368,10 @@
     "description": "Quadratic lower bounds for weak epsilon-nets in six dimensions and improvements in higher dimensions",
     "x": 288,
     "y": 212,
+    "en": "In six dimensions, how many points are needed to hit every convex set containing at least 1% of the input?",
     "pdf": "paper/paper.pdf",
-    "lean": "lean/Audit.lean"
+    "lean": "lean/Audit.lean",
+    "zh": "在六维空间里，要命中每个包含至少 1% 输入点的凸集，至少需要多少个点？"
   },
   {
     "name": "rational-distance-space-curves",
@@ -342,8 +382,10 @@
     "description": "Rational distances on nonplanar space curves. A degree-five and degree-nine classification with explicit models and partial Lean verification.",
     "x": 284,
     "y": 59,
+    "en": "Which nonplanar algebraic curves contain infinitely many points at pairwise rational distances?",
     "pdf": "manuscript/paper.pdf",
-    "lean": "lean/Acceptance.lean"
+    "lean": "lean/Acceptance.lean",
+    "zh": "哪些非平面代数曲线上有无穷多个点，两两距离都是有理数？"
   },
   {
     "name": "individual-degree-sum-product",
@@ -354,8 +396,10 @@
     "description": "Sum-product growth for algebraic numbers of individually bounded degree, with sharp bounds on low-degree subsets of real counterexamples and Lean 4 proofs of the transfers.",
     "x": 610,
     "y": 132,
+    "en": "Can the sumset and product set both stay small if each algebraic number has bounded degree?",
     "pdf": "manuscript/paper.pdf",
-    "lean": "lean/Check.lean"
+    "lean": "lean/Check.lean",
+    "zh": "每个代数数的次数都有统一上界，和集与积集还能同时很小吗？"
   },
   {
     "name": "cycle-clique-multiplicity",
@@ -366,8 +410,10 @@
     "description": "Threshold Ramsey multiplicity for cycles versus cliques, with a sharp factorial lower bound and partial Lean verification.",
     "x": 570,
     "y": 226,
+    "en": "How many extra red cycles can it cost to avoid one blue clique?",
     "pdf": "manuscript/paper.pdf",
-    "lean": "lean/CycleClique.lean"
+    "lean": "lean/CycleClique.lean",
+    "zh": "少一个蓝团，要多出多少个红圈？"
   },
   {
     "name": "cycle-clique-critical",
@@ -378,8 +424,10 @@
     "description": "Classifying cycle–clique Ramsey critical colorings up to isomorphism, with sharp stability thresholds, exact counts and Lean proofs.",
     "x": 187,
     "y": 34,
+    "en": "How many Ramsey critical colorings avoid a given red cycle and blue clique?",
     "pdf": "manuscript/paper.pdf",
-    "lean": "lean/Acceptance.lean"
+    "lean": "lean/Acceptance.lean",
+    "zh": "同时避开指定长度的红圈和指定大小的蓝团，有多少种拉姆齐临界染色？"
   },
   {
     "name": "convex-lattice-rectangles",
@@ -390,8 +438,10 @@
     "description": "Discrete geometry of rectangles in convex lattice sets. Near-maximizers approach a disk, with a smaller shape correction determined by lattice directions.",
     "x": 591,
     "y": 275,
+    "en": "How many rectangles can a convex lattice set of a given size contain?",
     "pdf": "manuscript/paper.pdf",
-    "lean": "lean/Rectangles.lean"
+    "lean": "lean/Rectangles.lean",
+    "zh": "给定点数，无孔凸格点集最多能构成多少个矩形？"
   },
   {
     "name": "bipartite-crossings-minus-three-edges",
@@ -402,8 +452,10 @@
     "description": "Exact crossing numbers for odd-by-odd complete bipartite graphs after three independent edge deletions, with Lean proofs for polygonal drawings.",
     "x": 479,
     "y": 77,
+    "en": "Delete three disjoint edges from a complete bipartite graph with odd sides of size five or more. How many crossings remain necessary?",
     "pdf": "manuscript/paper.pdf",
-    "lean": "M3.lean"
+    "lean": "M3.lean",
+    "zh": "删去三条独立边后，完全二部图的交叉数是多少？这里两侧的顶点数都是不小于 5 的奇数。"
   },
   {
     "name": "centered-maxrl-weights",
@@ -424,8 +476,10 @@
     "description": "Exact crossing and independent odd crossing numbers of odd-by-odd complete bipartite graphs minus two independent edges. Includes a Lean 4 proof for polygonal drawings.",
     "x": 62,
     "y": 192,
+    "en": "Delete two disjoint edges from an odd-by-odd complete bipartite graph. What is its crossing number?",
     "pdf": "manuscript/paper.pdf",
-    "lean": "M2.lean"
+    "lean": "M2.lean",
+    "zh": "删去两条独立边后，两侧顶点数均为奇数的完全二部图还需要多少次交叉？"
   },
   {
     "name": "four-point-circles-13",
