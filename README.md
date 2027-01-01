@@ -1,8 +1,8 @@
 # Myles · Project atlas
 
-[中文](README.zh.md) · [Explore Libra](https://myles-li.github.io/Myles-Li/atlas.html) · [AI research](https://github.com/Myles-AI-Research) · [Computer science](https://github.com/Myles-CS-Research) · [Mathematics & puzzles](https://github.com/Myles-Math-Research) · [Physics](https://github.com/Myles-Physics-Research)
+[中文](README.zh.md) · [Explore Libra](https://myles-li.github.io/Myles-Li/atlas.html) · [Browse by field](https://myles-li.github.io/Myles-Li/atlas.html#fields) · [AI research](https://github.com/Myles-AI-Research) · [Computer science](https://github.com/Myles-CS-Research) · [Mathematics & puzzles](https://github.com/Myles-Math-Research) · [Physics](https://github.com/Myles-Physics-Research)
 
-[![318 · 2026-11-07 – 2027-01-01](libra.svg)](https://myles-li.github.io/Myles-Li/atlas.html)
+[![359 · 2026-11-07 – 2027-01-01](libra.svg)](https://myles-li.github.io/Myles-Li/atlas.html)
 
 The brightest stars in Libra show my pinned projects in GitHub order. Each ray shows a day with contributions in the last eight weeks. Taller rays mean more contributions. Gold marks the first and last days to reach the peak.
 
@@ -12,6 +12,46 @@ Projects by primary language  ·  Lean 52  ·  Python 14  ·  TeX 7  ·  Java 1
 
 | Project | Pin | Stars | Primary language | Last push |
 | --- | --- | ---: | --- | --- |
+| [milne-signal-dimension](https://github.com/Myles-Physics-Research/milne-signal-dimension) |  | 0 | Lean | 2027-01-01 14:27 |
+| [quantum-clock-readout](https://github.com/Myles-Physics-Research/quantum-clock-readout) |  | 0 | Lean | 2027-01-01 14:27 |
+| [isco-pressure-bounds](https://github.com/Myles-Physics-Research/isco-pressure-bounds) |  | 0 | Lean | 2027-01-01 14:27 |
+| [bounce-spectrum-depth](https://github.com/Myles-Physics-Research/bounce-spectrum-depth) |  | 0 | Lean | 2027-01-01 14:27 |
+| [cmb-matched-circles](https://github.com/Myles-Physics-Research/cmb-matched-circles) |  | 0 | Lean | 2027-01-01 14:27 |
+| [mf01-five-products](https://github.com/Myles-Math-Research/mf01-five-products) |  | 0 | Lean | 2027-01-01 14:27 |
+| [loopover-nrg-4x4](https://github.com/Myles-Math-Research/loopover-nrg-4x4) | σ | 0 | Lean | 2027-01-01 14:27 |
+| [unbiased-weighted-summation](https://github.com/Myles-AI-Research/unbiased-weighted-summation) |  | 0 | Lean | 2027-01-01 14:27 |
+| [individual-degree-sum-product](https://github.com/Myles-Math-Research/individual-degree-sum-product) |  | 0 | Lean | 2027-01-01 14:27 |
+| [softmax-tail-mass](https://github.com/Myles-AI-Research/softmax-tail-mass) |  | 0 | Lean | 2027-01-01 14:27 |
+| [source-count-audits](https://github.com/Myles-AI-Research/source-count-audits) |  | 0 | Python | 2027-01-01 14:27 |
+| [single-score-memory](https://github.com/Myles-AI-Research/single-score-memory) |  | 0 | TeX | 2027-01-01 14:27 |
+| [softmax-branch-survival](https://github.com/Myles-AI-Research/softmax-branch-survival) |  | 0 | Lean | 2027-01-01 14:26 |
+| [shared-witness-or-codes](https://github.com/Myles-AI-Research/shared-witness-or-codes) |  | 0 | Python | 2027-01-01 14:26 |
+| [short-menu-attention](https://github.com/Myles-AI-Research/short-menu-attention) |  | 0 | TeX | 2027-01-01 14:26 |
+| [sharded-nucleus-sampling](https://github.com/Myles-AI-Research/sharded-nucleus-sampling) | θ | 0 | Python | 2027-01-01 14:26 |
+| [shared-softmax-kl](https://github.com/Myles-AI-Research/shared-softmax-kl) |  | 0 | TeX | 2027-01-01 14:26 |
+| [robust-permutation-composition](https://github.com/Myles-AI-Research/robust-permutation-composition) |  | 0 | Python | 2027-01-01 14:26 |
+| [selective-recompute](https://github.com/Myles-AI-Research/selective-recompute) |  | 0 | Python | 2027-01-01 14:26 |
+| [ridge-gains](https://github.com/Myles-AI-Research/ridge-gains) |  | 0 | Python | 2027-01-01 14:26 |
+| [robust-latest-read](https://github.com/Myles-AI-Research/robust-latest-read) |  | 0 | Lean | 2027-01-01 14:26 |
+| [query-replay](https://github.com/Myles-AI-Research/query-replay) |  | 0 | TeX | 2027-01-01 14:25 |
+| [residual-freshness](https://github.com/Myles-AI-Research/residual-freshness) |  | 0 | Lean | 2027-01-01 14:25 |
+| [plan-checks](https://github.com/Myles-AI-Research/plan-checks) |  | 0 | Python | 2027-01-01 14:25 |
+| [parallel-sampling-shared-choices](https://github.com/Myles-AI-Research/parallel-sampling-shared-choices) |  | 0 | TeX | 2027-01-01 14:25 |
+| [masked-order-audit](https://github.com/Myles-AI-Research/masked-order-audit) |  | 0 | Lean | 2027-01-01 14:25 |
+| [moe-placement-regret](https://github.com/Myles-AI-Research/moe-placement-regret) | υ | 0 | Python | 2027-01-01 14:25 |
+| [jr313-lean](https://github.com/Myles-AI-Research/jr313-lean) | γ | 1 | Lean | 2027-01-01 14:25 |
+| [lora-merge-capacity](https://github.com/Myles-AI-Research/lora-merge-capacity) |  | 0 | Python | 2027-01-01 14:25 |
+| [grpo-rollout-limits](https://github.com/Myles-AI-Research/grpo-rollout-limits) |  | 0 | Lean | 2027-01-01 14:25 |
+| [grouped-moe-sign-feedback](https://github.com/Myles-AI-Research/grouped-moe-sign-feedback) |  | 0 | Lean | 2027-01-01 14:25 |
+| [finite-label-selection](https://github.com/Myles-AI-Research/finite-label-selection) |  | 0 | Lean | 2027-01-01 14:25 |
+| [first-symbol-memory](https://github.com/Myles-AI-Research/first-symbol-memory) |  | 0 | Lean | 2027-01-01 14:25 |
+| [distillation-span-audit](https://github.com/Myles-AI-Research/distillation-span-audit) |  | 0 | Python | 2027-01-01 14:24 |
+| [failure-records](https://github.com/Myles-AI-Research/failure-records) |  | 0 | Python | 2027-01-01 14:24 |
+| [bounded-training-targets](https://github.com/Myles-AI-Research/bounded-training-targets) |  | 0 | TeX | 2027-01-01 14:24 |
+| [adam-subspace-limits](https://github.com/Myles-AI-Research/adam-subspace-limits) |  | 0 | Python | 2027-01-01 14:24 |
+| [adam-restart-precision](https://github.com/Myles-AI-Research/adam-restart-precision) |  | 0 | Lean | 2027-01-01 14:24 |
+| [attention-visibility](https://github.com/Myles-AI-Research/attention-visibility) |  | 0 | Python | 2027-01-01 14:24 |
+| [kerr-shadow-geometry](https://github.com/Myles-Physics-Research/kerr-shadow-geometry) | α² | 0 | Lean | 2027-01-01 14:24 |
 | [sparse-dot-product-io](https://github.com/Myles-CS-Research/sparse-dot-product-io) |  | 0 | Lean | 2027-01-01 11:47 |
 | [dense-directed-shortest-paths](https://github.com/Myles-CS-Research/dense-directed-shortest-paths) |  | 0 | Lean | 2027-01-01 11:37 |
 | [two-checkpoint-replay](https://github.com/Myles-CS-Research/two-checkpoint-replay) |  | 0 | Lean | 2027-01-01 11:24 |
@@ -25,12 +65,8 @@ Projects by primary language  ·  Lean 52  ·  Python 14  ·  TeX 7  ·  Java 1
 | [proportional-rank-selection](https://github.com/Myles-Math-Research/proportional-rank-selection) |  | 0 | Lean | 2027-01-01 00:13 |
 | [rendezvous-deadline](https://github.com/Myles-Math-Research/rendezvous-deadline) |  | 0 | Lean | 2026-12-31 23:58 |
 | [Cijian](https://github.com/Myles-Li/Cijian) |  | 2 | Java | 2026-12-31 23:23 |
-| [quantum-clock-readout](https://github.com/Myles-Physics-Research/quantum-clock-readout) |  | 0 | Lean | 2026-12-31 22:17 |
 | [cyclic-flrw-past](https://github.com/Myles-Physics-Research/cyclic-flrw-past) |  | 0 | Lean | 2026-12-31 22:06 |
 | [remnant-ray-memory](https://github.com/Myles-Physics-Research/remnant-ray-memory) |  | 0 | Lean | 2026-12-31 22:04 |
-| [cmb-matched-circles](https://github.com/Myles-Physics-Research/cmb-matched-circles) |  | 0 | Lean | 2026-12-31 20:41 |
-| [bounce-spectrum-depth](https://github.com/Myles-Physics-Research/bounce-spectrum-depth) |  | 0 | Lean | 2026-12-31 20:40 |
-| [milne-signal-dimension](https://github.com/Myles-Physics-Research/milne-signal-dimension) |  | 0 | Lean | 2026-12-31 20:39 |
 | [golden-dispersion](https://github.com/Myles-Math-Research/golden-dispersion) |  | 0 | Lean | 2026-12-31 19:26 |
 | [buffon-wire](https://github.com/Myles-Math-Research/buffon-wire) |  | 0 | Lean | 2026-12-31 19:16 |
 | [block-overhang](https://github.com/Myles-Math-Research/block-overhang) |  | 0 | Lean | 2026-12-31 19:12 |
@@ -40,7 +76,6 @@ Projects by primary language  ·  Lean 52  ·  Python 14  ·  TeX 7  ·  Java 1
 | [four-state-tree-reconstruction](https://github.com/Myles-Math-Research/four-state-tree-reconstruction) |  | 0 | Lean | 2026-12-31 18:43 |
 | [weak-epsilon-nets](https://github.com/Myles-Math-Research/weak-epsilon-nets) |  | 0 | Lean | 2026-12-31 16:32 |
 | [rational-distance-space-curves](https://github.com/Myles-Math-Research/rational-distance-space-curves) |  | 0 | Lean | 2026-12-31 16:28 |
-| [individual-degree-sum-product](https://github.com/Myles-Math-Research/individual-degree-sum-product) |  | 0 | Lean | 2026-12-31 15:45 |
 | [cycle-clique-multiplicity](https://github.com/Myles-Math-Research/cycle-clique-multiplicity) |  | 0 | Lean | 2026-12-31 14:24 |
 | [cycle-clique-critical](https://github.com/Myles-Math-Research/cycle-clique-critical) |  | 0 | Lean | 2026-12-31 13:39 |
 | [convex-lattice-rectangles](https://github.com/Myles-Math-Research/convex-lattice-rectangles) |  | 0 | TeX | 2026-12-31 13:34 |
@@ -48,41 +83,6 @@ Projects by primary language  ·  Lean 52  ·  Python 14  ·  TeX 7  ·  Java 1
 | [centered-maxrl-weights](https://github.com/Myles-AI-Research/centered-maxrl-weights) |  | 0 | Python | 2026-12-31 11:27 |
 | [bipartite-crossings-minus-two-edges](https://github.com/Myles-Math-Research/bipartite-crossings-minus-two-edges) |  | 0 | Lean | 2026-12-31 01:59 |
 | [four-point-circles-13](https://github.com/Myles-Math-Research/four-point-circles-13) |  | 0 | Lean | 2026-12-30 20:11 |
-| [lora-merge-capacity](https://github.com/Myles-AI-Research/lora-merge-capacity) |  | 0 | Python | 2026-12-30 19:27 |
-| [first-symbol-memory](https://github.com/Myles-AI-Research/first-symbol-memory) |  | 0 | Lean | 2026-12-30 19:27 |
-| [masked-order-audit](https://github.com/Myles-AI-Research/masked-order-audit) |  | 0 | Lean | 2026-12-30 19:27 |
-| [softmax-tail-mass](https://github.com/Myles-AI-Research/softmax-tail-mass) |  | 0 | Lean | 2026-12-30 19:27 |
-| [source-count-audits](https://github.com/Myles-AI-Research/source-count-audits) |  | 0 | Python | 2026-12-30 19:27 |
-| [single-score-memory](https://github.com/Myles-AI-Research/single-score-memory) |  | 0 | TeX | 2026-12-30 19:26 |
-| [query-replay](https://github.com/Myles-AI-Research/query-replay) |  | 0 | TeX | 2026-12-30 19:26 |
-| [sharded-nucleus-sampling](https://github.com/Myles-AI-Research/sharded-nucleus-sampling) | θ | 0 | Python | 2026-12-30 19:26 |
-| [grpo-rollout-limits](https://github.com/Myles-AI-Research/grpo-rollout-limits) |  | 0 | Lean | 2026-12-30 19:26 |
-| [robust-latest-read](https://github.com/Myles-AI-Research/robust-latest-read) |  | 0 | Lean | 2026-12-30 19:26 |
-| [short-menu-attention](https://github.com/Myles-AI-Research/short-menu-attention) |  | 0 | TeX | 2026-12-30 19:26 |
-| [mf01-five-products](https://github.com/Myles-Math-Research/mf01-five-products) |  | 0 | Lean | 2026-12-30 19:26 |
-| [ridge-gains](https://github.com/Myles-AI-Research/ridge-gains) |  | 0 | Python | 2026-12-30 19:26 |
-| [selective-recompute](https://github.com/Myles-AI-Research/selective-recompute) |  | 0 | Python | 2026-12-30 19:26 |
-| [finite-label-selection](https://github.com/Myles-AI-Research/finite-label-selection) |  | 0 | Lean | 2026-12-30 19:26 |
-| [shared-softmax-kl](https://github.com/Myles-AI-Research/shared-softmax-kl) |  | 0 | TeX | 2026-12-30 19:25 |
-| [kerr-shadow-geometry](https://github.com/Myles-Physics-Research/kerr-shadow-geometry) | α² | 0 | Lean | 2026-12-30 19:15 |
-| [loopover-nrg-4x4](https://github.com/Myles-Math-Research/loopover-nrg-4x4) | σ | 0 | Lean | 2026-12-30 19:15 |
-| [unbiased-weighted-summation](https://github.com/Myles-AI-Research/unbiased-weighted-summation) |  | 0 | Lean | 2026-12-30 19:15 |
-| [shared-witness-or-codes](https://github.com/Myles-AI-Research/shared-witness-or-codes) |  | 0 | Python | 2026-12-30 19:14 |
-| [robust-permutation-composition](https://github.com/Myles-AI-Research/robust-permutation-composition) |  | 0 | Python | 2026-12-30 19:14 |
-| [plan-checks](https://github.com/Myles-AI-Research/plan-checks) |  | 0 | Python | 2026-12-30 19:14 |
-| [parallel-sampling-shared-choices](https://github.com/Myles-AI-Research/parallel-sampling-shared-choices) |  | 0 | TeX | 2026-12-30 19:14 |
-| [moe-placement-regret](https://github.com/Myles-AI-Research/moe-placement-regret) | υ | 0 | Python | 2026-12-30 19:14 |
-| [jr313-lean](https://github.com/Myles-AI-Research/jr313-lean) | γ | 1 | Lean | 2026-12-30 19:13 |
-| [attention-visibility](https://github.com/Myles-AI-Research/attention-visibility) |  | 0 | Python | 2026-12-30 19:13 |
-| [bounded-training-targets](https://github.com/Myles-AI-Research/bounded-training-targets) |  | 0 | TeX | 2026-12-30 19:13 |
-| [adam-subspace-limits](https://github.com/Myles-AI-Research/adam-subspace-limits) |  | 0 | Python | 2026-12-30 19:12 |
-| [residual-freshness](https://github.com/Myles-AI-Research/residual-freshness) |  | 0 | Lean | 2026-12-30 06:00 |
-| [adam-restart-precision](https://github.com/Myles-AI-Research/adam-restart-precision) |  | 0 | Lean | 2026-12-30 05:48 |
-| [failure-records](https://github.com/Myles-AI-Research/failure-records) |  | 0 | Python | 2026-12-30 03:53 |
-| [distillation-span-audit](https://github.com/Myles-AI-Research/distillation-span-audit) |  | 0 | Python | 2026-12-30 03:29 |
-| [grouped-moe-sign-feedback](https://github.com/Myles-AI-Research/grouped-moe-sign-feedback) |  | 0 | Lean | 2026-12-30 02:06 |
-| [isco-pressure-bounds](https://github.com/Myles-Physics-Research/isco-pressure-bounds) |  | 0 | Lean | 2026-12-27 17:04 |
 | [puzzle-distance-complexity](https://github.com/Myles-Math-Research/puzzle-distance-complexity) |  | 0 | Lean | 2026-12-27 01:51 |
 | [loopover-5x5](https://github.com/Myles-Math-Research/loopover-5x5) |  | 1 | Lean | 2026-12-26 00:07 |
-| [softmax-branch-survival](https://github.com/Myles-AI-Research/softmax-branch-survival) |  | 0 | Lean | 2026-12-24 02:43 |
 | [matmul-4x4-rank-41](https://github.com/Myles-Math-Research/matmul-4x4-rank-41) | β | 1 | Lean | 2026-12-23 18:56 |
