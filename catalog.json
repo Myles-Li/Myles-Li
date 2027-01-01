@@ -1,17 +1,128 @@
 [
   {
-    "name": "listing-to-enumeration",
-    "full_name": "Myles-CS-Research/listing-to-enumeration",
+    "name": "soft-core-scattering",
+    "full_name": "Myles-Physics-Research/soft-core-scattering",
     "language": "Lean",
     "stars": 0,
-    "pushed": "2027-01-01T11:54:31Z",
-    "description": "Deterministic listing to enumeration with near-linear depth overhead, worst-case delay bounds, Lean 4 proofs and reproducible checks.",
+    "pushed": "2027-01-01T18:38:23Z",
+    "description": "How much of a coherent beam returns from a shrinking gravitational core? A uniform scattering law and reconstruction from the outgoing angles.",
+    "x": 438,
+    "y": 85,
+    "en": "How much of a coherent beam returns from a shrinking gravitational core? A uniform scattering law and reconstruction from the outgoing angles.",
+    "pdf": "manuscript/paper.pdf",
+    "lean": "lean/SoftCore.lean"
+  },
+  {
+    "name": "randomized-file-compaction",
+    "full_name": "Myles-CS-Research/randomized-file-compaction",
+    "language": "Lean",
+    "stars": 0,
+    "pushed": "2027-01-01T16:58:42Z",
+    "description": "Online file compaction with a hard file limit. Exact randomized ratio e/(e−1) for two files and an upper bound below k for every k ≥ 2. Lean 4 proofs.",
+    "x": 187,
+    "y": 276,
+    "en": "The exact randomized ratio for two-file compaction",
+    "pdf": "paper.pdf",
+    "lean": "lean/Main.lean",
+    "zh": "在线合并只能保留两个文件，最坏要多写多少？"
+  },
+  {
+    "name": "subword-query-reconstruction",
+    "full_name": "Myles-CS-Research/subword-query-reconstruction",
+    "language": "Lean",
+    "stars": 0,
+    "pushed": "2027-01-01T16:37:24Z",
+    "description": "A deterministic algorithm reconstructs every binary word with logarithmically many exact subsequence counts. Includes matching adaptive bounds for two restricted query families and Lean 4 proofs.",
+    "x": 548,
+    "y": 31,
+    "en": "Binary word reconstruction with logarithmically many subword counts",
+    "pdf": "paper.pdf",
+    "lean": "lean/Acceptance.lean",
+    "zh": "只问子序列出现次数，能用对数次提问还原整个二进制串吗？"
+  },
+  {
+    "name": "listing-to-enumeration",
+    "full_name": "Myles-CS-Research/listing-to-enumeration",
+    "language": "Python",
+    "stars": 0,
+    "pushed": "2027-01-01T15:37:59Z",
+    "description": "Deterministic listing to enumeration with linear depth overhead in preprocessing and constant-factor worst-case delay. Includes Lean 4 proofs and reproducible checks.",
     "x": 25,
     "y": 172,
-    "en": "From Listing to Enumeration with Near-Linear Depth Overhead",
+    "en": "From Listing to Enumeration with Linear Depth Overhead",
     "pdf": "paper/paper.pdf",
-    "lean": "lean/Listing/Main.lean",
-    "zh": "能否更早开始输出，且每条都不用久等？"
+    "lean": "lean/Endpoint/Main.lean",
+    "zh": "从整批列举到逐条枚举，启动开销只随深度线性增加"
+  },
+  {
+    "name": "distinct-star-sampling",
+    "full_name": "Myles-CS-Research/distinct-star-sampling",
+    "language": "Lean",
+    "stars": 0,
+    "pushed": "2027-01-01T14:29:33Z",
+    "description": "Exact uniform samples of distinct star-join answers under insertions, with minimum expected sample entries. Includes a preprint, Lean 4 proofs and Python experiments.",
+    "x": 596,
+    "y": 175,
+    "en": "Uniform Reservoirs for Distinct Star-Join Answers",
+    "pdf": "paper/paper.pdf",
+    "lean": "lean/Verify.lean",
+    "zh": "同一答案出现上万次，怎样公平抽取、尽量少换？"
+  },
+  {
+    "name": "memory-limited-restarts",
+    "full_name": "Myles-CS-Research/memory-limited-restarts",
+    "language": "Lean",
+    "stars": 0,
+    "pushed": "2027-01-01T14:08:06Z",
+    "description": "Universal Las Vegas restarts with limited memory. Matching inverse-square bounds on the excess mean ratio and sharp criteria for growing storage budgets.",
+    "x": 188,
+    "y": 83,
+    "en": "How much memory do universal restarts need?",
+    "pdf": "paper/paper.pdf",
+    "lean": "lean/Restart.lean",
+    "zh": "通用重启要保留几份进度？"
+  },
+  {
+    "name": "selected-row-intersections",
+    "full_name": "Myles-CS-Research/selected-row-intersections",
+    "language": "Lean",
+    "stars": 0,
+    "pushed": "2027-01-01T13:54:23Z",
+    "description": "Exact offline counts of common columns for specified sparse-matrix row tuples, with rectangular multiplication bounds, a time–space trade-off for triples and Lean 4 certificates.",
+    "x": 354,
+    "y": 201,
+    "en": "Counting Common Columns of Specified Row Tuples",
+    "pdf": "paper.pdf",
+    "lean": "lean/Selected.lean",
+    "zh": "指定几行，数出它们共同为一的列"
+  },
+  {
+    "name": "insertion-only-machine-covering",
+    "full_name": "Myles-CS-Research/insertion-only-machine-covering",
+    "language": "Lean",
+    "stars": 0,
+    "pushed": "2027-01-01T12:05:37Z",
+    "description": "Insertion-only machine covering on uniformly related machines. A deterministic online algorithm maintains at least 1 − ε of optimum with Θ(1/ε) worst-case amortized migration, tight even with foresight. Includes Lean 4 proofs.",
+    "x": 459,
+    "y": 136,
+    "en": "How much old work must move as new jobs arrive?",
+    "pdf": "paper/paper.pdf",
+    "lean": "lean/Cover.lean",
+    "zh": "只增加任务时，保持接近最优要搬多少旧任务？"
+  },
+  {
+    "name": "multiscale-tree-search",
+    "full_name": "Myles-CS-Research/multiscale-tree-search",
+    "language": "Lean",
+    "stars": 0,
+    "pushed": "2027-01-01T12:05:00Z",
+    "description": "Sharp query bounds for tree search with distributional predictions. Adapting to J error scales costs log2 J + O(k) extra queries at pathwidth k, even with zero-error randomization. Includes Lean 4 proofs.",
+    "x": 242,
+    "y": 81,
+    "en": "Tree Search with an Unknown Prediction Error Scale",
+    "pdf": "manuscript/paper.pdf",
+    "lean": "proof/Acceptance.lean",
+    "zh": "树上搜索时，不知道预测偏多远，要多问几次？"
   },
   {
     "name": "prefix-order-menus",
@@ -62,8 +173,8 @@
     "stars": 0,
     "pushed": "2027-01-01T05:27:39Z",
     "description": "Sharp time and redshift bounds in Milne cosmology, with a partial Lean 4 verification and reproducible signal experiments.",
-    "x": 154,
-    "y": 212,
+    "x": 520,
+    "y": 232,
     "en": "Can signal arrival times tell us how many spatial dimensions a Milne universe has?",
     "pdf": "paper/paper.pdf",
     "lean": "lean/Milne/Statement.lean",
@@ -128,8 +239,8 @@
     "stars": 0,
     "pushed": "2027-01-01T05:27:20Z",
     "description": "Five-product Hermite contact for MF-01. Preprint, exact certificates and partial Lean 4 proofs. Formalization contributions welcome.",
-    "x": 473,
-    "y": 151
+    "x": 136,
+    "y": 180
   },
   {
     "name": "loopover-nrg-4x4",
@@ -150,8 +261,8 @@
     "stars": 0,
     "pushed": "2027-01-01T05:27:13Z",
     "description": "How much can previous answers help when estimating a weighted mean? Minimax bounds for unbiased adaptive and fixed sampling under a hard query budget, with Lean proofs and exact certificates.",
-    "x": 563,
-    "y": 98
+    "x": 498,
+    "y": 105
   },
   {
     "name": "individual-degree-sum-product",
@@ -174,8 +285,8 @@
     "stars": 0,
     "pushed": "2027-01-01T05:27:07Z",
     "description": "Recover softmax tail mass across temperatures with four quantized power sums. Includes a sharp sample count, integer certificates and Lean proofs.",
-    "x": 189,
-    "y": 234
+    "x": 290,
+    "y": 226
   },
   {
     "name": "source-count-audits",
@@ -184,8 +295,8 @@
     "stars": 0,
     "pushed": "2027-01-01T05:27:06Z",
     "description": "Minimax pair-audit bounds for counting sources from noisy links, with Lean proofs of the adaptive testing reduction and reproducible text experiments.",
-    "x": 55,
-    "y": 94
+    "x": 392,
+    "y": 205
   },
   {
     "name": "single-score-memory",
@@ -194,8 +305,8 @@
     "stars": 0,
     "pushed": "2027-01-01T05:27:00Z",
     "description": "Sharp capacity bounds for additive associative memory with noisy queries, Lean proofs and reproducible edit tests.",
-    "x": 387,
-    "y": 27
+    "x": 269,
+    "y": 147
   },
   {
     "name": "softmax-branch-survival",
@@ -214,8 +325,8 @@
     "stars": 0,
     "pushed": "2027-01-01T05:26:49Z",
     "description": "Pairing information in set intersection with exact marginals. Noisy OR summaries, Lean 4 proofs and closed-list retrieval experiments.",
-    "x": 456,
-    "y": 112
+    "x": 187,
+    "y": 113
   },
   {
     "name": "short-menu-attention",
@@ -224,8 +335,8 @@
     "stars": 0,
     "pushed": "2027-01-01T05:26:49Z",
     "description": "Sharp bounds for top-k coverage in finite Luce mixtures from short-menu tests, with Lean proofs and CPU replays.",
-    "x": 502,
-    "y": 166
+    "x": 211,
+    "y": 63
   },
   {
     "name": "sharded-nucleus-sampling",
@@ -246,8 +357,8 @@
     "stars": 0,
     "pushed": "2027-01-01T05:26:36Z",
     "description": "When does splitting a softmax help? Forward KL, moment criteria, Gaussian critical windows, Lean proofs and calibration experiments on SmolLM2 and Qwen2.5.",
-    "x": 191,
-    "y": 272
+    "x": 60,
+    "y": 75
   },
   {
     "name": "robust-permutation-composition",
@@ -256,8 +367,8 @@
     "stars": 0,
     "pushed": "2027-01-01T05:26:23Z",
     "description": "Balanced endpoint queries for learning permutation compositions under adversarial label noise, with sample bounds, partial Lean proofs and reproducible tests.",
-    "x": 134,
-    "y": 168
+    "x": 377,
+    "y": 46
   },
   {
     "name": "selective-recompute",
@@ -306,8 +417,8 @@
     "stars": 0,
     "pushed": "2027-01-01T05:25:56Z",
     "description": "Sharp readout counts for doubly stochastic residual mixing, finite Sinkhorn counterexamples and Lean 4 proofs.",
-    "x": 218,
-    "y": 70
+    "x": 170,
+    "y": 223
   },
   {
     "name": "plan-checks",
@@ -336,8 +447,8 @@
     "stars": 0,
     "pushed": "2027-01-01T05:25:29Z",
     "description": "How many fixed unmasking orders certify every adaptive policy? Sharp forward KL bounds for binary masked generation, with Python examples and partial Lean proofs.",
-    "x": 607,
-    "y": 178
+    "x": 486,
+    "y": 174
   },
   {
     "name": "moe-placement-regret",
@@ -370,8 +481,8 @@
     "stars": 0,
     "pushed": "2027-01-01T05:25:20Z",
     "description": "Static LoRA merging under per-task error limits. Sharp rank bounds, decision guarantees for additive classifiers, CPU certificates and partial Lean 4 proofs.",
-    "x": 562,
-    "y": 154
+    "x": 99,
+    "y": 91
   },
   {
     "name": "grpo-rollout-limits",
@@ -520,8 +631,8 @@
     "stars": 0,
     "pushed": "2027-01-01T02:24:31Z",
     "description": "Two snapshots suffice for a cube-root competitive ratio on a directed circle. Includes a deterministic online algorithm, a matching lower bound and Lean proofs.",
-    "x": 94,
-    "y": 83,
+    "x": 80,
+    "y": 26,
     "en": "Two checkpoints on a directed circle",
     "pdf": "manuscript/paper.pdf",
     "lean": "lean/TCR/Answer.lean",
@@ -590,8 +701,8 @@
     "stars": 0,
     "pushed": "2026-12-31T16:48:56Z",
     "description": "When points collide in three dimensions, do six extra tangent directions force the same local shape at every monomial point?",
-    "x": 178,
-    "y": 104,
+    "x": 561,
+    "y": 100,
     "en": "When points collide in three dimensions, do six extra tangent directions force the same local shape at every monomial point?",
     "pdf": "manuscript/paper.pdf",
     "lean": "lean/Acceptance.lean",
@@ -684,8 +795,8 @@
     "stars": 0,
     "pushed": "2026-12-31T13:04:27Z",
     "description": "How late can a black hole radiate and still erase a ray delay? Sharp bounds and smooth recovery in a spherical model, with Lean 4 proofs.",
-    "x": 498,
-    "y": 212,
+    "x": 564,
+    "y": 147,
     "en": "How late can a black hole radiate and still erase a light signal’s delay?",
     "pdf": "manuscript/paper.pdf",
     "lean": "LeanAcceptance.lean",
@@ -796,8 +907,8 @@
     "stars": 0,
     "pushed": "2026-12-31T07:32:46Z",
     "description": "Quadratic lower bounds for weak epsilon-nets in six dimensions and improvements in higher dimensions",
-    "x": 534,
-    "y": 226,
+    "x": 191,
+    "y": 245,
     "en": "In six dimensions, how many points are needed to hit every convex set containing at least 1% of the input?",
     "pdf": "paper/paper.pdf",
     "lean": "lean/Audit.lean",

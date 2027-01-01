@@ -2,17 +2,25 @@
 
 [中文](README.zh.md) · [Explore Libra](https://myles-li.github.io/Myles-Li/atlas.html) · [Browse by field](https://myles-li.github.io/Myles-Li/atlas.html#fields) · [AI research](https://github.com/Myles-AI-Research) · [Computer science](https://github.com/Myles-CS-Research) · [Mathematics & puzzles](https://github.com/Myles-Math-Research) · [Physics](https://github.com/Myles-Physics-Research)
 
-[![363 · 2026-11-07 – 2027-01-01](libra.svg)](https://myles-li.github.io/Myles-Li/atlas.html)
+[![365 · 2026-11-07 – 2027-01-01](libra.svg)](https://myles-li.github.io/Myles-Li/atlas.html)
 
 The brightest stars in Libra show my pinned projects in GitHub order. Each ray shows a day with contributions in the last eight weeks. Taller rays mean more contributions. Gold marks the first and last days to reach the peak.
 
 Stars and languages cover public projects on my personal account and in my research organizations. Forks and profile repositories are excluded. Contributions come from my public GitHub calendar. Projects are sorted by latest push, in UTC+9.
 
-Projects by primary language  ·  Lean 56  ·  Python 14  ·  TeX 7  ·  Java 1
+Projects by primary language  ·  Lean 63  ·  Python 15  ·  TeX 7  ·  Java 1
 
 | Project | Pin | Stars | Primary language | Last push |
 | --- | --- | ---: | --- | --- |
-| [listing-to-enumeration](https://github.com/Myles-CS-Research/listing-to-enumeration) |  | 0 | Lean | 2027-01-01 20:54 |
+| [soft-core-scattering](https://github.com/Myles-Physics-Research/soft-core-scattering) |  | 0 | Lean | 2027-01-02 03:38 |
+| [randomized-file-compaction](https://github.com/Myles-CS-Research/randomized-file-compaction) |  | 0 | Lean | 2027-01-02 01:58 |
+| [subword-query-reconstruction](https://github.com/Myles-CS-Research/subword-query-reconstruction) |  | 0 | Lean | 2027-01-02 01:37 |
+| [listing-to-enumeration](https://github.com/Myles-CS-Research/listing-to-enumeration) |  | 0 | Python | 2027-01-02 00:37 |
+| [distinct-star-sampling](https://github.com/Myles-CS-Research/distinct-star-sampling) |  | 0 | Lean | 2027-01-01 23:29 |
+| [memory-limited-restarts](https://github.com/Myles-CS-Research/memory-limited-restarts) |  | 0 | Lean | 2027-01-01 23:08 |
+| [selected-row-intersections](https://github.com/Myles-CS-Research/selected-row-intersections) |  | 0 | Lean | 2027-01-01 22:54 |
+| [insertion-only-machine-covering](https://github.com/Myles-CS-Research/insertion-only-machine-covering) |  | 0 | Lean | 2027-01-01 21:05 |
+| [multiscale-tree-search](https://github.com/Myles-CS-Research/multiscale-tree-search) |  | 0 | Lean | 2027-01-01 21:05 |
 | [prefix-order-menus](https://github.com/Myles-CS-Research/prefix-order-menus) |  | 0 | Lean | 2027-01-01 19:57 |
 | [random-order-k-server](https://github.com/Myles-CS-Research/random-order-k-server) |  | 0 | Lean | 2027-01-01 19:00 |
 | [two-round-color-reduction](https://github.com/Myles-CS-Research/two-round-color-reduction) |  | 0 | Lean | 2027-01-01 18:55 |
