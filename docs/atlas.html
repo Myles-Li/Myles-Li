@@ -74,6 +74,8 @@ svg{position:absolute;inset:0;pointer-events:none;width:100%;height:100%}
 #projectHead a,#material{color:var(--ice);font-size:14px}
 #projectHead a:hover,.refs a:hover,.row a:hover{color:var(--gold)}
 #material:not(:empty){margin:-8px 0 16px}
+.lab-link,#lab{color:var(--gold)}
+.lab-link:hover,#lab:hover{text-decoration:underline;text-underline-offset:4px}
 #tools{border-block:1px solid var(--line);padding:12px 0;color:var(--ice);font-size:14px;gap:10px 22px}
 #tools>*{min-height:36px;max-width:100%}
 #query{position:relative;flex:1;display:flex;align-items:center;gap:10px;min-width:185px}
@@ -146,7 +148,9 @@ footer{color:var(--muted)}
 @media(max-width:550px){
  header{padding:20px 0;gap:10px;font-size:13px}
  .brand{font-size:15px}
- nav{gap:14px}
+ nav{gap:clamp(9px,3.45vw,14px)}
+ header a{display:inline-flex;align-items:center;min-height:42px}
+ @media(max-width:370px){header{font-size:12px;gap:4px}.brand{font-size:13px;letter-spacing:.23em}nav{gap:9px}#index{display:none}}
  .star{width:24px;height:24px}
  .pin span{font-size:14px;left:calc(100% + 2px)}
  .pin .west{left:auto;right:calc(100% + 2px)}
@@ -171,7 +175,7 @@ footer{color:var(--muted)}
 <body>
 <main>
 <header><a class="brand" href="https://github.com/Myles-Li">MYLES</a>
-<nav><a id="whitehole" href="./" data-cn="白洞">White hole</a><a href="https://github.com/Myles-Li/Myles-Li/tree/orbits" id="index" data-cn="全部项目">Index</a><a href="?lang=zh" id="lang">中文</a></nav></header>
+<nav><a id="whitehole" href="./" data-cn="白洞">White hole</a><a id="lab" href="lab.html" data-cn="展厅">Gallery</a><a href="https://github.com/Myles-Li/Myles-Li/tree/orbits" id="index" data-cn="全部项目">Index</a><a href="?lang=zh" id="lang">中文</a></nav></header>
 <section id="hero">
 <div id="info">
 <div><h1>LIBRA</h1><div id="count" data-cn="正在读取公开项目…">Loading public projects…</div></div>
@@ -235,6 +239,6 @@ footer{color:var(--muted)}
   <a href="https://github.com/Myles-Physics-Research/.github/blob/main/profile/README.zh.md">物理</a></p>
 </noscript>
 </main>
-<script src="atlas.js?v=16"></script>
+<script src="atlas.js?v=17"></script>
 </body>
 </html>

@@ -24,6 +24,7 @@ if(zh){
   for(const n of document.querySelectorAll('[data-cn]')) n.textContent=n.dataset.cn
   el('index').href='https://github.com/Myles-Li/Myles-Li/blob/orbits/README.zh.md'
   el('whitehole').href='./?lang=zh'
+  el('lab').href='lab.html?lang=zh'
   el('notes').href='https://github.com/Myles-Li/Myles-Li/blob/main/whitehole/README.zh.md'
   el('lang').textContent='English'
   for(const link of document.querySelectorAll('#projectHead .refs a')){
@@ -65,7 +66,23 @@ const question=p=>p[zh?'zh':'en']||p.description||p.name
 const matches=(p,topic)=>!topic||p.topic===topic||
   (topic==='ai'&&aiTopics.has(p.topic))||(topic==='math'&&p.topic==='puzzles')
 let browsing=location.hash==='#projects'
+const exhibits=new Map([
+  ['Myles-AI-Research/attention-visibility','attention'],
+  ['Myles-AI-Research/first-symbol-memory','memory'],
+  ['Myles-CS-Research/output-sensitive-transducers','scan'],
+  ['Myles-Math-Research/loopover-nrg-4x4','loops'],
+  ['Myles-Physics-Research/kerr-shadow-geometry','kerr']
+])
 function addFiles(container,p){
+  const exhibit=exhibits.get(p.full_name)
+  if(exhibit){
+    const lab=create('a')
+    lab.href=el('lab').href+'#'+exhibit
+    lab.textContent=t('Try it','互动演示')
+    lab.className='lab-link'
+    lab.setAttribute('aria-label',p.name+' · '+lab.textContent)
+    container.append(lab)
+  }
   for(const [key,label] of [['pdf','PDF'],['lean','Lean']]){
     if(typeof p[key]!=='string')continue
     const parts=p[key].split('/')
