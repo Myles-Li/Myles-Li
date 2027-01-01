@@ -335,7 +335,7 @@ svg[lang="zh"] text:not(.title){font-family:SourceSerif,LibraCaption,'Songti SC'
 </g>
 <text x="35" y="367" text-anchor="start" font-size="45" class="title" letter-spacing="8">LIBRA</text>
 <text x="350" y="364" text-anchor="start" font-size="24" class="ice number" letter-spacing="0">74 projects</text><g transform="translate(519.9 355.2) scale(1.000)"><title>5 GitHub stars</title><path class="marker" d="M0-11 3-3.8 10.6-3.3 4.6 1.8 6.5 9 0 5.1 -6.5 9 -4.6 1.8 -10.6-3.3 -3-3.8Z"/></g><text x="541.7" y="364" text-anchor="start" font-size="24" class="gold number" letter-spacing="0">5</text>
-<text x="35" y="444" text-anchor="start" font-size="21" class="ice" letter-spacing="0">359 contributions in 8 weeks</text>
+<text x="35" y="444" text-anchor="start" font-size="21" class="ice" letter-spacing="0">360 contributions in 8 weeks</text>
 <text x="605" y="444" text-anchor="end" font-size="20" class="note meta" letter-spacing="0">Best streak · 8 days</text>
 <path d="M35 517H605" stroke="#384a63"/>
 <g class="day" transform="translate(35.0 514.4)"><title>2026-11-07 · 5</title>
@@ -499,8 +499,8 @@ svg[lang="zh"] text:not(.title){font-family:SourceSerif,LibraCaption,'Songti SC'
 <rect x="-1.25" width="2.5" height="18.0" fill="url(#beam)"/>
 <circle r="1.65" fill="#cbe2ff"/>
 </g>
-<g class="day" transform="translate(605.0 487.4)"><title>2027-01-01 · 56</title>
-<rect x="-1.25" width="2.5" height="29.6" fill="url(#beam)"/>
+<g class="day" transform="translate(605.0 486.9)"><title>2027-01-01 · 57</title>
+<rect x="-1.25" width="2.5" height="30.1" fill="url(#beam)"/>
 <circle r="1.65" fill="#cbe2ff"/>
 </g>
 <text x="35" y="548" text-anchor="start" font-size="18" class="meta" letter-spacing="0">07 Nov</text>
