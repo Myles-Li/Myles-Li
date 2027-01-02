@@ -1,5 +1,33 @@
 [
   {
+    "name": "weighted-interval-queries",
+    "full_name": "Myles-CS-Research/weighted-interval-queries",
+    "language": "Lean",
+    "stars": 0,
+    "pushed": "2027-01-02T14:39:08Z",
+    "description": "Two-batch sorting with unequal query costs achieves the optimal randomized competitive ratio of 3/2, with Lean 4 proofs and exact tests.",
+    "x": 51,
+    "y": 147,
+    "en": "Sorting intervals with unequal query costs",
+    "pdf": "manuscript/paper.pdf",
+    "lean": "proof/PaidSort.lean",
+    "zh": "查询费各不相同的区间排序"
+  },
+  {
+    "name": "finite-type-deadline-scheduling",
+    "full_name": "Myles-CS-Research/finite-type-deadline-scheduling",
+    "language": "Lean",
+    "stars": 0,
+    "pushed": "2027-01-02T14:29:45Z",
+    "description": "How much is one slot of waiting worth? Sharp randomized competitive ratios for deadline scheduling with K reward types, from known weights to execution-only feedback. Includes Lean 4 proofs.",
+    "x": 230,
+    "y": 252,
+    "en": "Finite-Type Deadline Scheduling",
+    "pdf": "manuscript/paper.pdf",
+    "lean": "lean/Deadline.lean",
+    "zh": "有限类别的限时排程"
+  },
+  {
     "name": "page-laminar-paging",
     "full_name": "Myles-CS-Research/page-laminar-paging",
     "language": "Lean",
@@ -132,8 +160,8 @@
     "stars": 0,
     "pushed": "2027-01-01T18:38:23Z",
     "description": "How much of a coherent beam returns from a shrinking gravitational core? A uniform scattering law and reconstruction from the outgoing angles.",
-    "x": 232,
-    "y": 43,
+    "x": 133,
+    "y": 160,
     "en": "How much of a coherent beam returns from a shrinking gravitational core? A uniform scattering law and reconstruction from the outgoing angles.",
     "pdf": "manuscript/paper.pdf",
     "lean": "lean/SoftCore.lean"
@@ -145,8 +173,8 @@
     "stars": 0,
     "pushed": "2027-01-01T16:58:42Z",
     "description": "Online file compaction with a hard file limit. Exact randomized ratio e/(e−1) for two files and an upper bound below k for every k ≥ 2. Lean 4 proofs.",
-    "x": 279,
-    "y": 63,
+    "x": 339,
+    "y": 183,
     "en": "The exact randomized ratio for two-file compaction",
     "pdf": "paper.pdf",
     "lean": "lean/Main.lean",
@@ -215,8 +243,8 @@
     "stars": 0,
     "pushed": "2027-01-01T13:54:23Z",
     "description": "Exact offline counts of common columns for specified sparse-matrix row tuples, with rectangular multiplication bounds, a time–space trade-off for triples and Lean 4 certificates.",
-    "x": 354,
-    "y": 201,
+    "x": 464,
+    "y": 106,
     "en": "Counting Common Columns of Specified Row Tuples",
     "pdf": "paper.pdf",
     "lean": "lean/Selected.lean",
@@ -243,8 +271,8 @@
     "stars": 0,
     "pushed": "2027-01-01T12:05:00Z",
     "description": "Sharp query bounds for tree search with distributional predictions. Adapting to J error scales costs log2 J + O(k) extra queries at pathwidth k, even with zero-error randomization. Includes Lean 4 proofs.",
-    "x": 242,
-    "y": 81,
+    "x": 284,
+    "y": 35,
     "en": "Tree Search with an Unknown Prediction Error Scale",
     "pdf": "manuscript/paper.pdf",
     "lean": "proof/Acceptance.lean",
@@ -365,8 +393,8 @@
     "stars": 0,
     "pushed": "2027-01-01T05:27:20Z",
     "description": "Five-product Hermite contact for MF-01. Preprint, exact certificates and partial Lean 4 proofs. Formalization contributions welcome.",
-    "x": 182,
-    "y": 256
+    "x": 510,
+    "y": 238
   },
   {
     "name": "loopover-nrg-4x4",
@@ -421,8 +449,8 @@
     "stars": 0,
     "pushed": "2027-01-01T05:27:06Z",
     "description": "Minimax pair-audit bounds for counting sources from noisy links, with Lean proofs of the adaptive testing reduction and reproducible text experiments.",
-    "x": 292,
-    "y": 228
+    "x": 55,
+    "y": 94
   },
   {
     "name": "single-score-memory",
@@ -431,8 +459,8 @@
     "stars": 0,
     "pushed": "2027-01-01T05:27:00Z",
     "description": "Sharp capacity bounds for additive associative memory with noisy queries, Lean proofs and reproducible edit tests.",
-    "x": 269,
-    "y": 147
+    "x": 417,
+    "y": 254
   },
   {
     "name": "softmax-branch-survival",
@@ -441,8 +469,8 @@
     "stars": 0,
     "pushed": "2027-01-01T05:26:59Z",
     "description": "Sharp worst-case thresholds for retaining alternatives with Softmax, Lean proofs, and reproducible tests of late queries in two Transformers.",
-    "x": 298,
-    "y": 140
+    "x": 35,
+    "y": 57
   },
   {
     "name": "shared-witness-or-codes",
@@ -493,8 +521,8 @@
     "stars": 0,
     "pushed": "2027-01-01T05:26:23Z",
     "description": "Balanced endpoint queries for learning permutation compositions under adversarial label noise, with sample bounds, partial Lean proofs and reproducible tests.",
-    "x": 103,
-    "y": 217
+    "x": 541,
+    "y": 159
   },
   {
     "name": "selective-recompute",
@@ -523,8 +551,8 @@
     "stars": 0,
     "pushed": "2027-01-01T05:26:09Z",
     "description": "Sharp capacity bounds for one- and two-round softmax retrieval under bounded logits and adversarial output noise, with Lean proofs and CPU experiments.",
-    "x": 549,
-    "y": 150
+    "x": 238,
+    "y": 28
   },
   {
     "name": "query-replay",
@@ -543,8 +571,8 @@
     "stars": 0,
     "pushed": "2027-01-01T05:25:56Z",
     "description": "Sharp readout counts for doubly stochastic residual mixing, finite Sinkhorn counterexamples and Lean 4 proofs.",
-    "x": 338,
-    "y": 165
+    "x": 170,
+    "y": 223
   },
   {
     "name": "plan-checks",
@@ -607,8 +635,8 @@
     "stars": 0,
     "pushed": "2027-01-01T05:25:20Z",
     "description": "Static LoRA merging under per-task error limits. Sharp rank bounds, decision guarantees for additive classifiers, CPU certificates and partial Lean 4 proofs.",
-    "x": 531,
-    "y": 239
+    "x": 193,
+    "y": 275
   },
   {
     "name": "grpo-rollout-limits",
@@ -617,8 +645,8 @@
     "stars": 0,
     "pushed": "2027-01-01T05:25:14Z",
     "description": "How many rollouts can binary GRPO save while preserving the expected update? Sharp bounds under variance constraints, finite certificates and partial Lean proofs.",
-    "x": 260,
-    "y": 27
+    "x": 106,
+    "y": 221
   },
   {
     "name": "grouped-moe-sign-feedback",
@@ -757,8 +785,8 @@
     "stars": 0,
     "pushed": "2027-01-01T02:24:31Z",
     "description": "Two snapshots suffice for a cube-root competitive ratio on a directed circle. Includes a deterministic online algorithm, a matching lower bound and Lean proofs.",
-    "x": 179,
-    "y": 68,
+    "x": 348,
+    "y": 252,
     "en": "Two checkpoints on a directed circle",
     "pdf": "manuscript/paper.pdf",
     "lean": "lean/TCR/Answer.lean",
@@ -921,8 +949,8 @@
     "stars": 0,
     "pushed": "2026-12-31T13:04:27Z",
     "description": "How late can a black hole radiate and still erase a ray delay? Sharp bounds and smooth recovery in a spherical model, with Lean 4 proofs.",
-    "x": 498,
-    "y": 212,
+    "x": 289,
+    "y": 136,
     "en": "How late can a black hole radiate and still erase a light signal’s delay?",
     "pdf": "manuscript/paper.pdf",
     "lean": "LeanAcceptance.lean",
@@ -991,8 +1019,8 @@
     "stars": 0,
     "pushed": "2026-12-31T10:05:20Z",
     "description": "Equal entropy can hide a logarithmic gap in optimal perturbation radii for a shared softmax head.",
-    "x": 303,
-    "y": 29,
+    "x": 281,
+    "y": 230,
     "en": "How differently can two softmax heads tolerate noise at the same perplexity?",
     "pdf": "manuscript/paper.pdf",
     "lean": "Formal/Accepted.lean",
@@ -1033,8 +1061,8 @@
     "stars": 0,
     "pushed": "2026-12-31T07:32:46Z",
     "description": "Quadratic lower bounds for weak epsilon-nets in six dimensions and improvements in higher dimensions",
-    "x": 434,
-    "y": 251,
+    "x": 191,
+    "y": 245,
     "en": "In six dimensions, how many points are needed to hit every convex set containing at least 1% of the input?",
     "pdf": "paper/paper.pdf",
     "lean": "lean/Audit.lean",
@@ -1047,8 +1075,8 @@
     "stars": 0,
     "pushed": "2026-12-31T07:28:40Z",
     "description": "Rational distances on nonplanar space curves. A degree-five and degree-nine classification with explicit models and partial Lean verification.",
-    "x": 361,
-    "y": 258,
+    "x": 249,
+    "y": 96,
     "en": "Which nonplanar algebraic curves contain infinitely many points at pairwise rational distances?",
     "pdf": "manuscript/paper.pdf",
     "lean": "lean/Acceptance.lean",
@@ -1141,8 +1169,8 @@
     "stars": 0,
     "pushed": "2026-12-30T11:11:02Z",
     "description": "Thirteen distinct points determine at most 55 circles containing exactly four of them. A sharp construction, Lean 4 proof and reproducible certificates.",
-    "x": 227,
-    "y": 252
+    "x": 244,
+    "y": 61
   },
   {
     "name": "puzzle-distance-complexity",
