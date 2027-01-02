@@ -2,16 +2,19 @@
 
 [English](README.md) · [探索天秤座](https://myles-li.github.io/Myles-Li/atlas.html?lang=zh) · [按领域浏览](https://myles-li.github.io/Myles-Li/atlas.html?lang=zh#fields) · [AI 研究](https://github.com/Myles-AI-Research/.github/blob/main/profile/README.zh.md) · [计算机科学](https://github.com/Myles-CS-Research/.github/blob/main/profile/README.zh.md) · [数学与组合谜题](https://github.com/Myles-Math-Research/.github/blob/main/profile/README.zh.md) · [理论物理](https://github.com/Myles-Physics-Research/.github/blob/main/profile/README.zh.md)
 
-[![365 · 2026-11-07 – 2027-01-01](libra-zh.svg)](https://myles-li.github.io/Myles-Li/atlas.html?lang=zh)
+[![362 · 2026-11-08 – 2027-01-02](libra-zh.svg)](https://myles-li.github.io/Myles-Li/atlas.html?lang=zh)
 
 天秤座的亮星按 GitHub 置顶顺序分配。下方每条光线代表近八周内有贡献的一天，越高代表贡献越多。金色标出贡献数达到峰值的首日和末日。
 
 星标和主要语言统计涵盖个人账号与各研究组织的公开项目，排除 fork 和主页仓库。贡献数据取自 GitHub 公开日历。项目按最近推送时间排列，时区为 UTC+9。
 
-按主要语言统计项目数  ·  Lean 63  ·  Python 15  ·  TeX 7  ·  Java 1
+按主要语言统计项目数  ·  Lean 66  ·  Python 15  ·  TeX 7  ·  Java 1
 
 | 项目 | 置顶星位 | 星标 | 主要语言 | 最近推送 |
 | --- | --- | ---: | --- | --- |
+| [weighted-online-reassignment](https://github.com/Myles-CS-Research/weighted-online-reassignment) |  | 0 | Lean | 2027-01-02 07:51 |
+| [dynamic-bracket-cost](https://github.com/Myles-CS-Research/dynamic-bracket-cost) |  | 0 | Lean | 2027-01-02 07:31 |
+| [range-mode-equivalence](https://github.com/Myles-CS-Research/range-mode-equivalence) |  | 0 | Lean | 2027-01-02 07:07 |
 | [soft-core-scattering](https://github.com/Myles-Physics-Research/soft-core-scattering) |  | 0 | Lean | 2027-01-02 03:38 |
 | [randomized-file-compaction](https://github.com/Myles-CS-Research/randomized-file-compaction) |  | 0 | Lean | 2027-01-02 01:58 |
 | [subword-query-reconstruction](https://github.com/Myles-CS-Research/subword-query-reconstruction) |  | 0 | Lean | 2027-01-02 01:37 |

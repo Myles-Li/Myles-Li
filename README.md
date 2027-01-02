@@ -2,16 +2,19 @@
 
 [中文](README.zh.md) · [Explore Libra](https://myles-li.github.io/Myles-Li/atlas.html) · [Browse by field](https://myles-li.github.io/Myles-Li/atlas.html#fields) · [AI research](https://github.com/Myles-AI-Research) · [Computer science](https://github.com/Myles-CS-Research) · [Mathematics & puzzles](https://github.com/Myles-Math-Research) · [Physics](https://github.com/Myles-Physics-Research)
 
-[![365 · 2026-11-07 – 2027-01-01](libra.svg)](https://myles-li.github.io/Myles-Li/atlas.html)
+[![362 · 2026-11-08 – 2027-01-02](libra.svg)](https://myles-li.github.io/Myles-Li/atlas.html)
 
 The brightest stars in Libra show my pinned projects in GitHub order. Each ray shows a day with contributions in the last eight weeks. Taller rays mean more contributions. Gold marks the first and last days to reach the peak.
 
 Stars and languages cover public projects on my personal account and in my research organizations. Forks and profile repositories are excluded. Contributions come from my public GitHub calendar. Projects are sorted by latest push, in UTC+9.
 
-Projects by primary language  ·  Lean 63  ·  Python 15  ·  TeX 7  ·  Java 1
+Projects by primary language  ·  Lean 66  ·  Python 15  ·  TeX 7  ·  Java 1
 
 | Project | Pin | Stars | Primary language | Last push |
 | --- | --- | ---: | --- | --- |
+| [weighted-online-reassignment](https://github.com/Myles-CS-Research/weighted-online-reassignment) |  | 0 | Lean | 2027-01-02 07:51 |
+| [dynamic-bracket-cost](https://github.com/Myles-CS-Research/dynamic-bracket-cost) |  | 0 | Lean | 2027-01-02 07:31 |
+| [range-mode-equivalence](https://github.com/Myles-CS-Research/range-mode-equivalence) |  | 0 | Lean | 2027-01-02 07:07 |
 | [soft-core-scattering](https://github.com/Myles-Physics-Research/soft-core-scattering) |  | 0 | Lean | 2027-01-02 03:38 |
 | [randomized-file-compaction](https://github.com/Myles-CS-Research/randomized-file-compaction) |  | 0 | Lean | 2027-01-02 01:58 |
 | [subword-query-reconstruction](https://github.com/Myles-CS-Research/subword-query-reconstruction) |  | 0 | Lean | 2027-01-02 01:37 |

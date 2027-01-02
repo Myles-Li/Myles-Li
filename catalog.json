@@ -1,5 +1,47 @@
 [
   {
+    "name": "weighted-online-reassignment",
+    "full_name": "Myles-CS-Research/weighted-online-reassignment",
+    "language": "Lean",
+    "stars": 0,
+    "pushed": "2027-01-01T22:51:36Z",
+    "description": "Exact deterministic guarantees for weighted online bipartite matching with one change per resource and any positive finite move budget per request. Lean 4 proofs.",
+    "x": 211,
+    "y": 165,
+    "en": "Finite Reassignment Budgets in Weighted Online Matching",
+    "pdf": "paper/paper.pdf",
+    "lean": "lean/Womp.lean",
+    "zh": "每件资源只能换一次使用者，允许每个请求多改派一次，能多保住多少价值？"
+  },
+  {
+    "name": "dynamic-bracket-cost",
+    "full_name": "Myles-CS-Research/dynamic-bracket-cost",
+    "language": "Lean",
+    "stars": 0,
+    "pushed": "2027-01-01T22:31:37Z",
+    "description": "Exact dynamic bracket costs with deterministic worst-case square-root updates up to logarithms, constant-time reads and conditional OMv lower bounds.",
+    "x": 549,
+    "y": 117,
+    "en": "Exact pair costs in dynamic bracket strings",
+    "pdf": "manuscript/paper.pdf",
+    "lean": "lean/Main.lean",
+    "zh": "动态括号串的精确配对费用"
+  },
+  {
+    "name": "range-mode-equivalence",
+    "full_name": "Myles-CS-Research/range-mode-equivalence",
+    "language": "Lean",
+    "stars": 0,
+    "pushed": "2027-01-01T22:07:03Z",
+    "description": "Range mode and least eligible frequency reduce to each other with polylogarithmic overhead for static arrays and fixed thresholds. Includes Lean 4 proofs and reproducible checks.",
+    "x": 280,
+    "y": 68,
+    "en": "Range mode and least eligible frequency",
+    "pdf": "manuscript/paper.pdf",
+    "lean": "proof/Main.lean",
+    "zh": "区间众数与有次数门槛的最少频值"
+  },
+  {
     "name": "soft-core-scattering",
     "full_name": "Myles-Physics-Research/soft-core-scattering",
     "language": "Lean",
@@ -33,8 +75,8 @@
     "stars": 0,
     "pushed": "2027-01-01T16:37:24Z",
     "description": "A deterministic algorithm reconstructs every binary word with logarithmically many exact subsequence counts. Includes matching adaptive bounds for two restricted query families and Lean 4 proofs.",
-    "x": 548,
-    "y": 31,
+    "x": 80,
+    "y": 41,
     "en": "Binary word reconstruction with logarithmically many subword counts",
     "pdf": "paper.pdf",
     "lean": "lean/Acceptance.lean",
@@ -75,8 +117,8 @@
     "stars": 0,
     "pushed": "2027-01-01T14:08:06Z",
     "description": "Universal Las Vegas restarts with limited memory. Matching inverse-square bounds on the excess mean ratio and sharp criteria for growing storage budgets.",
-    "x": 188,
-    "y": 83,
+    "x": 92,
+    "y": 161,
     "en": "How much memory do universal restarts need?",
     "pdf": "paper/paper.pdf",
     "lean": "lean/Restart.lean",
@@ -89,8 +131,8 @@
     "stars": 0,
     "pushed": "2027-01-01T13:54:23Z",
     "description": "Exact offline counts of common columns for specified sparse-matrix row tuples, with rectangular multiplication bounds, a time–space trade-off for triples and Lean 4 certificates.",
-    "x": 354,
-    "y": 201,
+    "x": 228,
+    "y": 25,
     "en": "Counting Common Columns of Specified Row Tuples",
     "pdf": "paper.pdf",
     "lean": "lean/Selected.lean",
@@ -261,8 +303,8 @@
     "stars": 0,
     "pushed": "2027-01-01T05:27:13Z",
     "description": "How much can previous answers help when estimating a weighted mean? Minimax bounds for unbiased adaptive and fixed sampling under a hard query budget, with Lean proofs and exact certificates.",
-    "x": 498,
-    "y": 105
+    "x": 440,
+    "y": 266
   },
   {
     "name": "individual-degree-sum-product",
@@ -271,8 +313,8 @@
     "stars": 0,
     "pushed": "2027-01-01T05:27:13Z",
     "description": "Sum-product growth for algebraic numbers of individually bounded degree, with sharp bounds on low-degree subsets of real counterexamples and Lean 4 proofs of the transfers.",
-    "x": 610,
-    "y": 132,
+    "x": 511,
+    "y": 145,
     "en": "Can the sumset and product set both stay small if each algebraic number has bounded degree?",
     "pdf": "manuscript/paper.pdf",
     "lean": "lean/Check.lean",
@@ -295,8 +337,8 @@
     "stars": 0,
     "pushed": "2027-01-01T05:27:06Z",
     "description": "Minimax pair-audit bounds for counting sources from noisy links, with Lean proofs of the adaptive testing reduction and reproducible text experiments.",
-    "x": 392,
-    "y": 205
+    "x": 55,
+    "y": 94
   },
   {
     "name": "single-score-memory",
@@ -315,8 +357,8 @@
     "stars": 0,
     "pushed": "2027-01-01T05:26:59Z",
     "description": "Sharp worst-case thresholds for retaining alternatives with Softmax, Lean proofs, and reproducible tests of late queries in two Transformers.",
-    "x": 298,
-    "y": 140
+    "x": 490,
+    "y": 172
   },
   {
     "name": "shared-witness-or-codes",
@@ -325,8 +367,8 @@
     "stars": 0,
     "pushed": "2027-01-01T05:26:49Z",
     "description": "Pairing information in set intersection with exact marginals. Noisy OR summaries, Lean 4 proofs and closed-list retrieval experiments.",
-    "x": 187,
-    "y": 113
+    "x": 329,
+    "y": 91
   },
   {
     "name": "short-menu-attention",
@@ -357,8 +399,8 @@
     "stars": 0,
     "pushed": "2027-01-01T05:26:36Z",
     "description": "When does splitting a softmax help? Forward KL, moment criteria, Gaussian critical windows, Lean proofs and calibration experiments on SmolLM2 and Qwen2.5.",
-    "x": 60,
-    "y": 75
+    "x": 369,
+    "y": 126
   },
   {
     "name": "robust-permutation-composition",
@@ -387,8 +429,8 @@
     "stars": 0,
     "pushed": "2027-01-01T05:26:09Z",
     "description": "Ridge gains from partial ReLU activations. Lean 4 proofs of the linear gap and safe screening rule, with a manuscript and reproducible experiments.",
-    "x": 428,
-    "y": 229
+    "x": 347,
+    "y": 192
   },
   {
     "name": "robust-latest-read",
@@ -397,8 +439,8 @@
     "stars": 0,
     "pushed": "2027-01-01T05:26:09Z",
     "description": "Sharp capacity bounds for one- and two-round softmax retrieval under bounded logits and adversarial output noise, with Lean proofs and CPU experiments.",
-    "x": 337,
-    "y": 272
+    "x": 595,
+    "y": 138
   },
   {
     "name": "query-replay",
@@ -407,8 +449,8 @@
     "stars": 0,
     "pushed": "2027-01-01T05:25:56Z",
     "description": "Memory bounds for one Gaussian prediction with adaptive access to raw examples. Includes Lean 4 lemmas and reproducible CPU experiments.",
-    "x": 97,
-    "y": 158
+    "x": 62,
+    "y": 65
   },
   {
     "name": "residual-freshness",
@@ -427,8 +469,8 @@
     "stars": 0,
     "pushed": "2027-01-01T05:25:43Z",
     "description": "Query complexity of learning shortest parallel schedules from batched serial trials, with Lean proofs and reproducible simulations.",
-    "x": 448,
-    "y": 276
+    "x": 532,
+    "y": 75
   },
   {
     "name": "parallel-sampling-shared-choices",
@@ -437,8 +479,8 @@
     "stars": 0,
     "pushed": "2027-01-01T05:25:43Z",
     "description": "Sharp forward KL bounds for adaptive parallel sampling with finite shared mixtures and local random bits.",
-    "x": 537,
-    "y": 75
+    "x": 324,
+    "y": 131
   },
   {
     "name": "masked-order-audit",
@@ -447,8 +489,8 @@
     "stars": 0,
     "pushed": "2027-01-01T05:25:29Z",
     "description": "How many fixed unmasking orders certify every adaptive policy? Sharp forward KL bounds for binary masked generation, with Python examples and partial Lean proofs.",
-    "x": 486,
-    "y": 174
+    "x": 410,
+    "y": 205
   },
   {
     "name": "moe-placement-regret",
@@ -603,8 +645,8 @@
     "stars": 0,
     "pushed": "2027-01-01T02:47:15Z",
     "description": "Optimal scalar I/O for sparse dot products with a limit on active edges. Sharp writeback bounds, Lean 4 proofs and executable schedules.",
-    "x": 58,
-    "y": 227,
+    "x": 549,
+    "y": 23,
     "en": "Sparse dot products with limited fast memory",
     "pdf": "manuscript/paper.pdf",
     "lean": "lean/SparseIO/Acceptance.lean",
@@ -631,8 +673,8 @@
     "stars": 0,
     "pushed": "2027-01-01T02:24:31Z",
     "description": "Two snapshots suffice for a cube-root competitive ratio on a directed circle. Includes a deterministic online algorithm, a matching lower bound and Lean proofs.",
-    "x": 80,
-    "y": 26,
+    "x": 348,
+    "y": 252,
     "en": "Two checkpoints on a directed circle",
     "pdf": "manuscript/paper.pdf",
     "lean": "lean/TCR/Answer.lean",
@@ -701,8 +743,8 @@
     "stars": 0,
     "pushed": "2026-12-31T16:48:56Z",
     "description": "When points collide in three dimensions, do six extra tangent directions force the same local shape at every monomial point?",
-    "x": 561,
-    "y": 100,
+    "x": 413,
+    "y": 30,
     "en": "When points collide in three dimensions, do six extra tangent directions force the same local shape at every monomial point?",
     "pdf": "manuscript/paper.pdf",
     "lean": "lean/Acceptance.lean",
@@ -743,8 +785,8 @@
     "stars": 0,
     "pushed": "2026-12-31T15:13:08Z",
     "description": "When is a risky choice worth taking? Sharp failure probabilities and optimal cutoffs in the Gusein-Zade secretary problem.",
-    "x": 325,
-    "y": 109,
+    "x": 317,
+    "y": 271,
     "en": "When is a risky choice worth taking? Sharp failure probabilities and optimal cutoffs in the Gusein-Zade secretary problem.",
     "pdf": "manuscript/paper.pdf",
     "lean": "lean/RankSelection.lean",
@@ -757,8 +799,8 @@
     "stars": 0,
     "pushed": "2026-12-31T14:58:46Z",
     "description": "Can varying how long to wait help two people meet? Quadratic deadline bounds and the cost of fixed waiting in symmetric rendezvous, with Lean 4.",
-    "x": 335,
-    "y": 141,
+    "x": 60,
+    "y": 225,
     "en": "Can varying how long to wait help two people meet? Quadratic deadline bounds and the cost of fixed waiting in symmetric rendezvous, with Lean 4.",
     "pdf": "paper.pdf",
     "lean": "formal/Acceptance.lean",
@@ -795,8 +837,8 @@
     "stars": 0,
     "pushed": "2026-12-31T13:04:27Z",
     "description": "How late can a black hole radiate and still erase a ray delay? Sharp bounds and smooth recovery in a spherical model, with Lean 4 proofs.",
-    "x": 564,
-    "y": 147,
+    "x": 485,
+    "y": 205,
     "en": "How late can a black hole radiate and still erase a light signal’s delay?",
     "pdf": "manuscript/paper.pdf",
     "lean": "LeanAcceptance.lean",
@@ -809,8 +851,8 @@
     "stars": 0,
     "pushed": "2026-12-31T10:26:32Z",
     "description": "How small can the largest empty rectangle be? Finite bounds and golden lattice limits for point configurations in a square.",
-    "x": 521,
-    "y": 125,
+    "x": 197,
+    "y": 92,
     "en": "Must nearly optimal point patterns look locally like a golden lattice?",
     "pdf": "paper/paper.pdf",
     "lean": "Verify.lean",
@@ -865,8 +907,8 @@
     "stars": 0,
     "pushed": "2026-12-31T10:05:20Z",
     "description": "Equal entropy can hide a logarithmic gap in optimal perturbation radii for a shared softmax head.",
-    "x": 303,
-    "y": 29,
+    "x": 552,
+    "y": 150,
     "en": "How differently can two softmax heads tolerate noise at the same perplexity?",
     "pdf": "manuscript/paper.pdf",
     "lean": "Formal/Accepted.lean",
@@ -907,8 +949,8 @@
     "stars": 0,
     "pushed": "2026-12-31T07:32:46Z",
     "description": "Quadratic lower bounds for weak epsilon-nets in six dimensions and improvements in higher dimensions",
-    "x": 191,
-    "y": 245,
+    "x": 292,
+    "y": 26,
     "en": "In six dimensions, how many points are needed to hit every convex set containing at least 1% of the input?",
     "pdf": "paper/paper.pdf",
     "lean": "lean/Audit.lean",
@@ -921,8 +963,8 @@
     "stars": 0,
     "pushed": "2026-12-31T07:28:40Z",
     "description": "Rational distances on nonplanar space curves. A degree-five and degree-nine classification with explicit models and partial Lean verification.",
-    "x": 284,
-    "y": 59,
+    "x": 564,
+    "y": 69,
     "en": "Which nonplanar algebraic curves contain infinitely many points at pairwise rational distances?",
     "pdf": "manuscript/paper.pdf",
     "lean": "lean/Acceptance.lean",
