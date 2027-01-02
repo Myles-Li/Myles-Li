@@ -481,21 +481,21 @@ def label(x,y,value,size=18,kind='',anchor='start',space=0):
             f'class="{kind}" letter-spacing="{space}">{escape(str(value))}</text>')
 
 
-def caption(name, zh=False):
+def caption(name, lang='en'):
     # Optional display titles. Placement and links always come from the current pins.
     titles = {
-        'kerr-shadow-geometry': ('Kerr shadow', 'Kerr 黑洞阴影'),
-        'jr313-lean': ('JR 3.13', 'JR 猜想 3.13'),
-        'loopover-nrg-4x4': ('Loopover NRG', 'Loopover NRG'),
-        'Cijian': ('Cijian', '词间'),
-        'matmul-4x4-rank-41': ('4×4 matrices', '4×4 矩阵乘法'),
-        'lora-merge-capacity': ('LoRA merging', 'LoRA 合并'),
-        'sharded-nucleus-sampling': ('Top-p sampling', 'Top-p 采样'),
-        'moe-placement-regret': ('MoE placement', 'MoE 部署'),
-        'first-symbol-memory': ('First symbol', '首符号记忆'),
+        'kerr-shadow-geometry': ('Kerr shadow', 'Kerr 黑洞阴影', 'カー時空の影'),
+        'jr313-lean': ('JR 3.13', 'JR 猜想 3.13', 'JR 予想 3.13'),
+        'loopover-nrg-4x4': ('Loopover NRG', 'Loopover NRG', 'Loopover NRG'),
+        'Cijian': ('Cijian', '词间', 'Cijian'),
+        'matmul-4x4-rank-41': ('4×4 matrices', '4×4 矩阵乘法', '4×4 行列積'),
+        'lora-merge-capacity': ('LoRA merging', 'LoRA 合并', 'LoRA の統合'),
+        'sharded-nucleus-sampling': ('Top-p sampling', 'Top-p 采样', 'Top-p 法'),
+        'moe-placement-regret': ('MoE placement', 'MoE 部署', 'MoE の配置'),
+        'first-symbol-memory': ('First symbol', '首符号记忆', '先頭記号の記憶'),
     }
     if name in titles:
-        return titles[name][int(zh)]
+        return titles[name][('en', 'zh', 'ja').index(lang)]
     words = name.replace('-', ' ').replace('_', ' ').split()
     title = ' '.join(words)
     while len(title)>16 and len(words)>1:
@@ -526,7 +526,7 @@ def fit(text, size, room):
 WIDE_OFFSET = 303
 
 
-def scene(projects, zh, compact):
+def scene(projects, lang, compact):
     sky = DOCS/'sky.webp'
     data = base64.b64encode(sky.read_bytes()).decode('ascii')
     offset = 360 if compact else WIDE_OFFSET
@@ -568,26 +568,31 @@ def scene(projects, zh, compact):
         mid = tx - side*11
         out.append(f'<path class="leader" d="M{mid} {ty-6}h{-side*13}L{x} {y}"/>')
         size = 22 if compact else 21
-        text = caption(p['name'], zh)
+        text = caption(p['name'], lang)
         if compact:
             text = {'MoE placement':'MoE experts','Top-p sampling':'Top-p'}.get(text, text)
         out.append(label(tx, ty, fit(text, size, 165 if compact else 174), size, 'label', anchor, .08))
     return '\n'.join(out)
 
 
-def svg(w,h,title,cover=False,zh=False):
+def svg(w,h,title,cover=False,lang='en'):
+    style = ''
+    if lang == 'ja':
+        style = ("<style>text:not(.title){font-family:SourceSerif,'Hiragino Mincho ProN',"
+                 "'Yu Mincho','Noto Serif JP','Noto Serif CJK JP',serif;"
+                 "font-style:normal;font-variant-numeric:lining-nums}</style>")
     return (f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" '
-            f'lang="{"zh" if zh else "en"}" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img">\n'
-            f'<title>{escape(title)}</title>\n{definitions(cover, zh)}\n'
+            f'lang="{lang}" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img">\n'
+            f'<title>{escape(title)}</title>\n{definitions(cover, lang == "zh")}{style}\n'
             f'<rect width="{w}" height="{h}" fill="#02040a"/>')
 
 
-def horizon(projects, zh=False):
+def horizon(projects, lang='en'):
     """Small-screen cover. Details and the eight-week timeline live in the atlas."""
     stars = sum(p['stars'] for p in projects)
     count = len(projects)
-    caption = (f'{count} 个项目 · 收到 {stars} 个星标' if zh else
-               f'{count} {"project" if count == 1 else "projects"} · {stars} GitHub {"star" if stars == 1 else "stars"}')
+    projects_label, stars_label, _ = totals_text(count, stars, lang)
+    caption = f'{projects_label} · {stars_label}'
     sky = base64.b64encode((Path(__file__).with_name('horizon.webp')).read_bytes()).decode('ascii')
     # A single path keeps the lettering independent of the mobile client's fonts.
     title = """<path aria-label="LIBRA" transform="translate(78 164)"
@@ -597,7 +602,7 @@ def horizon(projects, zh=False):
  M129 30C158 30 157 65 130 65H110
  M190 65V0H210C235 0 235 34 209 34H190 M205 34Q213 34 219 45L232 65
  M264 65L289 0L314 65 M271 46H307"/>"""
-    out = [svg(1000,500,'Libra · '+caption,cover=True,zh=zh),
+    out = [svg(1000,500,'Libra · '+caption,cover=True,lang=lang),
            f'<image width="1000" height="500" xlink:href="data:image/webp;base64,{sky}"/>',
            title,
            '<path transform="translate(422 176)" d="M-12 12L12 -12M-10 -12H12V10" '
@@ -608,7 +613,7 @@ def horizon(projects, zh=False):
            '@media(max-width:365px){.phone-totals{transform:translateY(7px) scale(1.21)}}'
            '@media(max-width:320px){.phone-totals{transform:translateY(7px) scale(1.30)}}'
            '</style><g class="phone-totals">',
-           totals(78, 289, count, stars, zh, 38, available=350), '</g>']
+           totals(78, 289, count, stars, lang, 38, available=350), '</g>']
     # Project the same six J2000 positions as the wide view, above the limb.
     xy = [(round(705+(x-320)*1.19,1),round(184+(y-150)*1.19,1))
           for x,y in map(coordinates, LIBRA)]
@@ -635,47 +640,60 @@ def horizon(projects, zh=False):
     return '\n'.join(out+['</svg>'])+'\n'
 
 
-def totals(x, y, count, stars, zh, size, *, available=245):
+def totals_text(count, stars, lang):
+    # Label, accessible star count and space to the star centre in em.
+    if lang == 'ja':
+        return f'{count} プロジェクト', f'スター {stars} 件', 8.93
+    if lang == 'zh':
+        return f'{count} 个项目', f'收到 {stars} 个星标', 6.36
+    return (f'{count} {"project" if count == 1 else "projects"}',
+            f'{stars} GitHub {"star" if stars == 1 else "stars"}', 7.08)
+
+
+def totals(x, y, count, stars, lang, size, *, available=245):
     # A five-point GitHub star, distinct from the diffraction spikes on the map.
-    name = f'{count} 个项目' if zh else f'{count} {"project" if count == 1 else "projects"}'
-    dx = (6.36 if zh else 7.08) + max(0, len(str(count))-2)*.61
+    name, text, dx = totals_text(count, stars, lang)
+    dx += max(0, len(str(count))-2)*.61
     # Leave a gutter before the left-hand labels even with larger totals.
     size = min(size, int(available / (dx + .91 + .61*len(str(stars)))))
     sx = round(x + dx*size, 1)
-    text = f'收到 {stars} 个星标' if zh else f'{stars} GitHub {"star" if stars == 1 else "stars"}'
     return (label(x, y, name, size, 'ice number') +
             f'<g transform="translate({sx} {y-size*.365:.1f}) scale({size/24:.3f})">'
             f'<title>{text}</title><path class="marker" d="M0-11 3-3.8 10.6-3.3 4.6 1.8 6.5 9 0 5.1 -6.5 9 -4.6 1.8 -10.6-3.3 -3-3.8Z"/></g>' +
             label(round(sx+size*.91,1), y, stars, size, 'gold number'))
 
 
-def draw(projects, days, counts, zh=False, compact=False):
+def draw(projects, days, counts, lang='en', compact=False):
     width, height = (640, 563) if compact else (1000, 480)
-    def t(en,cn):
-        return cn if zh else en
-    s = [svg(width, height, t('Libra · pinned projects and daily contributions', '天秤座 · 置顶项目与每日贡献'), zh=zh)]
+    def t(en, cn, ja):
+        return {'en':en, 'zh':cn, 'ja':ja}[lang]
+    title = t('Libra · pinned projects and daily contributions', '天秤座 · 置顶项目与每日贡献',
+              '天秤座 · ピン留めしたプロジェクトと日別のコントリビューション')
+    s = [svg(width, height, title, lang=lang)]
     offset = 0 if compact else WIDE_OFFSET
-    s += [f'<g transform="translate({offset} 0)">', scene(projects, zh, compact), '</g>']
+    s += [f'<g transform="translate({offset} 0)">', scene(projects, lang, compact), '</g>']
     stars = sum(p['stars'] for p in projects)
     edge = 35 if compact else 56
     end = width - edge
     if compact:
         s += [label(edge, 367, 'LIBRA', 45, 'title', space=8),
-              totals(350, 364, len(projects), stars, zh, 24)]
+              totals(350, 364, len(projects), stars, lang, 24)]
     else:
         s += [label(edge-3, 137, 'LIBRA', 63, 'title', space=13),
               '<path transform="translate(277 102)" d="M-7 7L7 -7M-5 -7H7V5" '
               'fill="none" stroke="#ffcfaa" stroke-width="1.65"/>',
-              totals(edge, 187, len(projects), stars, zh, 24)]
+              totals(edge, 187, len(projects), stars, lang, 24)]
 
     # Keep one ray per active day. Preserve the linear scale even on quiet days.
     total = sum(counts)
     noun = 'contribution' if total == 1 else 'contributions'
     row = height - 119
-    s.append(label(edge,row,t(f'{total} {noun} in 8 weeks',f'近 8 周贡献 {total} 次'),21,'ice'))
+    s.append(label(edge,row,t(f'{total} {noun} in 8 weeks',f'近 8 周贡献 {total} 次',
+                              f'過去8週間のコントリビューション · {total}件'),21,'ice'))
     run = stats(counts)
     unit = 'day' if run == 1 else 'days'
-    s.append(label(end,row,t(f'Best streak · {run} {unit}',f'最长连续 {run} 天'),20,'note meta','end'))
+    s.append(label(end,row,t(f'Best streak · {run} {unit}',f'最长连续 {run} 天',
+                             f'最長連続記録 · {run}日'),20,'note meta','end'))
     baseline = height - 46
     span = (end - edge) / (len(counts)-1)
     peak = max(counts)
@@ -697,7 +715,7 @@ def draw(projects, days, counts, zh=False, compact=False):
         s.append('</g>')
     for i in (0, len(days)-1):
         stamp = days[i]
-        name = t(stamp.strftime('%d %b'), f'{stamp.month} 月 {stamp.day} 日')
+        name = t(stamp.strftime('%d %b'), f'{stamp.month} 月 {stamp.day} 日', f'{stamp.month}月{stamp.day}日')
         s.append(label(edge if i == 0 else end, height-15, name, 18, 'meta',
                        'start' if i == 0 else 'end'))
     return '\n'.join(s+['</svg>'])+'\n'
@@ -752,12 +770,14 @@ def main(if_pins_changed=False, ensure_hourly=False):
     OUT.mkdir(exist_ok=True)
     def save(name,content):
         (OUT/name).write_text(content,encoding='utf8')
-    for zh in [False,True]:
-        suffix = '-zh' if zh else ''
-        save('libra'+suffix+'.svg',draw(projects,days,counts,zh))
-        save('libra-mobile'+suffix+'.svg',draw(projects,days,counts,zh,True))
-        save('libra-horizon'+suffix+'.svg',horizon(projects,zh))
-        save('README.zh.md' if zh else 'README.md',index(projects,days,counts,zh))
+    for lang in ('en', 'zh', 'ja'):
+        suffix = '' if lang == 'en' else '-'+lang
+        save('libra'+suffix+'.svg',draw(projects,days,counts,lang))
+        save('libra-horizon'+suffix+'.svg',horizon(projects,lang))
+        # The old compact embeds and the branch directory only exist in English and Chinese.
+        if lang in ('en', 'zh'):
+            save('libra-mobile'+suffix+'.svg',draw(projects,days,counts,lang,True))
+            save('README.zh.md' if lang == 'zh' else 'README.md',index(projects,days,counts,lang == 'zh'))
     save('calendar.json',json.dumps(dict(zip(map(str,days),counts)))+'\n')
     save('catalog.json',json.dumps(projects,ensure_ascii=False,indent=2)+'\n')
     print(len(projects),'projects,',sum(counts),'contributions, through',days[-1])

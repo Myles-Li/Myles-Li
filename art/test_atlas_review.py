@@ -25,12 +25,15 @@ class ReviewTests(TestCase):
                 for kind in ("", "-mobile", "-horizon"):
                     (out / f"libra{kind}{caption}.svg").write_text(
                         '<svg xmlns="http://www.w3.org/2000/svg"/>', encoding="utf8")
+            for name in ("libra-ja.svg", "libra-horizon-ja.svg"):
+                (out / name).write_text('<svg xmlns="http://www.w3.org/2000/svg"/>', encoding="utf8")
 
             def lookup(_):
                 return dict(checked_on=today.isoformat(), eligible_public_projects=4, status="ok")
 
             self.assertTrue(review.refresh(out, report, today, lookup))
             old = report.read_bytes()
+            self.assertEqual(json.loads(old)["verified_charts"], 8)
             self.assertEqual(json.loads(old)["atlas_projects"], 1)
             previous = json.loads(old)
             del previous["directories"][review.sky.CS]

@@ -50,11 +50,14 @@ def verify(out, today, read):
         text = (out/f"README{lang}.md").read_text(encoding="utf8")
         if any(f"](https://github.com/{name})" not in text for name in names):
             raise ValueError("Missing project in the bilingual index")
-    for caption in ("", "-zh"):
-        for kind in ("", "-mobile", "-horizon"):
+    charts = 0
+    for caption in ("", "-zh", "-ja"):
+        kinds = ("", "-horizon") if caption == "-ja" else ("", "-mobile", "-horizon")
+        for kind in kinds:
             svg = ElementTree.parse(out/f"libra{kind}{caption}.svg").getroot()
             if svg.tag != "{http://www.w3.org/2000/svg}svg":
                 raise ValueError("Invalid atlas artwork")
+            charts += 1
     checks = {}
     for org in sky.ORG_TOPICS:
         record = read(org)
@@ -68,7 +71,7 @@ def verify(out, today, read):
             "next_review_from": (today+INTERVAL).isoformat(),
             "atlas_projects": len(names), "atlas_projects_by_owner": dict(owners),
             "pins": len([p for p in catalog if p.get("pin")]),
-            "verified_indexes": ["en", "zh"], "verified_charts": 6,
+            "verified_indexes": ["en", "zh"], "verified_charts": charts,
             "directories": checks}
 
 
@@ -79,7 +82,7 @@ def refresh(out, report, today, read=directory):
     for org, item in result["directories"].items():
         if item["status"] != "ok":
             print(f"::warning::{org} inventory needs attention ({item['status']}).")
-    print("Atlas checked:", result["atlas_projects"], "projects and six illustrations.")
+    print("Atlas checked:", result["atlas_projects"], "projects and", result["verified_charts"], "illustrations.")
     report.write_bytes((json.dumps(result, indent=2, sort_keys=True) + "\n").encode("utf8"))
     return True
 

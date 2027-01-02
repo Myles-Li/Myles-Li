@@ -625,7 +625,9 @@ class AtlasTests(unittest.TestCase):
                 self.assertEqual(sky.pin_order(saved), order)
                 self.assertEqual(sum('star' in p for p in saved), len(order))
                 charts = list(sky.OUT.glob('libra*.svg'))
-                self.assertEqual(len(charts), 6)
+                self.assertEqual(len(charts), 8)
+                self.assertEqual({c.name for c in charts if '-ja.' in c.name},
+                                 {'libra-ja.svg', 'libra-horizon-ja.svg'})
                 for chart in charts:
                     root = ElementTree.parse(chart)
                     titles = [t.text for t in root.findall('.//{*}g/{*}title')]
@@ -662,19 +664,19 @@ class AtlasTests(unittest.TestCase):
             projects = [dict(name='W'*45+str(i),language='JavaScript',stars=i) for i in range(6)]
             sky.arrange(projects,[sky.OWNER+'/'+p['name'] for p in projects])
             days = [date(2026,1,1)+timedelta(days=i) for i in range(56)]
-            root = ElementTree.fromstring(sky.draw(projects,days,[1]*56,False,compact))
+            root = ElementTree.fromstring(sky.draw(projects,days,[1]*56,'en',compact))
             labels = root.findall('.//{*}text[@class="label"]')
             self.assertEqual(len(labels),6)
             self.assertTrue(all(node.text.endswith('…') for node in labels))
 
     def test_project_and_star_spacing(self):
-        for zh in (False, True):
+        for lang, gap in [('en',7.0), ('zh',6.3), ('ja',8.9)]:
             for count, stars in [(1, 0), (26, 4), (97, 65), (103, 1000), (1024, 100000)]:
-                root = ElementTree.fromstring('<g>'+sky.totals(56, 187, count, stars, zh, 24)+'</g>')
+                root = ElementTree.fromstring('<g>'+sky.totals(56, 187, count, stars, lang, 24)+'</g>')
                 projects, number = root.findall('text')
                 size = int(projects.get('font-size'))
                 star_x = float(root.find('g').get('transform').split('(')[1].split()[0])
-                self.assertGreaterEqual(star_x - 56, size * (6.3 if zh else 7.0))
+                self.assertGreaterEqual(star_x - 56, size * gap)
                 self.assertGreaterEqual(float(number.get('x'))-star_x, .89*size)
                 self.assertLess(float(number.get('x'))+.61*size*len(str(stars)), 302)
                 self.assertEqual(number.text, str(stars))
@@ -683,25 +685,25 @@ class AtlasTests(unittest.TestCase):
         names = ['Cijian','matmul-4x4-rank-41','lora-merge-capacity',
                  'sharded-nucleus-sampling','moe-placement-regret','first-symbol-memory',
                  'kerr-shadow-geometry','jr313-lean','loopover-nrg-4x4']
-        for zh in (False, True):
+        for lang in ('en', 'zh', 'ja'):
             for name in names:
-                title = sky.caption(name, zh)
+                title = sky.caption(name, lang)
                 self.assertEqual(sky.fit(title, 21, 174), title)
 
     def test_phone_cover(self):
         for names in ([], ['a'], list('abcdef')):
             projects = [dict(name=n,stars=i) for i,n in enumerate('abcdef')]
             sky.arrange(projects, [sky.OWNER+'/'+name for name in names])
-            for cn in (True,False):
-                cover = sky.horizon(projects,cn)
+            for lang, count, stars in [('zh','6 个项目','收到 15 个星标'), ('en','6 projects','15 GitHub stars'),
+                                       ('ja','6 プロジェクト','スター 15 件')]:
+                cover = sky.horizon(projects,lang)
                 root = ElementTree.fromstring(cover)
+                self.assertEqual(root.get('lang'), lang)
                 self.assertEqual(root.get('viewBox'),'0 0 1000 500')
-                self.assertEqual([x.text for x in root.findall('.//{*}text')],
-                                 ['6 个项目' if cn else '6 projects', '15'])
+                self.assertEqual([x.text for x in root.findall('.//{*}text')], [count, '15'])
                 self.assertEqual(len(root.findall('.//{*}g/{*}title')),len(names)+1)
                 self.assertEqual(len(root.findall('.//{*}path[@class="marker"]')),1)
-                self.assertIn('6 个项目' if cn else '6 projects',cover)
-                self.assertIn('收到 15 个星标' if cn else '15 GitHub stars',cover)
+                self.assertIn(f'{count} · {stars}',cover)
                 self.assertIn('data:image/webp;base64,',cover)
                 self.assertEqual(len(root.findall('.//{*}g[@class="phone-totals"]/{*}text')), 2)
                 self.assertIn('max-width:365px',cover)
@@ -709,9 +711,9 @@ class AtlasTests(unittest.TestCase):
                 self.assertNotIn('<script',cover)
 
     def test_phone_totals_fit(self):
-        for zh in (False, True):
+        for lang in ('en', 'zh', 'ja'):
             for count, stars in [(1, 0), (26, 4), (128, 4096), (1000, 100000)]:
-                values = sky.totals(78, 289, count, stars, zh, 38, available=350)
+                values = sky.totals(78, 289, count, stars, lang, 38, available=350)
                 root = ElementTree.fromstring('<g>'+values+'</g>')
                 word, number = root.findall('text')
                 self.assertTrue(word.text.startswith(str(count)))
@@ -719,7 +721,16 @@ class AtlasTests(unittest.TestCase):
                 size = float(number.get('font-size'))
                 self.assertLessEqual(float(number.get('x'))+.61*size*len(str(stars)), 428.1)
                 if count < 1000 and stars <= 4096:
-                    self.assertGreaterEqual(size, 31)
+                    self.assertGreaterEqual(size, 27 if lang == 'ja' else 31)
+
+    def test_japanese_activity(self):
+        days = [date(2026,1,1)+timedelta(days=i) for i in range(56)]
+        root = ElementTree.fromstring(sky.draw([], days, [2]*12+[0]*44, 'ja'))
+        self.assertEqual(root.get('lang'), 'ja')
+        labels = [x.text for x in root.findall('.//{*}text')]
+        self.assertIn('過去8週間のコントリビューション · 24件', labels)
+        self.assertIn('最長連続記録 · 12日', labels)
+        self.assertEqual(labels[-2:], ['1月1日', '2月25日'])
 
     def test_activity(self):
         days = [date(2026,1,1)+timedelta(days=i) for i in range(56)]
@@ -744,7 +755,7 @@ class AtlasTests(unittest.TestCase):
             for small in (True,False):
                 projects = [dict(name='a', language='C++', stars=9)]
                 sky.arrange(projects,[])
-                chart = sky.draw(projects,days,[0]*56,cn,small)
+                chart = sky.draw(projects,days,[0]*56,'zh' if cn else 'en',small)
                 root = ElementTree.fromstring(chart)
                 self.assertEqual(root.get('viewBox'), '0 0 640 563' if small else '0 0 1000 480')
                 self.assertIn('data:font/woff2;base64,',chart)
