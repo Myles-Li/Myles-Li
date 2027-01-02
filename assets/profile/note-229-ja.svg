@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="night" width="100%" height="229" role="img">
+<title>ぼんやりしたアイデアを Codex に話して、何度かやり取りするうちに、ようやく自分が何を知りたいのか分かることがあります。先にいくつか問題を提案してもらい、一緒に先行研究を調べてから一つ選ぶこともあります。 普段は複数のテーマを並行して進め、途中の結果を見ながら次に試すことを決めます。文献調査や数式の導出、実装、実験、執筆の多くは Codex などの AI に任せています。公開前には、別のチャットで AI にもう一度確認してもらうこともよくあります。 I need someone to Lean on.</title><style>svg[lang="ja"] text, foreignObject > div[lang="ja"] {font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Yu Gothic Medium", "Noto Sans JP", "Noto Sans CJK JP", Meiryo, sans-serif}</style>
+<style>:root {
+  --ink: #1f2328;
+  --body: #273342;
+  --soft: #4a5a70;
+  --ice: #185d99;
+  --warm: #9e4d25;
+  --line: #bac7d3;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #f0f6fc;
+    --body: #e1e7ee;
+    --soft: #b4c2d2;
+    --ice: #a2d2ff;
+    --warm: #ffc49f;
+    --line: #303c49;
+  }
+}
+/* #night is selected by the page if the SVG cannot inherit its theme. */
+:root:target {
+  --ink: #f0f6fc;
+  --body: #e1e7ee;
+  --soft: #b4c2d2;
+  --ice: #a2d2ff;
+  --warm: #ffc49f;
+  --line: #303c49;
+}
+* { box-sizing: border-box }
+foreignObject > div {
+  width: 100%;
+  height: 100%;
+  color: var(--ink);
+  font: 400 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", "PingFang SC", "Microsoft YaHei UI", "Noto Sans CJK SC", Helvetica, Arial, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+div[lang="zh"] {
+  line-break: strict;
+  word-break: normal;
+  font-family: "Segoe UI", "PingFang SC", "Noto Sans SC", "Noto Sans CJK SC", "Microsoft YaHei UI", sans-serif;
+  font-weight: 360;
+  letter-spacing: .11px;
+}
+
+.keep { white-space: nowrap }
+br.wide, br.tiny, .cs-short { display: none }
+@media (min-width: 584px) { br.wide { display: block } }
+@media (min-width: 266px) and (max-width: 310px) { br.tiny { display: block } }
+@media (max-width:760px) { .cs-short { display:inline } .cs-long { display:none } }
+@media (min-width:317px) and (max-width:425px) { .campus { white-space:nowrap } }
+.story, .bio {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: var(--body);
+  font-size: 17px;
+  line-height: 1.54;
+  padding-bottom: 1px;
+}
+.bio { justify-content:center }
+p { margin:0; text-wrap:pretty; flex:none }
+strong, b { color: var(--ink); font-weight: 600 }
+.joke { font-size: 16px; color: var(--soft); flex:none }
+.joke b { color: var(--body); font-weight: 500 }
+.joke::before { content: "⊢"; margin-right: .5em; color: var(--warm) }
+div[lang="zh"] { line-height:1.67; text-autospace:no-autospace }
+@media (max-width: 613px) {
+  .story[lang="en"], .bio[lang="en"] { font-size:16px }
+}
+@media (max-width: 600px) {
+  .story { justify-content:flex-start }
+  .story::before,.story::after { content:''; flex:.55 1 0 }
+  .story::after { flex-grow:1.05 }
+  .story>p { flex:1 0 auto }
+  .story>p+p,.story>.joke { margin-top:8px }
+}
+@media (max-width:565px) {
+  div[lang="zh"] { font-size:16px; line-height:1.68 }
+  .joke { font-size:15px }
+}
+@media (max-width:347px) {
+  .story[lang="en"], .bio[lang="en"] { font-size:15.5px; line-height:1.46 }
+  div[lang="zh"] { font-size:15.5px; line-height:1.55 }
+}
+@media (min-width:280px) and (max-width:347px) and (min-height:380px) {
+  .story[lang="en"] { line-height:1.59 }
+}
+@media (min-width:423px) and (max-width:445px) and (max-height:300px) {
+  .story[lang="en"] { line-height:1.46 }
+}
+@media (min-width:805px) and (max-height:200px) {
+  .story[lang="en"] { line-height:1.5 }
+}
+/* Japanese text shares the native type scale and the profile's day/night colors. */
+div[lang="ja"] {
+  line-break: strict;
+  word-break: normal;
+  text-autospace: no-autospace;
+}
+.story, .bio { line-height:1.7 }
+.sentence { display:none }
+@media (min-width:823px) {
+  .sentence { display:block }
+}
+@media (max-width:291px) {
+  .first .long { display:none }
+  .first .short { display:inline }
+}
+@media (max-width:600px) {
+  .story, .bio { font-size:16px; line-height:1.68 }
+}
+@media (max-width:347px) {
+  .story, .bio { font-size:15.5px; line-height:1.60 }
+}
+</style>
+<foreignObject width="100%" height="100%">
+<div xmlns="http://www.w3.org/1999/xhtml" lang="ja" class="story"><p>ぼんやりしたアイデアを Codex に話して、何度かやり取りするうちに、ようやく自分が何を知りたいのか分かることがあります。先にいくつか問題を提案してもらい、一緒に先行研究を調べてから一つ選ぶこともあります。</p>
+<p>普段は複数のテーマを並行して進め、途中の結果を見ながら次に試すことを決めます。文献調査や数式の導出、実装、実験、執筆の多くは Codex などの AI に任せています。公開前には、別のチャットで AI にもう一度確認してもらうこともよくあります。</p>
+<div class="joke"><i>I need someone to <b>Lean</b> on.</i></div></div>
+</foreignObject>
+</svg>

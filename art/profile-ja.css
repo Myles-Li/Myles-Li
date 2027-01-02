@@ -1,0 +1,21 @@
+/* Japanese text shares the native type scale and the profile's day/night colors. */
+div[lang="ja"] {
+  line-break: strict;
+  word-break: normal;
+  text-autospace: no-autospace;
+}
+.story, .bio { line-height:1.7 }
+.sentence { display:none }
+@media (min-width:823px) {
+  .sentence { display:block }
+}
+@media (max-width:291px) {
+  .first .long { display:none }
+  .first .short { display:inline }
+}
+@media (max-width:600px) {
+  .story, .bio { font-size:16px; line-height:1.68 }
+}
+@media (max-width:347px) {
+  .story, .bio { font-size:15.5px; line-height:1.60 }
+}

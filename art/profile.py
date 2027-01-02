@@ -1,4 +1,4 @@
-"""Generate the two profile READMEs and their responsive, static illustrations.
+"""Generate the profile READMEs and their responsive, static illustrations.
 
 Run python art/profile.py from the repository after editing the copy below.
 The illustrations use system fonts. No browser script or web fonts.
@@ -20,9 +20,19 @@ LABELS, FLOW = STYLES.split('/* flowing text */\n')
 STYLE = THEME + FLOW
 JOKE = 'I need someone to Lean on.'
 CAPTION_HEIGHT = 39  # Room for two lines when a phone uses wider glyphs.
+EDITIONS = {'en': ('README.md', 'English', 62, 44),
+            'zh': ('README.zh.md', '中文', 44, 28),
+            'ja': ('README.ja.md', '日本語', 60, 42)}
+JA_FONT = ('-apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", '
+           '"Yu Gothic Medium", "Noto Sans JP", "Noto Sans CJK JP", Meiryo, sans-serif')
+JA_CSS = (ART/'profile-ja.css').read_text(encoding='utf8')
 
 def write_svg(name, lang, doc):
     path = OUT / f'{name}-{lang}.svg'
+    if lang == 'ja':
+        # Use Japanese glyph forms on multilingual systems, including the SVG labels.
+        style = f'<style>svg[lang="ja"] text, foreignObject > div[lang="ja"] {{font-family:{JA_FONT}}}</style>'
+        doc = doc.replace('</title>', '</title>'+style, 1)
     ET.fromstring(doc)
     path.write_bytes(doc.encode('utf8'))
     return './'+path.relative_to(ROOT).as_posix()
@@ -35,6 +45,8 @@ def save(name, lang, kind, height, alt, content):
     links, text = rest.split('/* essay */')
     essay, entry = text.split('/* research */')
     css = common + {'story': essay, 'bio': essay, 'research': entry}.get(kind, links)
+    if lang == 'ja':
+        css += JA_CSS
     doc = f"""<svg xmlns="http://www.w3.org/2000/svg" id="night" width="100%" height="{height}" role="img">
 <title>{escape(alt)}</title>
 <style>{css}</style>
@@ -55,10 +67,17 @@ def night_source(src, width, limit=None):
     return f'<source media="{media}" width="{width}" srcset="{src}#night">'
 
 
-def anchor(href, src, length, alt, inline=False):
+def anchor(href, src, length, alt, inline=False, narrow=None):
     align = ' align="absmiddle"' if inline else ''
+    options = ''
+    if narrow:
+        # Let each SVG supply its own width. On narrow screens the shorter label
+        # keeps both language switches on the same line as the white hole.
+        small, width, limit = narrow
+        options = (night_source(small, width, limit) +
+                   f'<source media="(max-width: {limit}px)" width="{width}" srcset="{small}">')
     image = f'<img{align} width="{length}" src="{src}" alt="{escape(alt)}">'
-    return f'<a href="{href}"><picture>{night_source(src, length)}{image}</picture></a>'
+    return f'<a href="{href}"><picture>{options}{night_source(src, length)}{image}</picture></a>'
 
 
 def arrow_path(x, y):
@@ -66,7 +85,7 @@ def arrow_path(x, y):
             'stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>')
 
 
-def label(name, lang, href, text, width, left, advance):
+def label_svg(name, lang, text, width, left, advance):
     # An anonymous right-aligned flex item can start outside its SVG on phones.
     # Fit only the label to its allotted space. The arrow is font-independent.
     inline = name in ('lts', 'attempt')
@@ -77,10 +96,11 @@ def label(name, lang, href, text, width, left, advance):
     else:
         height, baseline, size, gap = 36, 18, 14, 6
     arrow = left + advance + gap
-    if left < 4 or arrow + 8 > width - 4:
+    switch = name == 'switch'
+    if left < 4 or (left + advance if switch else arrow + 8) > width - 4:
         raise ValueError(f'{name}-{lang} needs more space at the edges')
     line = ''
-    if name == 'lang':
+    if name == 'lang' or switch:
         line = '<path d="M.5 5v15" stroke="var(--line)"/>'
     if inline:
         line = f'<path d="M0 21.5h{width}" stroke="var(--line)"/>'
@@ -89,11 +109,31 @@ def label(name, lang, href, text, width, left, advance):
 <style>{THEME}{LABELS}</style>
 {line}
 <text x="{left}" y="{baseline}" font-size="{size}" textLength="{advance}" lengthAdjust="spacingAndGlyphs">{escape(text)}</text>
-{arrow_path(arrow, baseline-2)}
+{'' if switch else arrow_path(arrow, baseline-2)}
 </svg>
 """
-    src = write_svg(name+'-link', lang, doc)
-    return anchor(href, src, width, text, inline)
+    return write_svg(name+'-link', lang, doc)
+
+
+def label(name, lang, href, text, width, left, advance, narrow=None):
+    src = label_svg(name, lang, text, width, left, advance)
+    return anchor(href, src, width, text, name in ('lts', 'attempt'), narrow)
+
+
+def navigation(lang, viewer):
+    if lang == 'en':
+        compact = label_svg('compact', lang, 'White hole', 98, 6, 70)
+        nav = label('hole', lang, viewer, 'Explore the white hole', 168, 6, 137,
+                    narrow=(compact, 98, 383))
+    elif lang == 'zh':
+        nav = label('hole', lang, viewer, '探索白洞', 94, 11, 56)
+    else:
+        nav = label('hole', lang, viewer, 'ホワイトホール', 116, 4, 92)
+    for code, (file, name, width, advance) in EDITIONS.items():
+        if code != lang:
+            nav += label('switch', code, GIT if code == 'en' else './'+file,
+                         name, width, (width-advance)//2, advance)
+    return nav
 
 
 def block(name, lang, kind, sizes, alt, content, href=None):
@@ -114,7 +154,22 @@ def block(name, lang, kind, sizes, alt, content, href=None):
 
 def story(lang):
     zh = lang == 'zh'
-    if zh:
+    if lang == 'ja':
+        bio = ('<strong>Myles</strong> です。テンプル大学ジャパンキャンパスの<span class="keep">2年生</span>で、'
+               'コンピュータサイエンスを専攻しています。<br class="sentence"/>普段は Python と Java を使っています。'
+               '<span class="keep">AI 分野</span>でのインターンシップや研究の機会を<span class="keep">探しています。</span>')
+        idea = ('ぼんやりしたアイデアを Codex に話して、何度かやり取りするうちに、'
+                'ようやく自分が何を知りたいのか分かることがあります。先にいくつか問題を提案してもらい、'
+                '一緒に先行研究を調べてから一つ選ぶこともあります。')
+        work = ('普段は複数のテーマを並行して進め、途中の結果を見ながら次に試すことを決めます。'
+                '文献調査や数式の導出、実装、実験、執筆の多くは Codex などの AI に任せています。'
+                '公開前には、別のチャットで AI にもう一度確認してもらうこともよくあります。')
+        bio_sizes = [(355,179), (406,154), (490,140), (618,113), (767,92),
+                     (893,113), (1249,92), (None,63)]
+        note_sizes = [(334,490), (366,417), (411,369), (479,344), (516,317), (568,291),
+                      (767,264), (790,317), (845,291), (1112,264), (1310,229), (None,201)]
+        phrases = []
+    elif zh:
         bio = ('我是 <strong>Myles</strong>，在天普大学日本校区<br class="tiny"/>'
                '<span class="keep">读计算机科学，</span>今年大二。<br class="tiny"/><br class="wide"/>'
                '平时用 Python 和 Java，<br class="tiny"/>正在找 AI 方向的实习和研究机会。')
@@ -154,7 +209,8 @@ def story(lang):
 
 def gallery(lang):
     zh = lang == 'zh'
-    title, label = ('研究展厅','动手试试') if zh else ('Research gallery','Explore')
+    title, label = {'en': ('Research gallery','Explore'), 'zh': ('研究展厅','动手试试'),
+                    'ja': ('研究ギャラリー','試してみる')}[lang]
     content = (f'<div class="headline"><b>{title}</b></div>'
                f'<div class="trail">{research.stream()}</div>'
                f'<div class="entry">{label}<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12">'
@@ -167,16 +223,19 @@ def field_links(lang):
     """Keep four direct links legible while the full directory grows."""
     zh = lang == 'zh'
     suffix = '/.github/blob/main/profile/README.zh.md' if zh else ''
-    labels = ('AI','计算机','数学','物理') if zh else ('AI','CS','Math','Physics')
+    labels = {'en': ('AI','CS','Math','Physics'), 'zh': ('AI','计算机','数学','物理'),
+              'ja': ('AI','CS','数学','物理')}[lang]
+    names = {'en': ('AI research','Computer science research','Math research','Physics research'),
+             'zh': ('AI 研究','计算机科学研究项目','数学研究项目','物理研究项目'),
+             'ja': ('人工知能の研究','コンピュータサイエンスの研究','数学の研究','物理学の研究')}[lang]
     links = []
     for i,org in enumerate(('AI','CS','Math','Physics')):
-        alt = ('AI 研究','计算机科学研究项目','数学研究项目','物理研究项目')[i] if zh else (
-            'AI research','Computer science research','Math research','Physics research')[i]
+        alt = names[i]
         href = f'https://github.com/Myles-{org}-Research'+suffix
         art = band(i, labels[i], lang, alt)
         src = write_svg('orbit-'+org.lower(), lang, art)
         links.append(f'<a href="{href}"><img width="25%" align="absmiddle" src="{src}" alt="{alt}"></a>')
-    title = '按领域浏览' if zh else 'Browse by field'
+    title = {'en':'Browse by field', 'zh':'按领域浏览', 'ja':'分野別に見る'}[lang]
     src = write_svg('fields', lang, more(title, lang))
     href = WEB + 'atlas.html' + ('?lang=zh' if zh else '') + '#fields'
     return ''.join(links) + f'<a href="{href}"><img width="100%" align="absmiddle" src="{src}" alt="{title}"></a>'
@@ -185,8 +244,8 @@ def field_links(lang):
 def profile(lang):
     zh = lang == 'zh'
 
-    def t(en, cn):
-        return cn if zh else en
+    def t(en, cn, ja):
+        return {'en':en, 'zh':cn, 'ja':ja}[lang]
 
     def link(name, href, kind, width, height, alt, content):
         src = save(name, lang, kind, height, alt, content)
@@ -196,58 +255,68 @@ def profile(lang):
     def words(long, short):
         return f'<span class="long">{long}</span><span class="short">{short}</span>'
 
-    atlas = WEB+'atlas.html'+t('','?lang=zh')
-    pins = atlas + t('?pins=1', '&amp;pins=1')
-    live = t('Explore the white hole', '探索白洞')
-    switch = t('中文', 'English')
-    viewer = WEB + t('', '?lang=zh')
-    nav = label('hole', lang, viewer, live, *t((168, 6, 137), (94, 11, 56)))
-    nav += label('lang', lang, t('./README.zh.md', GIT), switch, *t((59, 12, 28), (82, 13, 44)))
+    # The interactive site currently serves English and Chinese.
+    query = '?lang=zh' if zh else ''
+    atlas = WEB+'atlas.html'+query
+    pins = atlas + ('&amp;pins=1' if zh else '?pins=1')
+    viewer = WEB + query
+    nav = navigation(lang, viewer)
 
     # The demo page owns the recording length. The video changes between releases.
-    demo = t('Watch demo', '观看演示')
+    demo = t('Watch demo', '观看演示', 'デモを見る')
     app = t('Study Japanese on Android with floating flashcards that read examples aloud.',
-            '在安卓上用悬浮词卡背日语单词、听例句。')
-    app_name = t('Cijian · 词间','词间 · Cijian')
+            '在安卓上用悬浮词卡背日语单词、听例句。',
+            'ほかのアプリに重ねて使える Android 用の日本語単語帳。例文の読み上げにも対応しています。')
+    app_name = t('Cijian · 词间','词间 · Cijian','Cijian · 词间')
     compact = t('Floating Japanese flashcards with audio on Android.',
-                '<i>安卓悬浮日语词卡，</i><i>能听发音和例句。</i>')
+                '<i>安卓悬浮日语词卡，</i><i>能听发音和例句。</i>',
+                '<i>Android 用の</i><i>音声付き日本語単語帳。</i>')
     description = f'<span class="full">{app}</span><span class="shorter">{compact}</span>'
     cijian = link('cijian',GIT+'/Cijian','app',75,78,app_name+'. '+app,
                   f'<div><b>{app_name}</b>{description}</div>')
     cijian += link('demo','https://myles-li.github.io/Cijian/','demo',25,78,demo,
-                   words(demo,t('Demo', '观看演示')) +
-                   f'<span class="tiny">{t("Demo","演示")}</span>'
+                   words(demo,t('Demo', '观看演示', 'デモ')) +
+                   f'<span class="tiny">{t("Demo","演示","デモ")}</span>'
                    f'<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10">{arrow_path(1, 9)}</svg>')
 
-    caption = t('I’m a Libra. Open the map for pinned projects.', '我是天秤座，点开星图就能看到我的置顶项目。')
-    short = t('I’m a Libra. Tap the map for my pins.', '我是天秤座，点开星图看我的置顶。')
-    explore = t('Explore all projects','查看全部项目')
+    caption = t('I’m a Libra. Open the map for pinned projects.', '我是天秤座，点开星图就能看到我的置顶项目。',
+                '私の星座は天秤座。明るい星がピン留めしたプロジェクトです。')
+    short = t('I’m a Libra. Tap the map for my pins.', '我是天秤座，点开星图看我的置顶。',
+              '私は天秤座。明るい星がピン留めしたプロジェクトです。')
+    explore = t('Explore all projects','查看全部项目', 'すべてのプロジェクト')
     # Two targets sit together on a wide display and wrap on phones.
-    legend = link('caption',pins,'legend',t('332','340'),CAPTION_HEIGHT,caption,words(caption,short))
-    all_projects = label('all', lang, atlas+'#projects', explore, *t((154, 7, 125), (129, 12, 91)))
+    legend = link('caption',pins,'legend',t('332','340','464'),CAPTION_HEIGHT,caption,words(caption,short))
+    all_projects = label('all', lang, atlas+'#projects', explore, *t((154, 7, 125), (129, 12, 91), (181, 8, 150)))
     legend += all_projects
-    back = label('back', lang, t(GIT, GIT+'/Myles-Li/blob/main/README.zh.md'),
-                 t('Profile','个人主页'), *t((76, 8, 43), (94, 11, 56)))
-    other = t('./AI-Research.zh.md', './AI-Research.md')
-    research.write(lang, back+anchor(other, f'./assets/profile/lang-link-{lang}.svg',
-                                     t(59, 82), switch), all_projects)
+    if lang in ('en','zh'):
+        back = label('back', lang, GIT+'/Myles-Li/blob/main/README.zh.md' if zh else GIT,
+                     '个人主页' if zh else 'Profile', *((94, 11, 56) if zh else (76, 8, 43)))
+        other = './AI-Research.md' if zh else './AI-Research.zh.md'
+        switch = label('lang', lang, other, 'English' if zh else '中文',
+                       *((82, 13, 44) if zh else (59, 12, 28)))
+        research.write(lang, back+switch, all_projects)
 
     essay = story(lang)
-    title = t('The matrix problem · Difficulty <b>100/100</b>', '最初那道矩阵题 · 难度 <b>100/100</b>')
+    title = t('The matrix problem · Difficulty <b>100/100</b>', '最初那道矩阵题 · 难度 <b>100/100</b>',
+              '最初に挑んだ行列の問題 · 難易度 <b>100/100</b>')
     summary = title.replace('<b>', '').replace('</b>', '')
-    small = t('The 4×4 matrix problem', '矩阵题 · 难度 <b>100/100</b>')
+    small = t('The 4×4 matrix problem', '矩阵题 · 难度 <b>100/100</b>', '行列の問題 · 難易度 <b>100/100</b>')
     fold = save('first', lang, 'first', 26, summary, words(title, small))
     lts = label('lts', lang, 'https://lefttosolve.com/p/aist-rank-4x4-matrix-multiplication-char0',
                 'Left to Solve', 104, 5, 82)
-    attempt = t('My attempt','我的尝试')
+    attempt = t('My attempt','我的尝试','取り組みの記録')
     log = label('attempt', lang, 'https://github.com/Myles-Math-Research/matmul-4x4-rank-41',
-                attempt, *t((99, 5, 77), (80, 4, 60)))
+                attempt, *t((99, 5, 77), (80, 4, 60), (129, 5, 105)))
     question = t(f'Can you multiply two 4×4 matrices over the rationals with just 47 multiplications? For my first serious try at AI for Math, I picked a problem rated 100/100 for difficulty on {lts}. I didn’t solve it. {log}',
-                 f'在有理数上，两个 4×4 矩阵相乘，只用 47 次乘法够吗？这是我第一次正式尝试 AI for Math 时从 {lts} 挑的题。我没解出来。{log}')
-    suffix = t('','-zh')
+                 f'在有理数上，两个 4×4 矩阵相乘，只用 47 次乘法够吗？这是我第一次正式尝试 AI for Math 时从 {lts} 挑的题。我没解出来。{log}',
+                 f'成分がすべて有理数の 4×4 行列を二つ掛け合わせるとき、乗算は47回で足りるでしょうか。'
+                 f'AI for Math に初めて本格的に取り組んだとき、{lts} で選んだのが難易度 100/100 のこの問題です。'
+                 f'解決には至りませんでした。{log}')
+    suffix = t('','-zh','-ja')
     alt = t('Libra · Explore pinned projects, stars received, and eight weeks of daily contributions.',
-            '天秤座 · 打开星图，查看置顶项目、收到的星标和近八周的每日贡献。')
-    hero = t('Myles · Open the interactive white hole','Myles · 打开交互白洞')
+            '天秤座 · 打开星图，查看置顶项目、收到的星标和近八周的每日贡献。',
+            '天秤座の星図を開く。ピン留めしたプロジェクト、獲得したスター、過去8週間の日別のコントリビューション。')
+    hero = t('Myles · Open the interactive white hole','Myles · 打开交互白洞','Myles · ホワイトホールを操作する')
     return f"""<p align="center">
   <a href="{viewer}">
     <picture>
@@ -289,5 +358,5 @@ if __name__ == '__main__':
     icons.mkdir(exist_ok=True)
     for index, field in enumerate(('ai', 'cs', 'math', 'physics')):
         (icons/f'{field}.svg').write_bytes(icon(index).encode('utf8'))
-    for language, file in [('en','README.md'), ('zh','README.zh.md')]:
+    for language, (file, *_) in EDITIONS.items():
         (ROOT/file).write_bytes(profile(language).encode('utf8'))

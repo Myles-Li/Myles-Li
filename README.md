@@ -7,7 +7,7 @@
   </a>
 </p>
 
-<p align="center"><a href="https://myles-li.github.io/Myles-Li/"><picture><source media="(prefers-color-scheme: dark)" width="168" srcset="./assets/profile/hole-link-en.svg#night"><img width="168" src="./assets/profile/hole-link-en.svg" alt="Explore the white hole"></picture></a><a href="./README.zh.md"><picture><source media="(prefers-color-scheme: dark)" width="59" srcset="./assets/profile/lang-link-en.svg#night"><img width="59" src="./assets/profile/lang-link-en.svg" alt="中文"></picture></a></p>
+<p align="center"><a href="https://myles-li.github.io/Myles-Li/"><picture><source media="(prefers-color-scheme: dark) and (max-width: 383px)" width="98" srcset="./assets/profile/compact-link-en.svg#night"><source media="(max-width: 383px)" width="98" srcset="./assets/profile/compact-link-en.svg"><source media="(prefers-color-scheme: dark)" width="168" srcset="./assets/profile/hole-link-en.svg#night"><img width="168" src="./assets/profile/hole-link-en.svg" alt="Explore the white hole"></picture></a><a href="./README.zh.md"><picture><source media="(prefers-color-scheme: dark)" width="44" srcset="./assets/profile/switch-link-zh.svg#night"><img width="44" src="./assets/profile/switch-link-zh.svg" alt="中文"></picture></a><a href="./README.ja.md"><picture><source media="(prefers-color-scheme: dark)" width="60" srcset="./assets/profile/switch-link-ja.svg#night"><img width="60" src="./assets/profile/switch-link-ja.svg" alt="日本語"></picture></a></p>
 
 <p>
 <picture>

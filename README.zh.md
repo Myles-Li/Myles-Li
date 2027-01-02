@@ -7,7 +7,7 @@
   </a>
 </p>
 
-<p align="center"><a href="https://myles-li.github.io/Myles-Li/?lang=zh"><picture><source media="(prefers-color-scheme: dark)" width="94" srcset="./assets/profile/hole-link-zh.svg#night"><img width="94" src="./assets/profile/hole-link-zh.svg" alt="探索白洞"></picture></a><a href="https://github.com/Myles-Li"><picture><source media="(prefers-color-scheme: dark)" width="82" srcset="./assets/profile/lang-link-zh.svg#night"><img width="82" src="./assets/profile/lang-link-zh.svg" alt="English"></picture></a></p>
+<p align="center"><a href="https://myles-li.github.io/Myles-Li/?lang=zh"><picture><source media="(prefers-color-scheme: dark)" width="94" srcset="./assets/profile/hole-link-zh.svg#night"><img width="94" src="./assets/profile/hole-link-zh.svg" alt="探索白洞"></picture></a><a href="https://github.com/Myles-Li"><picture><source media="(prefers-color-scheme: dark)" width="62" srcset="./assets/profile/switch-link-en.svg#night"><img width="62" src="./assets/profile/switch-link-en.svg" alt="English"></picture></a><a href="./README.ja.md"><picture><source media="(prefers-color-scheme: dark)" width="60" srcset="./assets/profile/switch-link-ja.svg#night"><img width="60" src="./assets/profile/switch-link-ja.svg" alt="日本語"></picture></a></p>
 
 <p>
 <picture>

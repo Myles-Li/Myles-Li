@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="night" width="100%" height="26" role="img">
+<title>最初に挑んだ行列の問題 · 難易度 100/100</title><style>svg[lang="ja"] text, foreignObject > div[lang="ja"] {font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Yu Gothic Medium", "Noto Sans JP", "Noto Sans CJK JP", Meiryo, sans-serif}</style>
+<style>:root {
+  --ink: #1f2328;
+  --body: #273342;
+  --soft: #4a5a70;
+  --ice: #185d99;
+  --warm: #9e4d25;
+  --line: #bac7d3;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #f0f6fc;
+    --body: #e1e7ee;
+    --soft: #b4c2d2;
+    --ice: #a2d2ff;
+    --warm: #ffc49f;
+    --line: #303c49;
+  }
+}
+/* #night is selected by the page if the SVG cannot inherit its theme. */
+:root:target {
+  --ink: #f0f6fc;
+  --body: #e1e7ee;
+  --soft: #b4c2d2;
+  --ice: #a2d2ff;
+  --warm: #ffc49f;
+  --line: #303c49;
+}
+* { box-sizing: border-box }
+foreignObject > div {
+  width: 100%;
+  height: 100%;
+  color: var(--ink);
+  font: 400 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", "PingFang SC", "Microsoft YaHei UI", "Noto Sans CJK SC", Helvetica, Arial, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+div[lang="zh"] {
+  line-break: strict;
+  word-break: normal;
+  font-family: "Segoe UI", "PingFang SC", "Noto Sans SC", "Noto Sans CJK SC", "Microsoft YaHei UI", sans-serif;
+  font-weight: 360;
+  letter-spacing: .11px;
+}
+
+foreignObject > div {
+  display: flex;
+  align-items: center;
+  color: var(--soft);
+  font-size: 15px;
+  line-height: 1.38;
+  gap: .35em;
+}
+.demo svg { flex: none }
+.legend { justify-content: center; text-align: center; line-height: 1.23; text-wrap: balance }
+@media (max-width: 331px) {
+  .legend .long { display: none }
+  .legend .short { display: inline }
+  .legend { font-size: 14px }
+}
+.first b { color: var(--warm); font-weight: 500 }
+@media (max-width:304px) {
+  .first[lang="en"] .long { display:none }
+  .first[lang="en"] .short { display:inline }
+}
+.short, .tiny { display: none }
+.app, .demo { border-top: 1px solid var(--line) }
+.app b { font-size: 17px; color: var(--ink); font-weight: 600 }
+.app b::after { content: " ↗"; font-weight: 400; color: var(--warm) }
+.app span { display: block; margin-top: 2px; text-wrap: balance }
+.demo { justify-content: flex-end; padding-right: 3px; white-space: nowrap }
+
+@media (max-width: 330px) {
+  .app b { font-size: 16px }
+  .app span { font-size: 14px }
+  .first, .legend { font-size: 14px }
+}
+@media (max-width: 240px) {
+  .app span { font-size: 13px; line-height: 1.28 }
+  .first { font-size: 13px }
+  .first[lang="zh"] { font-size: 12.5px }
+}
+@media (max-width: 181px) {
+  .long { display: none }
+  .short { display: inline }
+  .demo { font-size: 14px }
+}
+@media (max-width: 129px) {
+  .demo { gap: .25em }
+}
+@media (max-width: 88px) { .demo { font-size: 13px } }
+@media (max-width: 83px) {
+  .demo .short { display: none }
+  .demo .tiny { display: inline }
+}
+@media (max-width: 247px) {
+  .first .long { display: none }
+  .first .short { display: inline }
+}
+
+.app .shorter { display:none }
+@media(max-width:330px) {
+  .app .shorter { display:block }
+  .app .full { display:none }
+  .app span { font-size:14.5px; line-height:1.32; color:var(--body); text-wrap:balance }
+  .app i { font-style:normal; white-space:nowrap }
+}
+@media(max-width:200px) { .app span { font-size:14px; line-height:1.23 } }
+.demo { font-size:15px; color:var(--body); font-weight:500 }
+@media (max-width:94px) {
+  .demo .short { display:none }
+  .demo .tiny { display:inline }
+  .demo { font-size:15px; color:var(--ink); gap:3px; padding-right:3px }
+  .demo[lang="zh"] { font-size:16px }
+}
+@media (max-width:65px) { .demo[lang="en"] { font-size:14px } }
+/* Japanese text shares the native type scale and the profile's day/night colors. */
+div[lang="ja"] {
+  line-break: strict;
+  word-break: normal;
+  text-autospace: no-autospace;
+}
+.story, .bio { line-height:1.7 }
+.sentence { display:none }
+@media (min-width:823px) {
+  .sentence { display:block }
+}
+@media (max-width:291px) {
+  .first .long { display:none }
+  .first .short { display:inline }
+}
+@media (max-width:600px) {
+  .story, .bio { font-size:16px; line-height:1.68 }
+}
+@media (max-width:347px) {
+  .story, .bio { font-size:15.5px; line-height:1.60 }
+}
+</style>
+<foreignObject width="100%" height="100%">
+<div xmlns="http://www.w3.org/1999/xhtml" lang="ja" class="first"><span class="long">最初に挑んだ行列の問題 · 難易度 <b>100/100</b></span><span class="short">行列の問題 · 難易度 <b>100/100</b></span></div>
+</foreignObject>
+</svg>
