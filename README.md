@@ -2,16 +2,21 @@
 
 [中文](README.zh.md) · [Explore Libra](https://myles-li.github.io/Myles-Li/atlas.html) · [Browse by field](https://myles-li.github.io/Myles-Li/atlas.html#fields) · [AI research](https://github.com/Myles-AI-Research) · [Computer science](https://github.com/Myles-CS-Research) · [Mathematics & puzzles](https://github.com/Myles-Math-Research) · [Physics](https://github.com/Myles-Physics-Research)
 
-[![364 · 2026-11-08 – 2027-01-02](libra.svg)](https://myles-li.github.io/Myles-Li/atlas.html)
+[![367 · 2026-11-08 – 2027-01-02](libra.svg)](https://myles-li.github.io/Myles-Li/atlas.html)
 
 The brightest stars in Libra show my pinned projects in GitHub order. Each ray shows a day with contributions in the last eight weeks. Taller rays mean more contributions. Gold marks the first and last days to reach the peak.
 
 Stars and languages cover public projects on my personal account and in my research organizations. Forks and profile repositories are excluded. Contributions come from my public GitHub calendar. Projects are sorted by latest push, in UTC+9.
 
-Projects by primary language  ·  Lean 67  ·  Python 15  ·  TeX 7  ·  Java 1
+Projects by primary language  ·  Lean 72  ·  Python 15  ·  TeX 7  ·  Java 1
 
 | Project | Pin | Stars | Primary language | Last push |
 | --- | --- | ---: | --- | --- |
+| [page-laminar-paging](https://github.com/Myles-CS-Research/page-laminar-paging) |  | 0 | Lean | 2027-01-02 21:29 |
+| [incremental-forest-edge-coloring](https://github.com/Myles-CS-Research/incremental-forest-edge-coloring) |  | 0 | Lean | 2027-01-02 20:14 |
+| [exact-distinct-sampling](https://github.com/Myles-CS-Research/exact-distinct-sampling) |  | 0 | Lean | 2027-01-02 20:05 |
+| [directed-cut-queries](https://github.com/Myles-CS-Research/directed-cut-queries) |  | 0 | Lean | 2027-01-02 17:56 |
+| [lazy-segment-synthesis](https://github.com/Myles-CS-Research/lazy-segment-synthesis) |  | 0 | Lean | 2027-01-02 17:51 |
 | [monte-carlo-majority](https://github.com/Myles-CS-Research/monte-carlo-majority) |  | 0 | Lean | 2027-01-02 16:48 |
 | [weighted-online-reassignment](https://github.com/Myles-CS-Research/weighted-online-reassignment) |  | 0 | Lean | 2027-01-02 07:51 |
 | [dynamic-bracket-cost](https://github.com/Myles-CS-Research/dynamic-bracket-cost) |  | 0 | Lean | 2027-01-02 07:31 |
